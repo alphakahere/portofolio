@@ -328,8 +328,8 @@ Editorial typographic layout.
 
 Desktop:
 - Main headline on the left.
-- Portrait on the right.
-- Subtle abstract circular lines behind the portrait. This is the only place the arcs appear: no glows, washes or arcs elsewhere.
+- Line illustration on the right (`HeroSketch`: stacked documents drawn in thin strokes, `currentColor`). No glows, washes or decorative arcs.
+- In dark mode the header and hero carry no blue: primary actions are off-white (`.ink` scope).
 - Large whitespace.
 - Clear primary and secondary actions.
 
@@ -338,7 +338,7 @@ Mobile:
 - Supporting paragraph.
 - CTA buttons.
 - Availability/location information.
-- Portrait below the introductory content.
+- Illustration below the introductory content.
 
 ### Content
 
@@ -368,7 +368,7 @@ Location:
 
 ### Hero rules
 
-- Never let the portrait compete with the headline.
+- Never let the illustration compete with the headline.
 - Keep the heading readable at all viewport sizes.
 - Use the blue accent selectively in the headline.
 - The portrait must be an authentic professional photo supplied by the owner.

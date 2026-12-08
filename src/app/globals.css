@@ -34,6 +34,14 @@
 		color-scheme: dark;
 	}
 
+	/* Header and hero in dark mode: no blue, the primary action is off-white ink */
+	.dark .ink {
+		--primary: 243 243 239; /* foreground */
+		--primary-hover: 214 215 209;
+		--primary-foreground: 17 19 17;
+		--accent: 243 243 239;
+	}
+
 	html {
 		scroll-behavior: smooth;
 		scroll-padding-top: 5rem; /* sticky header */

@@ -8,7 +8,7 @@ const base =
 
 const variants: Record<Variant, string> = {
 	primary: "bg-primary text-primary-foreground hover:bg-primary-hover",
-	secondary: "border border-foreground/80 text-foreground hover:bg-foreground/5",
+	secondary: "border border-border bg-surface/60 text-foreground hover:bg-surface-secondary",
 };
 
 type Props = {
