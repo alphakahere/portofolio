@@ -22,7 +22,7 @@ export default function TestimonialCarousel({ items, previousLabel, nextLabel }:
 	return (
 		<div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 			<figure aria-live="polite" className="max-w-xl">
-				<blockquote className="mb-5 font-serif text-xl italic leading-snug text-foreground md:text-2xl">
+				<blockquote className="mb-5 font-serif text-xl leading-snug text-foreground md:text-2xl">
 					“{item.quote}”
 				</blockquote>
 				<figcaption className="flex items-center gap-3">

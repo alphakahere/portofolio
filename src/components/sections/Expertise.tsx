@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Code2, Cpu, Layers, Smartphone, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Code2, Cpu, Layers, Smartphone, Users, type LucideIcon } from "lucide-react";
 import SectionHeading, { lineBreak } from "@/components/ui/SectionHeading";
 import AboutPreview from "./AboutPreview";
 
@@ -25,13 +25,11 @@ export default function Expertise() {
 						className="mb-6"
 					/>
 					<p className="mb-6 max-w-sm text-foreground/80">
-						{t.rich("text", {
-							accent: (chunks) => <span className="text-accent">{chunks}</span>,
-						})}
+						{t("text")}
 					</p>
 					<a href="#about" className="link-arrow">
 						{t("link")}
-						<ArrowUpRight size={16} aria-hidden="true" />
+						<ArrowRight size={16} aria-hidden="true" />
 					</a>
 				</div>
 
@@ -41,7 +39,7 @@ export default function Expertise() {
 							key={key}
 							className="flex items-center gap-4 border-b border-border py-4 last:border-0 lg:border-0 lg:py-3"
 						>
-							<Icon size={20} aria-hidden="true" className="flex-shrink-0 text-foreground" />
+							<Icon size={18} aria-hidden="true" className="flex-shrink-0 text-muted" />
 							<span className="text-foreground">{t(`items.${key}`)}</span>
 						</li>
 					))}

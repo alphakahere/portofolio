@@ -19,7 +19,7 @@
 	},
 	"hero": {
 		"eyebrow": "Fullstack Developer · Technical Lead",
-		"headline": "I build digital products that solve <em>real</em> problems.",
+		"headline": "I build digital products that solve <em>real</em> problems",
 		"text": "From ideas to production, I help turn complex challenges into reliable digital experiences.",
 		"primaryCta": "Explore my work",
 		"secondaryCta": "Let's talk",
@@ -28,37 +28,43 @@
 	},
 	"work": {
 		"eyebrow": "Selected work",
-		"title": "A selection<br></br>of things I've built.",
+		"title": "A selection<br></br>of things I've built",
 		"screenshotSoon": "Screenshot coming soon",
 		"items": {
-			"wekomkom": { "category": "Financing platform · AI · Fullstack" },
-			"visitguinea": { "category": "Tourism · Product development" },
-			"endam360": { "category": "Business software · Data" }
+			"wekomkom": {
+				"category": "Financing platform · AI · Fullstack"
+			},
+			"visitguinea": {
+				"category": "Tourism · Product development"
+			},
+			"endam360": {
+				"category": "Business software · Data"
+			}
 		}
 	},
 	"expertise": {
 		"eyebrow": "What I do",
-		"title": "From ideas<br></br>to reliable products.",
-		"text": "I design and <accent>develop</accent> modern digital solutions, with a focus on performance, scalability and real-world impact.",
+		"title": "From ideas<br></br>to reliable products",
+		"text": "I design and develop modern digital solutions, with a focus on performance, scalability and real-world impact.",
 		"link": "Learn more about my approach",
 		"items": {
-			"fullstack": "Fullstack Development",
-			"mobile": "Mobile Development",
-			"ai": "AI Integration",
-			"architecture": "Software Architecture",
-			"leadership": "Technical Leadership"
+			"fullstack": "Fullstack development",
+			"mobile": "Mobile development",
+			"ai": "AI integration",
+			"architecture": "Software architecture",
+			"leadership": "Technical leadership"
 		}
 	},
 	"about": {
 		"eyebrow": "A little about me",
-		"title": "I care about what we build, and how we build it.",
-		"text": "I'm a <b>developer</b>, <b>problem solver</b> and <b>lifelong learner</b>, passionate about technology and its ability to create positive change.",
+		"title": "I care about what we build, and how we build it",
+		"text": "I'm a developer, problem solver and lifelong learner, passionate about technology and its ability to create positive change.",
 		"link": "More about me",
 		"portraitAlt": "Alpha Amadou Diallo"
 	},
 	"testimonials": {
 		"eyebrow": "Testimonials",
-		"title": "What people say about working with me.",
+		"title": "What people say about working with me",
 		"previous": "Previous testimonial",
 		"next": "Next testimonial",
 		"items": {

@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 import SectionHeading from "@/components/ui/SectionHeading";
-import Arcs from "@/components/ui/Arcs";
 import TestimonialCarousel from "./TestimonialCarousel";
 import { testimonials } from "@/data/testimonials";
 
@@ -13,15 +12,14 @@ export default function Testimonials() {
 	return (
 		// Always rendered with the dark tokens, in both themes (see the design mockups).
 		<section aria-labelledby="testimonials-title" className="dark border-y border-border bg-background text-foreground">
-			<div className="page-container relative grid gap-10 overflow-hidden py-14 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-16">
-				<Arcs className="absolute -left-40 top-1/2 h-[420px] w-[420px] -translate-y-1/2 text-border" />
+			<div className="page-container grid gap-10 py-16 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-20">
 				<SectionHeading
 					id="testimonials-title"
 					eyebrow={t("eyebrow")}
 					title={t("title")}
-					className="relative lg:col-span-5"
+					className="lg:col-span-5"
 				/>
-				<div className="relative lg:col-span-7">
+				<div className="lg:col-span-7">
 					<TestimonialCarousel
 						items={items}
 						previousLabel={t("previous")}

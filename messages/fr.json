@@ -19,7 +19,7 @@
 	},
 	"hero": {
 		"eyebrow": "Développeur Fullstack · Technical Lead",
-		"headline": "Je conçois des produits numériques qui résolvent de <em>vrais</em> problèmes.",
+		"headline": "Je conçois des produits numériques qui résolvent de <em>vrais</em> problèmes",
 		"text": "De l'idée à la production, j'aide à transformer des défis complexes en expériences numériques fiables.",
 		"primaryCta": "Découvrir mes projets",
 		"secondaryCta": "Discutons",
@@ -28,22 +28,28 @@
 	},
 	"work": {
 		"eyebrow": "Projets sélectionnés",
-		"title": "Une sélection<br></br>de ce que j'ai construit.",
+		"title": "Une sélection<br></br>de ce que j'ai construit",
 		"screenshotSoon": "Capture à venir",
 		"items": {
-			"wekomkom": { "category": "Plateforme de financement · IA · Fullstack" },
-			"visitguinea": { "category": "Tourisme · Développement produit" },
-			"endam360": { "category": "Logiciel métier · Data" }
+			"wekomkom": {
+				"category": "Plateforme de financement · IA · Fullstack"
+			},
+			"visitguinea": {
+				"category": "Tourisme · Développement produit"
+			},
+			"endam360": {
+				"category": "Logiciel métier · Data"
+			}
 		}
 	},
 	"expertise": {
 		"eyebrow": "Ce que je fais",
-		"title": "De l'idée<br></br>au produit fiable.",
-		"text": "Je conçois et <accent>développe</accent> des solutions numériques modernes, en mettant l'accent sur la performance, la scalabilité et l'impact concret.",
+		"title": "De l'idée<br></br>au produit fiable",
+		"text": "Je conçois et développe des solutions numériques modernes, en mettant l'accent sur la performance, la scalabilité et l'impact concret.",
 		"link": "En savoir plus sur mon approche",
 		"items": {
-			"fullstack": "Développement Fullstack",
-			"mobile": "Développement Mobile",
+			"fullstack": "Développement fullstack",
+			"mobile": "Développement mobile",
 			"ai": "Intégration de l'IA",
 			"architecture": "Architecture logicielle",
 			"leadership": "Leadership technique"
@@ -51,14 +57,14 @@
 	},
 	"about": {
 		"eyebrow": "Un peu plus sur moi",
-		"title": "Je tiens à ce que l'on construit, et à la manière de le construire.",
-		"text": "Je suis <b>développeur</b>, <b>résolveur de problèmes</b> et <b>éternel apprenant</b>, passionné par la technologie et sa capacité à créer un changement positif.",
+		"title": "Je tiens à ce que l'on construit, et à la manière de le construire",
+		"text": "Je suis développeur, résolveur de problèmes et éternel apprenant, passionné par la technologie et sa capacité à créer un changement positif.",
 		"link": "En savoir plus sur moi",
 		"portraitAlt": "Alpha Amadou Diallo"
 	},
 	"testimonials": {
 		"eyebrow": "Témoignages",
-		"title": "Ce que disent ceux qui ont travaillé avec moi.",
+		"title": "Ce que disent ceux qui ont travaillé avec moi",
 		"previous": "Témoignage précédent",
 		"next": "Témoignage suivant",
 		"items": {

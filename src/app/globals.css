@@ -65,13 +65,13 @@
 		@apply mx-auto w-full max-w-page px-5 md:px-8 lg:px-12;
 	}
 
-	/* Section rhythm: 56–72px mobile, 72–88px tablet, 96–128px desktop */
+	/* Section rhythm: 64px mobile, 80px tablet, 96px desktop */
 	.section {
-		@apply py-16 md:py-20 lg:py-28;
+		@apply py-16 md:py-20 lg:py-24;
 	}
 
 	.eyebrow {
-		@apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-foreground;
+		@apply inline-flex items-center gap-2 text-sm font-medium text-foreground;
 	}
 	.eyebrow::before {
 		content: "";

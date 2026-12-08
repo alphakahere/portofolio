@@ -196,7 +196,9 @@ Use fluid typography with `clamp()` where appropriate.
 - Avoid too many font weights.
 - Maintain comfortable line heights.
 - Limit paragraph width for readability.
-- Use italic serif text selectively for editorial emphasis.
+- No italic for emphasis. Emphasis comes from the accent color, used on one word at most per screen.
+- Labels and eyebrows are sentence case with normal tracking, never uppercase with wide tracking.
+- Headlines, labels and buttons end without a period. Questions keep their question mark.
 
 ---
 
@@ -230,9 +232,9 @@ Use a consistent 4px-based spacing system.
 
 ### Section spacing
 
-- Desktop: 96px to 128px vertical spacing.
-- Tablet: 72px to 88px.
-- Mobile: 56px to 72px.
+- Desktop: 96px vertical spacing.
+- Tablet: 80px.
+- Mobile: 64px.
 
 ### Grid
 
@@ -327,7 +329,7 @@ Editorial typographic layout.
 Desktop:
 - Main headline on the left.
 - Portrait on the right.
-- Subtle abstract circular lines behind the portrait.
+- Subtle abstract circular lines behind the portrait. This is the only place the arcs appear: no glows, washes or arcs elsewhere.
 - Large whitespace.
 - Clear primary and secondary actions.
 
@@ -342,11 +344,11 @@ Mobile:
 
 Eyebrow:
 
-`FULLSTACK DEVELOPER · TECHNICAL LEAD`
+`Fullstack Developer · Technical Lead`
 
 Main headline:
 
-**I build digital products that solve real problems.**
+**I build digital products that solve real problems**
 
 Supporting text:
 

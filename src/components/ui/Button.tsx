@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 type Variant = "primary" | "secondary";
 
@@ -15,7 +15,7 @@ type Props = {
 	href: string;
 	children: React.ReactNode;
 	variant?: Variant;
-	/** Show the ↗ arrow. Defaults to true, matching the design. */
+	/** Show the arrow: ↓ for in-page anchors, ↗ otherwise. Defaults to true. */
 	arrow?: boolean;
 	external?: boolean;
 	className?: string;
@@ -30,10 +30,11 @@ export default function ButtonLink({
 	external = false,
 	className = "",
 }: Props) {
+	const Arrow = href.startsWith("#") ? ArrowDown : ArrowUpRight;
 	const content = (
 		<>
 			{children}
-			{arrow && <ArrowUpRight size={16} aria-hidden="true" />}
+			{arrow && <Arrow size={16} aria-hidden="true" />}
 		</>
 	);
 	const classes = `${base} ${variants[variant]} ${className}`;

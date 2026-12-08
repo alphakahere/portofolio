@@ -14,13 +14,11 @@ export default function AboutPreview() {
 		>
 			<div className="relative z-10 p-6 sm:p-8">
 				<p className="eyebrow mb-4">{t("eyebrow")}</p>
-				<h2 id="about-title" className="mb-4 max-w-xs font-serif text-2xl md:text-3xl text-foreground">
+				<h2 id="about-title" className="mb-4 max-w-sm font-serif text-2xl md:text-3xl text-foreground">
 					{t("title")}
 				</h2>
-				<p className="mb-5 max-w-xs text-sm text-foreground/80">
-					{t.rich("text", {
-						b: (chunks) => <strong className="font-semibold text-foreground">{chunks}</strong>,
-					})}
+				<p className="mb-6 max-w-sm text-sm text-foreground/80">
+					{t("text")}
 				</p>
 				<a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="link-arrow">
 					{t("link")}

@@ -18,7 +18,7 @@ export default function Hero() {
 						className="mb-6 font-serif text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] text-foreground"
 					>
 						{t.rich("headline", {
-							em: (chunks) => <em className="italic text-accent">{chunks}</em>,
+							em: (chunks) => <span className="text-accent">{chunks}</span>,
 						})}
 					</h1>
 					<p className="mb-8 max-w-xl text-lg text-foreground/80">{t("text")}</p>
@@ -29,17 +29,13 @@ export default function Hero() {
 						</ButtonLink>
 					</div>
 					<p className="flex items-center gap-2 text-sm text-foreground/80">
-						<MapPin size={16} aria-hidden="true" className="text-primary" />
+						<MapPin size={16} aria-hidden="true" className="text-muted" />
 						{t("location")}
 					</p>
 				</div>
 
 				<div className="relative lg:col-span-5 lg:self-end">
 					<Arcs className="absolute -right-24 top-0 hidden h-[480px] w-[480px] text-border sm:block lg:-right-40" />
-					<div
-						aria-hidden="true"
-						className="absolute inset-x-10 bottom-0 top-1/4 hidden rounded-full bg-primary/20 blur-3xl dark:block"
-					/>
 					<Image
 						src="/images/profile.png"
 						alt={t("portraitAlt")}
