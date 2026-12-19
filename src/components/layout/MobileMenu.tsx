@@ -28,7 +28,7 @@ export default function MobileMenu({ links, navLabel, openLabel, closeLabel }: P
 				aria-expanded={open}
 				aria-controls="mobile-menu"
 				aria-label={open ? closeLabel : openLabel}
-				className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border text-foreground-secondary transition-colors hover:text-foreground"
+				className="icon-button"
 			>
 				{open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
 			</button>

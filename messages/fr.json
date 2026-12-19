@@ -12,7 +12,7 @@
 		"mainLabel": "Navigation principale",
 		"openMenu": "Ouvrir le menu",
 		"closeMenu": "Fermer le menu",
-		"switchLanguage": "EN / FR, passer en anglais",
+		"switchLanguage": "EN, passer en anglais",
 		"switchToDark": "Activer le thème sombre",
 		"switchToLight": "Activer le thème clair",
 		"skipToContent": "Aller au contenu"
@@ -20,12 +20,11 @@
 	"hero": {
 		"eyebrow": "Développeur fullstack · Dakar, Sénégal · Disponible en freelance et en CDI",
 		"headline": "Je construis des produits pour les marchés <nb>ouest-africains.</nb>",
-		"text": "Next.js, NestJS, React Native. Du premier prototype à la production.",
 		"primaryCta": "Voir les projets",
-		"secondaryCta": "Me contacter"
+		"secondaryCta": "Me contacter",
+		"socialLabel": "Réseaux sociaux"
 	},
 	"stats": {
-		"label": "Chiffres clés",
 		"years": "ans d’expérience",
 		"products": "produits livrés",
 		"markets": "marchés · Sénégal, Guinée"

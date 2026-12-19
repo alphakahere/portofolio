@@ -1,7 +1,5 @@
 /** Non-translated homepage data. Labels live in messages under the same keys. */
 
-export const heroStack = ["Next.js", "NestJS", "TypeScript", "Prisma", "PostgreSQL", "React Native"];
-
 /** TODO: replace [X] with real numbers. */
 export const stats = [
 	{ key: "years", value: "[X]+" },

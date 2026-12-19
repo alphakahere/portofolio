@@ -50,7 +50,7 @@ function Meta({ label, children }: { label: string; children: ReactNode }) {
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
 	return (
-		<section className="border-t border-border">
+		<section>
 			<div className="page-container grid gap-6 py-12 md:grid-cols-[1fr_2fr] md:py-16">
 				<h2 className="text-2xl font-semibold">{title}</h2>
 				<div className="text-lg text-foreground-secondary">{children}</div>
@@ -121,7 +121,7 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 
 			<Link
 				href={`/${locale}/work/${next.slug}`}
-				className="group block border-t border-border transition-colors hover:bg-surface"
+				className="group block transition-colors hover:bg-surface"
 			>
 				<div className="page-container flex items-end justify-between gap-6 py-12 md:py-16">
 					<div>

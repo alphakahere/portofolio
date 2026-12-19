@@ -67,11 +67,34 @@
 	}
 
 	.section {
-		@apply border-t border-border py-16 md:py-[88px];
+		@apply py-16 md:py-[88px];
 	}
 
 	.eyebrow {
 		@apply font-mono text-xs uppercase leading-[1.4] tracking-[0.08em] text-foreground-muted;
+	}
+
+	/* 44px round control (theme, menu, social links). Hover fills it with the same inset
+	   circle as the active segment of LangToggle. */
+	.icon-button {
+		@apply relative isolate inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-pill border border-border text-foreground-secondary transition-colors duration-200 ease-out;
+	}
+	.icon-button::before {
+		content: "";
+		@apply absolute inset-[3px] -z-10 scale-75 rounded-pill bg-border opacity-0 transition duration-200 ease-out;
+	}
+	/* Social links: the fill reaches the edge of the circle */
+	.icon-button-full::before {
+		@apply inset-0;
+	}
+	/* Touch screens keep :hover after a tap, so only apply it with a real pointer */
+	@media (hover: hover) {
+		.icon-button:hover {
+			@apply text-foreground;
+		}
+		.icon-button:hover::before {
+			@apply scale-100 opacity-100;
+		}
 	}
 
 	.map-pulse {
@@ -85,6 +108,12 @@
 			opacity: 0;
 		}
 	}
+}
+
+/* Theme switch cross-fade, see ThemeToggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 250ms;
 }
 
 @keyframes map-pulse {

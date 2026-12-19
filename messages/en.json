@@ -12,7 +12,7 @@
 		"mainLabel": "Main navigation",
 		"openMenu": "Open menu",
 		"closeMenu": "Close menu",
-		"switchLanguage": "EN / FR, switch to French",
+		"switchLanguage": "FR, switch to French",
 		"switchToDark": "Switch to dark theme",
 		"switchToLight": "Switch to light theme",
 		"skipToContent": "Skip to content"
@@ -20,12 +20,11 @@
 	"hero": {
 		"eyebrow": "Fullstack developer · Dakar, Senegal · Available for freelance and full-time",
 		"headline": "I build products for West Africa’s <nb>real-world</nb> markets.",
-		"text": "Next.js, NestJS, React Native. From first prototype to production.",
 		"primaryCta": "View projects",
-		"secondaryCta": "Contact me"
+		"secondaryCta": "Contact me",
+		"socialLabel": "Social profiles"
 	},
 	"stats": {
-		"label": "Key figures",
 		"years": "years building",
 		"products": "products shipped",
 		"markets": "markets · Senegal, Guinea"

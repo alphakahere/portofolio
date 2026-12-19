@@ -1,8 +1,8 @@
 import { useLocale, useTranslations } from "next-intl";
+import HeroStats from "./HeroStats";
 import Button from "@/components/ui/Button";
-import { TagList } from "@/components/ui/Tag";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { HeroMapBackground, HeroMapInline } from "@/components/map/HeroMap";
-import { heroStack } from "@/data/profile";
 
 export default function Hero() {
 	const t = useTranslations("hero");
@@ -25,16 +25,16 @@ export default function Hero() {
 						nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
 					})}
 				</h1>
-				<p className="mt-7 max-w-[560px] text-lg text-foreground-secondary md:text-[20px]">
-					{t("text")}
-				</p>
+				<div className="mt-10">
+					<HeroStats />
+				</div>
 				<div className="mb-10 mt-10 flex flex-wrap gap-3">
 					<Button href={`/${locale}#work`}>{t("primaryCta")}</Button>
 					<Button href={`/${locale}#contact`} variant="secondary">
 						{t("secondaryCta")}
 					</Button>
 				</div>
-				<TagList items={heroStack} />
+				<SocialLinks />
 			</div>
 			<HeroMapInline />
 		</section>

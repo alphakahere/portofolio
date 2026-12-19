@@ -19,7 +19,7 @@ export default function Contact() {
 		<section
 			id="contact"
 			aria-labelledby="contact-title"
-			className="relative overflow-hidden border-t border-border py-24 md:py-[120px]"
+			className="relative overflow-hidden py-24 md:py-[120px]"
 		>
 			<ContactMap />
 			<div className="page-container relative">

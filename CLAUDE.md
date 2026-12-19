@@ -36,7 +36,7 @@ Personal portfolio (alphakahere.dev), one homepage plus case studies, on Next.js
 ### Components
 
 - `components/layout/`: Navbar, MobileMenu, Footer, ThemeProvider.
-- `components/sections/`: one component per homepage section. `Section.tsx` is the shared wrapper (border, rhythm, h2, reveal).
+- `components/sections/`: one component per homepage section. `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
 - `components/work/`: project rows; `WorkList` owns the hover state shared with the mini map.
 - `components/map/`: the graticule motif (hero, contact, mini map).
 - `components/ui/`: shared primitives. `Button` is the only button style.
@@ -48,5 +48,5 @@ Personal portfolio (alphakahere.dev), one homepage plus case studies, on Next.js
 - Tailwind v3. Colors are semantic tokens: CSS variables (RGB channels) in `src/app/globals.css` mapped in `tailwind.config.ts`. Never hardcode theme colors.
 - Dark mode is class-based through `next-themes`, dark by default. Theme-dependent icons and labels are switched with CSS (`dark:`) to avoid hydration mismatches.
 - Tailwind's `fontSize` and `borderRadius` scales are overridden to match the design system; sizes from `text-xl` up include their tracking and line height. Fonts are Geist Sans and Geist Mono (`geist` package).
-- Shared classes in `globals.css`: `.page-container`, `.section`, `.eyebrow`, `.map-pulse`.
+- Shared classes in `globals.css`: `.page-container`, `.section`, `.eyebrow`, `.icon-button` (all round icon controls), `.map-pulse`.
 - Path alias `@/*` → `src/*`. The package manager is Yarn (`package-lock.json` is stale).

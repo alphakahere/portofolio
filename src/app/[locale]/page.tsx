@@ -1,6 +1,5 @@
 import { unstable_setRequestLocale } from "next-intl/server";
 import Hero from "@/components/sections/Hero";
-import QuickProof from "@/components/sections/QuickProof";
 import SelectedWork from "@/components/sections/SelectedWork";
 import Services from "@/components/sections/Services";
 import Experience from "@/components/sections/Experience";
@@ -14,7 +13,6 @@ export default function Home({ params: { locale } }: { params: { locale: string 
 	return (
 		<>
 			<Hero />
-			<QuickProof />
 			<SelectedWork />
 			<Services />
 			<Experience />

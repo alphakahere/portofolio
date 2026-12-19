@@ -9,10 +9,10 @@
 A minimal, typographic portfolio with one recurring motif: a **map graticule** (thin lat/long lines) and glowing city dots on the **Dakar ↔ Conakry** axis. Goals: win freelance clients and long-term roles. Bilingual FR/EN, dark and light themes.
 
 - Typography carries the design. No stock photos, no decorative illustrations, no heavy shadows.
-- Separation by 1px borders and whitespace, not shadowed cards.
+- Sections are separated by whitespace only, with no divider lines. 1px borders separate rows and outline containers.
 - Blue is rare and meaningful: primary CTAs, links, focus rings, city dots, hover states. Everything else is black, white, grays.
 - The map motif appears only in the hero, the contact section and the project mini map.
-- Motion is subtle: scroll reveal and dot pulse only.
+- Motion is subtle: scroll reveal, dot pulse and the language and theme switches only.
 
 ## 2. Color tokens
 
@@ -61,11 +61,11 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 
 - Spacing grid: 4px. Section vertical padding: 88px desktop, 64px mobile. Hero: 112px top, 96px bottom on desktop.
 - Container: `max-width: 1280px`, padding 32px (20px on mobile): `.page-container`.
-- Separators: `border-t border-border` between sections and rows.
-- Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags).
+- Separators: `border-t border-border` between rows inside a section, never between sections.
+- Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags, all header controls).
 - Shadows: none. Elevation = border + `bg-surface`.
-- Nav: sticky, 64px, translucent background with blur and a bottom border.
-- Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Nothing else animated. `prefers-reduced-motion: reduce` disables both.
+- Nav: sticky, 64px, translucent background with blur, no bottom border.
+- Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Header controls: the language thumb slides and the theme cross-fades, 250–300ms ease-out. Nothing else animated beyond hover colors. `prefers-reduced-motion: reduce` disables all of it.
 
 ## 5. Components
 
@@ -74,18 +74,20 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **Button**: `primary` (accent-solid) or `secondary` (border, accent on hover). Renders a link or a `<button>`. Min height 44px.
 - **TextLink**: accent text with a trailing `→`.
 - **Tag** (stack): mono 12, pill, border. **Badge** (status): mono 12, pill, `accent-subtle` background, accent text.
-- **StatBlock**: 48px number, mono eyebrow label, separated by borders.
+- **StatBlock**: 48px number, mono eyebrow label, separated by borders (case studies). The hero uses the same look in `HeroStats`, as compact rows on phones.
 - **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. `surface` background and accent arrow on hover. One column below `md`.
 - **MiniMap** (`components/map`): 200×240, hidden below `lg`. Dots are projected from each project's real coordinates. The hovered or focused project is at full opacity, the others at 50%.
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
-- **LangToggle**: mono `EN / FR`, one link to the same page in the other language. No flags.
-- **ThemeToggle**: 44×44 icon button whose label describes the action.
+- **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
+- **ThemeToggle**: 44×44 round icon button whose label describes the action.
+- **Icon buttons** (`.icon-button`: theme, menu, social links): 44px circle. On hover, an inset circle filled with `border` grows in over 200ms, like the active language segment, and the icon turns `foreground`. Social links use `.icon-button-full`, where the fill covers the whole circle.
+- **SocialLinks**: 44px round icon links in the hero (`.icon-button`). A missing URL shows as a dashed, inert circle.
 - **FormField**: real `<label>` above, transparent bordered control.
 
 ## 6. Map motif
 
-- Latitude lines every 100px with ~30px of sag. Longitude lines every 160px, bowing outward from the center meridian.
-- Stroke: `currentColor` through `text-border`, 1px, faded at the edges with a radial mask.
+- Latitude lines every 50px with ~30px of sag. Longitude lines every 80px, bowing outward from the center meridian.
+- Stroke: `currentColor` through `text-border`, 1px at 55% opacity, so the grid stays barely visible, faded at the edges with a radial mask.
 - Optional soft glow behind the headline: accent at 10%, radial.
 - City dots: 4px accent with a pulsing ring (scale 1→3.2, opacity .6→0, 2.4s).
 - Arc between Dakar and Conakry: 1.2px dashed (`4 5`), accent.
@@ -95,16 +97,15 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 ## 7. Page structure (order)
 
-1. **Nav**: wordmark "Alpha Diallo", Projects, Services, Experience, About, Contact, live clock `Dakar · HH:MM GMT`, LangToggle, ThemeToggle.
-2. **Hero**: status eyebrow, h1, one-line subtitle, two CTAs, stack tags, map motif.
-3. **Quick proof**: 3 StatBlocks.
-4. **Selected work**: 3 ProjectRows + MiniMap.
-5. **Services**: 4 columns, mono numbers, "Work with me" link.
-6. **Experience**: timeline.
-7. **Stack**: grouped mono lists. No logo wall.
-8. **About + Ventures**: bio left, discreet ventures rows right.
-9. **Contact**: giant closing line, primary CTA, WhatsApp / LinkedIn / GitHub, minimal form.
-10. **Footer**: copyright, locale and theme state, back to top.
+1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (Projects, Services, Experience, About), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
+2. **Hero**: status eyebrow, h1, 3 key figures, two CTAs, social icons (LinkedIn, GitHub, Instagram, X), map motif.
+3. **Selected work**: 3 ProjectRows + MiniMap.
+4. **Services**: 4 columns, mono numbers, "Work with me" link.
+5. **Experience**: timeline.
+6. **Stack**: grouped mono lists. No logo wall.
+7. **About + Ventures**: bio left, discreet ventures rows right.
+8. **Contact**: giant closing line, primary CTA, WhatsApp / LinkedIn / GitHub, minimal form.
+9. **Footer**: copyright, locale and theme state, back to top.
 
 Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack, status, coordinates), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
 
@@ -134,9 +135,9 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 ## 11. Open items before launch
 
-- Real stats for the quick-proof block (years, products shipped).
+- Real stats for the hero (years, products shipped).
 - VisitGuinea status; demo or live links for the three projects.
 - Experience dates and scope lines.
 - Case studies: problem, approach, year, architecture diagram, metrics.
-- WhatsApp number.
+- WhatsApp number and Instagram URL.
 - Written approval to feature ENDAM.

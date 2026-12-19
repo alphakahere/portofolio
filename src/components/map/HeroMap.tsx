@@ -1,29 +1,5 @@
 import CityDot from "./CityDot";
-
-const latitudes = [100, 200, 300, 400, 500, 600];
-// [x at the edges, x of the curve control point]: lines bow outward from the center meridian
-const longitudes = [
-	[160, 60],
-	[320, 250],
-	[480, 440],
-	[640, 640],
-	[800, 840],
-	[960, 1030],
-	[1120, 1220],
-];
-
-function Graticule() {
-	return (
-		<g fill="none" stroke="currentColor" strokeWidth="1">
-			{latitudes.map((y) => (
-				<path key={y} d={`M0 ${y}Q640 ${y + 34} 1280 ${y}`} />
-			))}
-			{longitudes.map(([x, bow]) => (
-				<path key={x} d={`M${x} 0Q${bow} 350 ${x} 700`} />
-			))}
-		</g>
-	);
-}
+import Graticule from "./Graticule";
 
 function DakarConakry() {
 	return (

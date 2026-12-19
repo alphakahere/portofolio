@@ -12,6 +12,9 @@ export const site = {
 	email: "hello@alphakahere.dev",
 	linkedin: "https://www.linkedin.com/in/alphakahere/",
 	github: "https://github.com/alphakahere",
+	x: "https://x.com/alphakahere",
+	/** TODO: profile URL. `null` shows a dashed placeholder in the hero. */
+	instagram: null as string | null,
 	/** TODO: e.g. "https://wa.me/221XXXXXXXXX". `null` shows a visible placeholder. */
 	whatsapp: null as string | null,
 };

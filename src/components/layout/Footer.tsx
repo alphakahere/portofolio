@@ -6,7 +6,7 @@ export default function Footer() {
 	const locale = useLocale();
 
 	return (
-		<footer className="border-t border-border">
+		<footer>
 			<div className="page-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-6 font-mono text-xs text-foreground-muted">
 				<span>
 					© {new Date().getFullYear()} {site.name}
