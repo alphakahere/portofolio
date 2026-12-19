@@ -18,6 +18,17 @@
 		--accent-solid: 37 99 235; /* #2563eb */
 		--accent-solid-hover: 29 78 216; /* #1d4ed8 */
 		--on-accent: 255 255 255;
+
+		/* Code highlighting (sugar-high): mostly neutral, accent for keywords */
+		--sh-keyword: rgb(var(--accent-hover));
+		--sh-string: rgb(var(--foreground-secondary));
+		--sh-comment: rgb(var(--foreground-muted));
+		--sh-jsxliterals: rgb(var(--foreground-secondary));
+		--sh-sign: rgb(var(--foreground-muted));
+		--sh-class: rgb(var(--foreground));
+		--sh-entity: rgb(var(--foreground));
+		--sh-identifier: rgb(var(--foreground));
+		--sh-property: rgb(var(--foreground));
 	}
 
 	.dark {

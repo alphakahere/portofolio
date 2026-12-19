@@ -96,18 +96,22 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 ## 7. Page structure (order)
 
-1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Services, Projects, Experience), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
+1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Projects, Experience, Blog), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
 2. **Hero**: status eyebrow, h1, 3 key figures, two CTAs, social icons (LinkedIn, GitHub, Instagram, X), map motif.
 3. **Services**: 4 columns, mono numbers, "Work with me" link.
 4. **Selected work**: 3 ProjectRows on the left, ExperienceCard on the right.
-5. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
-6. **Footer**: copyright, locale and theme state, back to top.
+5. **Blog**: the 3 latest articles, "All articles" link.
+6. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
+7. **Footer**: copyright, locale and theme state, back to top.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **About**, `/[locale]/about`: bio left, ventures rows linking to their case studies right, then the stack as grouped mono lists. No logo wall.
 - **Experience**, `/[locale]/experience`: timeline.
 
-In the menu, Projects and Services scroll to homepage sections; Experience and About open their page, and the current page is filled.
+- **Blog**, `/[locale]/blog`: article rows (date, reading time, title, excerpt), no cover images.
+- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue.
+
+In the menu, Projects scrolls to its homepage section; Experience, About and Blog open their page, and the current page is filled.
 
 Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack, status, coordinates), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
 

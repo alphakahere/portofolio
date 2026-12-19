@@ -12,7 +12,7 @@ export default function NavPill({ links, navLabel }: Props) {
 		<nav aria-label={navLabel} className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
 			<ul className="flex items-center rounded-pill border border-border bg-surface/60 px-1">
 				{links.map(({ key, href, label }) => {
-					const current = pathname === href;
+					const current = pathname === href || pathname.startsWith(`${href}/`);
 					return (
 						<li key={key}>
 							<Link

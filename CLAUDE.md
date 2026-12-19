@@ -22,7 +22,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 
 - Pages live under `src/app/[locale]/`. Locales `en` and `fr` (default `fr`) are defined once in `src/data/site.ts` and used by `src/middleware.ts`, `src/i18n.ts` and `generateStaticParams` in the layout.
 - The layout and page call `unstable_setRequestLocale(locale)` for static rendering; keep this in any new `[locale]` route. Metadata is translated through `generateMetadata` (`meta.*` keys).
-- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Other pages: `about/`, `experience/` (both use `PageShell`) and case studies in `work/[slug]/`. Inner pages build their metadata with `pageMetadata` (`src/lib/metadata.ts`). Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
+- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Other pages: `about/`, `experience/`, `blog/` (all use `PageShell`), articles in `blog/[slug]/` and case studies in `work/[slug]/`. Inner pages build their metadata with `pageMetadata` (`src/lib/metadata.ts`). Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
 - The first visit to `/` follows `Accept-Language`, with `fr` as fallback.
 
 ### Content
@@ -30,6 +30,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 - **Interface text** is in `messages/en.json` and `messages/fr.json`, which must have identical keys.
 - **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows and the case studies.
 - **Other data** is typed in `src/data/`: `site.ts` (URLs, email, nav) and `profile.ts` (stats, services, experience, stack, ventures). Components join it to messages by key.
+- **Blog articles** come from Sanity (`src/lib/blog.ts`, public dataset, refreshed hourly) and exist only in French. The English site shows them with a notice, and their canonical URL is the French page.
 - Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`, `[STATUS]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
 - ENDAM may only be published with the client's written approval.
 
@@ -38,6 +39,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 - `components/layout/`: Navbar, NavPill, MobileMenu, Footer, PageShell, ThemeProvider.
 - `components/sections/`: one component per homepage section, plus `Stack` (About page). `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
 - `components/work/`: project rows and the experience card beside them.
+- `components/blog/`: article rows, body (Portable Text) and code blocks.
 - `components/map/`: the graticule motif (hero, contact).
 - `components/ui/`: shared primitives. `Button` is the only button style.
 - Server components by default. Client components receive translated strings as props, so no `NextIntlClientProvider` is needed.

@@ -5,9 +5,9 @@
 	},
 	"nav": {
 		"projects": "Projets",
-		"services": "Services",
 		"experience": "Expérience",
 		"about": "À propos",
+		"blog": "Blog",
 		"contact": "Contact",
 		"mainLabel": "Navigation principale",
 		"openMenu": "Ouvrir le menu",
@@ -103,6 +103,17 @@
 			"scanifood": "Caisse pour restaurants · Conakry",
 			"visitguinea": "Cartographie touristique · Guinée"
 		}
+	},
+	"blog": {
+		"title": "Blog",
+		"metaDescription": "Articles et tutoriels d’Alpha Diallo sur JavaScript, React et Next.js.",
+		"all": "Tous les articles",
+		"readingTime": "{minutes} min de lecture",
+		"inFrench": "en français",
+		"frenchNotice": "Cet article est rédigé en français.",
+		"source": "Code source",
+		"demo": "Démo",
+		"next": "Article suivant"
 	},
 	"contact": {
 		"title": "Construisons quelque chose."

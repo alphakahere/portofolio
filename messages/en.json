@@ -5,9 +5,9 @@
 	},
 	"nav": {
 		"projects": "Projects",
-		"services": "Services",
 		"experience": "Experience",
 		"about": "About",
+		"blog": "Blog",
 		"contact": "Contact",
 		"mainLabel": "Main navigation",
 		"openMenu": "Open menu",
@@ -103,6 +103,17 @@
 			"scanifood": "Restaurant POS · Conakry",
 			"visitguinea": "Tourism mapping · Guinea"
 		}
+	},
+	"blog": {
+		"title": "Blog",
+		"metaDescription": "Articles and tutorials by Alpha Diallo on JavaScript, React and Next.js, written in French.",
+		"all": "All articles",
+		"readingTime": "{minutes} min read",
+		"inFrench": "in French",
+		"frenchNotice": "This article is written in French.",
+		"source": "Source code",
+		"demo": "Demo",
+		"next": "Next article"
 	},
 	"contact": {
 		"title": "Let’s build something."

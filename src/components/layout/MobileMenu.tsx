@@ -47,7 +47,7 @@ export default function MobileMenu({ links, navLabel, openLabel, closeLabel }: P
 								<Link
 									href={href}
 									onClick={() => setOpen(false)}
-									aria-current={pathname === href ? "page" : undefined}
+									aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}
 									className="block py-4 text-xl font-semibold text-foreground aria-[current]:text-accent"
 								>
 									{label}

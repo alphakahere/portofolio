@@ -9,6 +9,11 @@ const nextConfig = {
 		remotePatterns: [
 			{
 				protocol: "https",
+				hostname: "cdn.sanity.io",
+				pathname: "/images/g3qciuuu/**",
+			},
+			{
+				protocol: "https",
 				hostname: "picsum.photos",
 				pathname: "/**",
 			},
