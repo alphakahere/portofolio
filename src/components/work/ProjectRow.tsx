@@ -4,10 +4,8 @@ import { Badge, Tag } from "@/components/ui/Tag";
 import { formatCoordinates, type Project } from "@/data/projects";
 import type { Locale } from "@/data/site";
 
-type Props = { project: Project; headingLevel: "h2" | "h3" };
-
 /** The whole row links to the case study. Details sit under the pitch at `lg`, where the card narrows the list. */
-export default function ProjectRow({ project, headingLevel: Heading }: Props) {
+export default function ProjectRow({ project }: { project: Project }) {
 	const t = useTranslations("work");
 	const locale = useLocale() as Locale;
 	const tags = [...(project.clientWork ? [t("clientWork")] : []), ...project.rowStack];
@@ -19,7 +17,7 @@ export default function ProjectRow({ project, headingLevel: Heading }: Props) {
 		>
 			<span className="font-mono text-sm text-foreground-muted">{project.index}</span>
 			<div>
-				<Heading className="text-3xl font-semibold">{project.name}</Heading>
+				<h3 className="text-3xl font-semibold">{project.name}</h3>
 				<p className="mt-2 text-foreground-secondary">{project.pitch[locale]}</p>
 				<p className="mt-3 font-mono text-xs text-foreground-muted">
 					{formatCoordinates(project.coordinates)} · {t(`places.${project.slug}`)}

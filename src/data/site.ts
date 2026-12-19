@@ -22,7 +22,7 @@ export const site = {
 /** Header navigation. `key` maps to `nav.<key>` in messages, `path` is appended to `/<locale>`. */
 export const navItems = [
 	{ key: "about", path: "/about" },
-	{ key: "projects", path: "#work" },
+	{ key: "projects", path: "/work" },
 	{ key: "experience", path: "/experience" },
 	{ key: "blog", path: "/blog" },
 	{ key: "contact", path: "#contact" },

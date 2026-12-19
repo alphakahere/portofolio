@@ -24,7 +24,7 @@ export default async function BlogPage({ params: { locale } }: Props) {
 	const articles = getArticles();
 
 	return (
-		<PageShell title={t("title")}>
+		<PageShell title={t("title")} intro={t("intro")}>
 			<ul>
 				{articles.map((article) => (
 					<ArticleRow key={article.slug} article={article} headingLevel="h2" />

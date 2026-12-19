@@ -33,6 +33,13 @@
 		"title": "Projets choisis",
 		"all": "Voir tous les projets",
 		"pageTitle": "Projets",
+		"intro": "Des produits construits pour le Sénégal et la Guinée, en tant que fondateur ou pour des clients. Chacun ouvre une étude de cas : le problème, l’approche et les choix techniques.",
+		"filters": {
+			"label": "Filtrer les projets",
+			"all": "Tous",
+			"own": "Mes produits",
+			"client": "Projets clients"
+		},
 		"metaDescription": "Les produits construits par Alpha Diallo : plateformes web et cartographie pour le Sénégal et la Guinée.",
 		"clientWork": "Projet client",
 		"places": {
@@ -72,6 +79,7 @@
 	},
 	"experience": {
 		"title": "Expérience",
+		"intro": "Mon parcours de développeur et de cofondateur, des projets clients à mes propres produits. Pour chaque poste : mes responsabilités et les outils utilisés.",
 		"metaDescription": "Le parcours d’Alpha Diallo : lead developer sur ENDAM et cofondateur de Scanifood.",
 		"present": "Aujourd’hui",
 		"unknownYear": "[ANNÉE]",
@@ -169,6 +177,7 @@
 	},
 	"blog": {
 		"title": "Blog",
+		"intro": "Des tutoriels pas à pas sur JavaScript, React et Next.js, avec du code à copier et à réutiliser.",
 		"metaDescription": "Articles et tutoriels d’Alpha Diallo sur JavaScript, React et Next.js.",
 		"all": "Tous les articles",
 		"readingTime": "{minutes} min de lecture",

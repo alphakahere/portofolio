@@ -8,11 +8,13 @@ export function Tag({ children }: { children: ReactNode }) {
 	);
 }
 
-/** Project status. Inside a hovered `group` the text shifts to keep 4.5:1 on `surface`. */
-export function Badge({ children }: { children: ReactNode }) {
+/** Project status. On `surface` (always, or inside a hovered `group`) the text shifts to keep 4.5:1. */
+export function Badge({ children, onSurface }: { children: ReactNode; onSurface?: boolean }) {
 	return (
 		<span
-			className={`${base} border border-transparent bg-accent-subtle text-accent group-hover:text-accent-hover`}
+			className={`${base} border border-transparent bg-accent-subtle ${
+				onSurface ? "text-accent-hover" : "text-accent group-hover:text-accent-hover"
+			}`}
 		>
 			{children}
 		</span>

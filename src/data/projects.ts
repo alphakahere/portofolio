@@ -7,6 +7,8 @@ export interface Project {
 	slug: "scanifood" | "endam" | "visitguinea";
 	index: string;
 	name: string;
+	/** `tile`: show on white, for dark artwork. `null` = no file yet, shown as a dashed initial. */
+	logo: { src: string; width: number; height: number; tile?: boolean } | null;
 	/** `null` = to be confirmed, shown as [STATUS]. */
 	status: ProjectStatus | null;
 	clientWork: boolean;
@@ -39,6 +41,7 @@ export const projects: readonly Project[] = [
 		slug: "scanifood",
 		index: "01",
 		name: "Scanifood",
+		logo: null, // TODO: add the file to public/images/logos
 		status: "live",
 		clientWork: false,
 		coordinates: { lat: 9.64, lng: -13.58 },
@@ -63,6 +66,7 @@ export const projects: readonly Project[] = [
 		slug: "endam",
 		index: "02",
 		name: "ENDAM",
+		logo: { src: "/images/logos/endam.png", width: 164, height: 101, tile: true },
 		status: "delivered",
 		clientWork: true,
 		coordinates: { lat: 14.69, lng: -17.44 },
@@ -86,6 +90,7 @@ export const projects: readonly Project[] = [
 		slug: "visitguinea",
 		index: "03",
 		name: "VisitGuinea",
+		logo: { src: "/images/logos/visitguinea.svg", width: 48, height: 48 },
 		status: null,
 		clientWork: false,
 		coordinates: { lat: 9.95, lng: -11.24 },

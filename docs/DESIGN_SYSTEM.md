@@ -77,6 +77,8 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **Tag** (stack): mono 12, pill, border. **Badge** (status): mono 12, pill, `accent-subtle` background, accent text.
 - **StatBlock**: 48px number, mono eyebrow label, separated by borders (case studies). The hero uses the same look in `HeroStats`, as compact rows on phones.
 - **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. No divider lines; rounded `surface` background and accent arrow on hover. One column below `md`.
+- **ProjectCard** (`components/work`): the whole card is a link, on `surface` with no border. Logo (48px high, on a white tile for dark artwork, dashed initial when missing) and badge, name, pitch, tags, then role and coordinates with an arrow. Accent name and arrow on hover.
+- **ProjectFilter** (`components/work`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. No animation.
 - **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
@@ -107,13 +109,13 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact link and practical facts right (portrait first on phones), then How I work (4 principles), Technologies as grouped mono lists, and Right now. No logo wall.
-- **Experience**, `/[locale]/experience`: timeline.
-- **Projects**, `/[locale]/work`: every project as a ProjectRow.
+- **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
+- **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
-- **Blog**, `/[locale]/blog`: article rows (date, reading time, title, excerpt), no cover images.
+- **Blog**, `/[locale]/blog`: a short intro under the title, then article rows (date, reading time, title, excerpt), no cover images.
 - **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
 
-In the menu, Projects scrolls to its homepage section; Experience, About and Blog open their page, and the current page is filled.
+In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 
 Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack, status, coordinates), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
 
@@ -146,6 +148,7 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - Real stats for the hero (years, products shipped).
 - VisitGuinea status; demo or live links for the three projects.
 - About page: story, languages, work mode, two principles and Right now.
+- Scanifood logo.
 - Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
 - Case studies: problem, approach, year, architecture diagram, metrics.
 - Instagram URL and CV (PDF).

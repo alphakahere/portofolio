@@ -38,7 +38,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 
 - `components/layout/`: Navbar, NavPill, MobileMenu, Footer, PageShell, PageSection (titled section inside PageShell), ThemeProvider.
 - `components/sections/`: one component per homepage section, plus `Stack` (About page). `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
-- `components/work/`: project rows and the experience card beside them.
+- `components/work/`: project rows (homepage) with the experience card beside them, and project cards (projects page).
 - `components/blog/`: article rows, body (Markdown) and code blocks.
 - `components/map/`: the graticule motif (hero, contact).
 - `components/ui/`: shared primitives. `Button` is the only button style.

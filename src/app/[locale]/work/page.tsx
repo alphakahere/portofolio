@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import PageShell from "@/components/layout/PageShell";
-import ProjectRow from "@/components/work/ProjectRow";
+import ProjectCard from "@/components/work/ProjectCard";
+import ProjectFilter from "@/components/work/ProjectFilter";
 import { projects } from "@/data/projects";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -22,11 +23,27 @@ export default async function WorkPage({ params: { locale } }: Props) {
 	unstable_setRequestLocale(locale);
 	const t = await getTranslations("work");
 
+	const groups = {
+		all: projects,
+		own: projects.filter((project) => !project.clientWork),
+		client: projects.filter((project) => project.clientWork),
+	};
+	const filters = (["all", "own", "client"] as const).map((key) => ({
+		key,
+		label: t(`filters.${key}`),
+		slugs: groups[key].map(({ slug }) => slug),
+	}));
+
 	return (
-		<PageShell title={t("pageTitle")}>
-			{projects.map((project) => (
-				<ProjectRow key={project.slug} project={project} headingLevel="h2" />
-			))}
+		<PageShell title={t("pageTitle")} intro={t("intro")}>
+			<ProjectFilter
+				label={t("filters.label")}
+				filters={filters}
+				items={projects.map((project) => ({
+					slug: project.slug,
+					card: <ProjectCard project={project} />,
+				}))}
+			/>
 		</PageShell>
 	);
 }

@@ -33,6 +33,13 @@
 		"title": "Selected work",
 		"all": "View all projects",
 		"pageTitle": "Projects",
+		"intro": "Products I’ve built for Senegal and Guinea, as a founder or for clients. Each one opens a case study: the problem, the approach and the technical decisions.",
+		"filters": {
+			"label": "Filter projects",
+			"all": "All",
+			"own": "My products",
+			"client": "Client work"
+		},
 		"metaDescription": "Products built by Alpha Diallo: web platforms and maps for Senegal and Guinea.",
 		"clientWork": "Client work",
 		"places": {
@@ -72,6 +79,7 @@
 	},
 	"experience": {
 		"title": "Experience",
+		"intro": "My path as a developer and co-founder, from client work to my own products. For each role: what I was in charge of and the tools I used.",
 		"metaDescription": "Where Alpha Diallo has worked: lead developer on ENDAM and co-founder of Scanifood.",
 		"present": "Present",
 		"unknownYear": "[YEAR]",
@@ -169,6 +177,7 @@
 	},
 	"blog": {
 		"title": "Blog",
+		"intro": "Step-by-step tutorials on JavaScript, React and Next.js, with code you can copy and reuse. All articles are written in French.",
 		"metaDescription": "Articles and tutorials by Alpha Diallo on JavaScript, React and Next.js, written in French.",
 		"all": "All articles",
 		"readingTime": "{minutes} min read",

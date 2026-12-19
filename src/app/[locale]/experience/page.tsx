@@ -23,7 +23,7 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 	const t = await getTranslations("experience");
 
 	return (
-		<PageShell title={t("title")}>
+		<PageShell title={t("title")} intro={t("intro")}>
 			<ol className="border-b border-border">
 				{experience.map(({ key, company, start, end, stack }) => (
 					<TimelineItem
