@@ -21,7 +21,7 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 export default async function BlogPage({ params: { locale } }: Props) {
 	unstable_setRequestLocale(locale);
 	const t = await getTranslations("blog");
-	const articles = await getArticles();
+	const articles = getArticles();
 
 	return (
 		<PageShell title={t("title")}>

@@ -10,12 +10,15 @@ import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: { locale: Locale; slug: string } };
 
-export async function generateStaticParams() {
-	return (await getArticles()).map(({ slug }) => ({ slug }));
+// Articles are read at build time: any other slug is a 404
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+	return getArticles().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params: { locale, slug } }: Props): Promise<Metadata> {
-	const article = await getArticle(slug);
+	const article = getArticle(slug);
 	if (!article) return {};
 	return pageMetadata({
 		locale,
@@ -23,14 +26,14 @@ export async function generateMetadata({ params: { locale, slug } }: Props): Pro
 		title: article.title,
 		description: article.excerpt,
 		type: "article",
-		image: article.cover ?? undefined,
+		image: article.cover,
 		onlyLocale: ARTICLE_LOCALE,
 	});
 }
 
 export default async function ArticlePage({ params: { locale, slug } }: Props) {
 	unstable_setRequestLocale(locale);
-	const article = await getArticle(slug);
+	const article = getArticle(slug);
 	if (!article) notFound();
 	const t = await getTranslations("blog");
 
@@ -66,7 +69,7 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 					{locale !== ARTICLE_LOCALE && (
 						<p className="text-sm text-foreground-secondary">{t("frenchNotice")}</p>
 					)}
-					{article.tags && article.tags.length > 0 && <TagList items={article.tags} />}
+					{article.tags.length > 0 && <TagList items={article.tags} />}
 					{links.length > 0 && (
 						<ul className="flex flex-wrap gap-x-6 text-sm">
 							{links.map(({ label, href }) => (

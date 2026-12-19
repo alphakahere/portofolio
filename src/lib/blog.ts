@@ -1,13 +1,13 @@
-import type { ComponentProps } from "react";
-import type { PortableText } from "@portabletext/react";
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
 
 /**
- * Articles live in Sanity (public dataset, no key). They are written in French.
- * Pages are static and refreshed at most once an hour, so new posts need no deploy.
+ * Articles are Markdown files in `content/blog/`, written in French. The file name is the slug.
+ * They are read at build time, so publishing means committing and deploying.
  */
-const PROJECT_ID = "g3qciuuu";
-const DATASET = "production";
-const REVALIDATE_SECONDS = 3600;
+const ARTICLES_DIR = path.join(process.cwd(), "content/blog");
+const WORDS_PER_MINUTE = 180;
 
 export const ARTICLE_LOCALE = "fr";
 
@@ -15,67 +15,66 @@ export interface ArticleSummary {
 	slug: string;
 	title: string;
 	excerpt: string;
+	/** YYYY-MM-DD */
 	publishedAt: string;
-	/** Minutes, at 180 words per minute. */
+	/** Minutes, code blocks excluded. */
 	readingTime: number;
 }
 
 export interface Article extends ArticleSummary {
-	tags: string[] | null;
-	source: string | null;
-	demo: string | null;
-	cover: string | null;
-	body: ComponentProps<typeof PortableText>["value"];
+	tags: string[];
+	source?: string;
+	demo?: string;
+	/** Social card image, under `public/`. */
+	cover?: string;
+	/** Markdown */
+	body: string;
 	/** The article published just before this one. */
-	next: { slug: string; title: string } | null;
+	next?: ArticleSummary;
 }
 
-const PUBLISHED = `_type == "post" && isPublished == true && defined(slug.current) && publishedAt <= now()`;
-const SUMMARY = `
-	"slug": slug.current,
-	title,
-	"excerpt": coalesce(except, ""),
-	publishedAt,
-	"readingTime": math::max([1, round(length(pt::text(body)) / 5 / 180)])`;
-
-async function query<T>(groq: string, params: Record<string, string> = {}): Promise<T> {
-	const search = new URLSearchParams({ query: groq });
-	for (const [name, value] of Object.entries(params)) search.set(`$${name}`, JSON.stringify(value));
-	const response = await fetch(
-		`https://${PROJECT_ID}.apicdn.sanity.io/v2024-01-01/data/query/${DATASET}?${search}`,
-		{ next: { revalidate: REVALIDATE_SECONDS } }
-	);
-	if (!response.ok) throw new Error(`Sanity query failed: ${response.status}`);
-	return (await response.json()).result;
+function getReadingTime(markdown: string): number {
+	const text = markdown
+		.replace(/^```[\s\S]*?^```/gm, "")
+		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+		.replace(/[*`#=\\]/g, "");
+	// Five characters per word
+	return Math.max(1, Math.round(text.length / 5 / WORDS_PER_MINUTE));
 }
 
-export function getArticles(): Promise<ArticleSummary[]> {
-	return query(`*[${PUBLISHED}] | order(publishedAt desc) {${SUMMARY}}`);
-}
-
-export function getArticle(slug: string): Promise<Article | null> {
-	return query(
-		`*[${PUBLISHED} && slug.current == $slug][0] {${SUMMARY},
-			"tags": tags[]->title, source, demo, body,
-			"cover": mainImage.asset->url,
-			"next": *[${PUBLISHED} && publishedAt < ^.publishedAt] | order(publishedAt desc)[0] {
-				"slug": slug.current, title
-			}
-		}`,
-		{ slug }
-	);
-}
-
-/** "image-<id>-1200x650-png" → URL and intrinsic size. */
-export function parseImageRef(ref: string) {
-	const match = /^image-([a-f0-9]+)-(\d+)x(\d+)-(\w+)$/.exec(ref);
-	if (!match) return null;
-	const [, id, width, height, format] = match;
+function readArticle(file: string): Article {
+	const { data, content } = matter(fs.readFileSync(path.join(ARTICLES_DIR, file), "utf8"));
+	const publishedAt = new Date(data.publishedAt);
+	if (!data.title || Number.isNaN(publishedAt.getTime())) {
+		throw new Error(`content/blog/${file}: "title" and a valid "publishedAt" are required`);
+	}
 	return {
-		src: `https://cdn.sanity.io/images/${PROJECT_ID}/${DATASET}/${id}-${width}x${height}.${format}`,
-		width: Number(width),
-		height: Number(height),
+		slug: file.replace(/\.md$/, ""),
+		title: data.title,
+		excerpt: data.excerpt ?? "",
+		publishedAt: publishedAt.toISOString().slice(0, 10),
+		readingTime: getReadingTime(content),
+		tags: data.tags ?? [],
+		source: data.source,
+		demo: data.demo,
+		cover: data.cover,
+		body: content,
 	};
+}
+
+/** Latest first. */
+export function getArticles(): Article[] {
+	return fs
+		.readdirSync(ARTICLES_DIR)
+		.filter((file) => file.endsWith(".md"))
+		.map(readArticle)
+		.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
+export function getArticle(slug: string): Article | null {
+	const articles = getArticles();
+	const index = articles.findIndex((article) => article.slug === slug);
+	return index === -1 ? null : { ...articles[index], next: articles[index + 1] };
 }
 
 export function formatDate(date: string, locale: string): string {

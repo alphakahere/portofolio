@@ -30,7 +30,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 - **Interface text** is in `messages/en.json` and `messages/fr.json`, which must have identical keys.
 - **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows and the case studies.
 - **Other data** is typed in `src/data/`: `site.ts` (URLs, email, nav) and `profile.ts` (stats, services, experience, stack, ventures). Components join it to messages by key.
-- **Blog articles** come from Sanity (`src/lib/blog.ts`, public dataset, refreshed hourly) and exist only in French. The English site shows them with a notice, and their canonical URL is the French page.
+- **Blog articles** are Markdown files in `content/blog/` (file name = slug, front matter typed in `src/lib/blog.ts`), read at build time, and exist only in French. Their images are in `public/images/blog/<slug>/`. Beyond standard Markdown: `==highlight==`, a code block title with ` ```jsx filename="App.jsx" `, internal links without the locale (`/blog/slug`), and Loom embed links that render as videos. The English site shows them with a notice, and their canonical URL is the French page.
 - Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`, `[STATUS]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
 - ENDAM may only be published with the client's written approval.
 
@@ -39,7 +39,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 - `components/layout/`: Navbar, NavPill, MobileMenu, Footer, PageShell, ThemeProvider.
 - `components/sections/`: one component per homepage section, plus `Stack` (About page). `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
 - `components/work/`: project rows and the experience card beside them.
-- `components/blog/`: article rows, body (Portable Text) and code blocks.
+- `components/blog/`: article rows, body (Markdown) and code blocks.
 - `components/map/`: the graticule motif (hero, contact).
 - `components/ui/`: shared primitives. `Button` is the only button style.
 - Server components by default. Client components receive translated strings as props, so no `NextIntlClientProvider` is needed.

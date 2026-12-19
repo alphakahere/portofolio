@@ -9,11 +9,7 @@ const COUNT = 3;
 export default async function LatestArticles() {
 	const t = await getTranslations("blog");
 	const locale = await getLocale();
-	// The homepage must survive a CMS outage: the section is simply left out.
-	const articles = await getArticles().catch((error) => {
-		console.error(error);
-		return [];
-	});
+	const articles = getArticles();
 	if (articles.length === 0) return null;
 
 	return (
