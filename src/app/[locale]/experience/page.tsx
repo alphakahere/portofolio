@@ -25,11 +25,13 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 	return (
 		<PageShell title={t("title")}>
 			<ol className="border-b border-border">
-				{experience.map(({ key, company, start, stack }) => (
+				{experience.map(({ key, company, start, end, stack }) => (
 					<TimelineItem
 						key={key}
 						id={key}
-						dates={`${start ?? t("unknownYear")} – ${t("present")}`}
+						dates={`${start ?? t("unknownYear")} – ${
+							end === "present" ? t("present") : end ?? t("unknownYear")
+						}`}
 						role={`${t(`items.${key}.role`)} · ${company}`}
 						text={t(`items.${key}.text`)}
 						stack={stack}

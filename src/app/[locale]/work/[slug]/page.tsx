@@ -63,7 +63,7 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 		<article>
 			<header className="page-container pb-16 pt-10 md:pb-[88px] md:pt-16">
 				<Link
-					href={`/${locale}#work`}
+					href={`/${locale}/work`}
 					className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[13px] text-foreground-muted transition-colors hover:text-foreground"
 				>
 					<span aria-hidden="true">←</span> {t("back")}

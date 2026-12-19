@@ -61,7 +61,7 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 
 - Spacing grid: 4px. Section vertical padding: 88px desktop, 64px mobile. Hero: 112px top, 96px bottom on desktop.
 - Container: `max-width: 1280px`, padding 32px (20px on mobile): `.page-container`.
-- Separators: `border-t border-border` between timeline and ventures rows, never between sections or projects.
+- Separators: `border-t border-border` between timeline, fact and "Right now" rows, never between sections or projects.
 - Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags, all header controls).
 - Scrollbars (page and code blocks): 6px `foreground-muted` pill at 50%, full strength on hover, transparent track.
 - Shadows: none. Elevation = border + `bg-surface`.
@@ -100,14 +100,15 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Projects, Experience, Blog), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
 2. **Hero**: status eyebrow, h1, 3 key figures, two CTAs, social icons (LinkedIn, GitHub, Instagram, X), map motif.
 3. **Services**: 4 columns, mono numbers, "Work with me" link.
-4. **Selected work**: 3 ProjectRows on the left, ExperienceCard on the right.
+4. **Selected work**: 3 ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
 5. **Blog**: the 3 latest articles, "All articles" link.
 6. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
 7. **Footer**: copyright, locale and theme state, back to top.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
-- **About**, `/[locale]/about`: bio left, ventures rows linking to their case studies right, then the stack as grouped mono lists. No logo wall.
+- **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact link and practical facts right (portrait first on phones), then How I work (4 principles), Technologies as grouped mono lists, and Right now. No logo wall.
 - **Experience**, `/[locale]/experience`: timeline.
+- **Projects**, `/[locale]/work`: every project as a ProjectRow.
 
 - **Blog**, `/[locale]/blog`: article rows (date, reading time, title, excerpt), no cover images.
 - **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
@@ -144,7 +145,8 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 - Real stats for the hero (years, products shipped).
 - VisitGuinea status; demo or live links for the three projects.
-- Experience dates and scope lines.
+- About page: story, languages, work mode, two principles and Right now.
+- Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
 - Case studies: problem, approach, year, architecture diagram, metrics.
 - Instagram URL and CV (PDF).
 - Written approval to feature ENDAM.

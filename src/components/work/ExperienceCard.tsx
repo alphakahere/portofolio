@@ -28,7 +28,7 @@ export default function ExperienceCard() {
 			</div>
 
 			<ul className="-mx-2 mb-5">
-				{experience.map(({ key, company, start }) => (
+				{experience.map(({ key, company, start, end }) => (
 					<li key={key}>
 						<Link
 							href={`/${locale}/experience#${key}`}
@@ -47,7 +47,8 @@ export default function ExperienceCard() {
 								<span className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm text-foreground-secondary">
 									{t(`items.${key}.role`)}
 									<span className="ml-auto whitespace-nowrap font-mono text-xs text-foreground-muted">
-										{start ?? t("unknownYear")} – {t("present")}
+										{start ?? t("unknownYear")} –{" "}
+										{end === "present" ? t("present") : end ?? t("unknownYear")}
 									</span>
 								</span>
 							</span>

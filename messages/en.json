@@ -31,6 +31,9 @@
 	},
 	"work": {
 		"title": "Selected work",
+		"all": "View all projects",
+		"pageTitle": "Projects",
+		"metaDescription": "Products built by Alpha Diallo: web platforms and maps for Senegal and Guinea.",
 		"clientWork": "Client work",
 		"places": {
 			"scanifood": "Conakry",
@@ -82,11 +85,19 @@
 			"scanifood": {
 				"role": "Co-founder",
 				"text": "[Two lines on scope: product, team, first client.]"
+			},
+			"concree": {
+				"role": "[Fullstack Developer]",
+				"text": "[Sample: built and maintained web platforms for entrepreneurs, from API to interface.]"
+			},
+			"volkeno": {
+				"role": "Web Developer",
+				"text": "[Sample: developed web applications for clients, from mockup to production.]"
 			}
 		}
 	},
 	"stack": {
-		"title": "Stack",
+		"title": "Technologies",
 		"groups": {
 			"frontend": "Frontend",
 			"backend": "Backend",
@@ -98,10 +109,62 @@
 		"title": "About",
 		"metaDescription": "Alpha Diallo, fullstack developer and entrepreneur in Dakar, building products for francophone West African markets.",
 		"text": "I’m a fullstack developer and entrepreneur in Dakar, building products for francophone West African markets. I care about software that survives real conditions: patchy networks, mobile-first users, mixed payment methods.",
-		"venturesTitle": "Ventures",
-		"ventures": {
-			"scanifood": "Restaurant POS · Conakry",
-			"visitguinea": "Tourism mapping · Guinea"
+		"portraitAlt": "Alpha Diallo, smiling, by the sea",
+		"story": "[Two or three lines: how you got into development, and what made you stay.]",
+		"between": "[Two or three lines: your link to Dakar and Conakry, and why you build for these markets.]",
+		"writing": "I also write tutorials in French about JavaScript, React and Next.js.",
+		"readBlog": "Read the blog",
+		"facts": {
+			"location": {
+				"label": "Based in",
+				"value": "Dakar, Senegal"
+			},
+			"timezone": {
+				"label": "Time zone",
+				"value": "GMT"
+			},
+			"languages": {
+				"label": "Languages",
+				"value": "[Languages]"
+			},
+			"mode": {
+				"label": "Work mode",
+				"value": "[Remote / on-site]"
+			}
+		},
+		"principlesTitle": "How I work",
+		"principles": {
+			"network": {
+				"title": "Plan for patchy networks",
+				"text": "Scanifood’s point of sale is built to keep working offline."
+			},
+			"mobile": {
+				"title": "Mobile first",
+				"text": "[One or two lines: a project where mobile users shaped your choices.]"
+			},
+			"data": {
+				"title": "Get the data model right",
+				"text": "VisitGuinea uses a single geospatial model for sites, agent zones and itineraries."
+			},
+			"feedback": {
+				"title": "[Ship early, test with users]",
+				"text": "[One or two lines: a time user feedback changed the product.]"
+			}
+		},
+		"nowTitle": "Right now",
+		"now": {
+			"focus": {
+				"label": "Focus",
+				"text": "[What you are working on this month.]"
+			},
+			"availability": {
+				"label": "Availability",
+				"text": "Available for freelance and full-time work."
+			},
+			"lookingFor": {
+				"label": "Looking for",
+				"text": "[The kind of project, team or role you want next.]"
+			}
 		}
 	},
 	"blog": {

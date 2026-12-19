@@ -31,6 +31,9 @@
 	},
 	"work": {
 		"title": "Projets choisis",
+		"all": "Voir tous les projets",
+		"pageTitle": "Projets",
+		"metaDescription": "Les produits construits par Alpha Diallo : plateformes web et cartographie pour le Sénégal et la Guinée.",
 		"clientWork": "Projet client",
 		"places": {
 			"scanifood": "Conakry",
@@ -82,11 +85,19 @@
 			"scanifood": {
 				"role": "Cofondateur",
 				"text": "[Deux lignes sur le périmètre : produit, équipe, premier client.]"
+			},
+			"concree": {
+				"role": "[Développeur fullstack]",
+				"text": "[Exemple : conception et maintenance de plateformes web pour entrepreneurs, de l’API à l’interface.]"
+			},
+			"volkeno": {
+				"role": "Développeur web",
+				"text": "[Exemple : développement d’applications web pour des clients, de la maquette à la production.]"
 			}
 		}
 	},
 	"stack": {
-		"title": "Stack",
+		"title": "Technologies",
 		"groups": {
 			"frontend": "Frontend",
 			"backend": "Backend",
@@ -98,10 +109,62 @@
 		"title": "À propos",
 		"metaDescription": "Alpha Diallo, développeur fullstack et entrepreneur à Dakar, construit des produits pour les marchés francophones d’Afrique de l’Ouest.",
 		"text": "Développeur fullstack et entrepreneur à Dakar, je construis des produits pour les marchés francophones d’Afrique de l’Ouest. Je tiens à ce qu’un logiciel résiste aux conditions réelles : réseau instable, usage d’abord mobile, moyens de paiement variés.",
-		"venturesTitle": "Entreprises",
-		"ventures": {
-			"scanifood": "Caisse pour restaurants · Conakry",
-			"visitguinea": "Cartographie touristique · Guinée"
+		"portraitAlt": "Alpha Diallo, souriant, au bord de la mer",
+		"story": "[Deux ou trois lignes : comment vous avez découvert le développement, et ce qui vous a fait rester.]",
+		"between": "[Deux ou trois lignes : votre lien avec Dakar et Conakry, et pourquoi vous construisez pour ces marchés.]",
+		"writing": "J’écris aussi des tutoriels sur JavaScript, React et Next.js.",
+		"readBlog": "Lire le blog",
+		"facts": {
+			"location": {
+				"label": "Basé à",
+				"value": "Dakar, Sénégal"
+			},
+			"timezone": {
+				"label": "Fuseau horaire",
+				"value": "GMT"
+			},
+			"languages": {
+				"label": "Langues",
+				"value": "[Langues]"
+			},
+			"mode": {
+				"label": "Mode de travail",
+				"value": "[À distance / sur site]"
+			}
+		},
+		"principlesTitle": "Ma façon de travailler",
+		"principles": {
+			"network": {
+				"title": "Prévoir les coupures de réseau",
+				"text": "La caisse de Scanifood est conçue pour continuer à fonctionner hors ligne."
+			},
+			"mobile": {
+				"title": "Le mobile d’abord",
+				"text": "[Une ou deux lignes : un projet où les usages mobiles ont guidé vos choix.]"
+			},
+			"data": {
+				"title": "Soigner le modèle de données",
+				"text": "VisitGuinea repose sur un seul modèle géospatial pour les sites, les zones d’agents et les itinéraires."
+			},
+			"feedback": {
+				"title": "[Livrer tôt, tester avec les utilisateurs]",
+				"text": "[Une ou deux lignes : une fois où les retours des utilisateurs ont changé le produit.]"
+			}
+		},
+		"nowTitle": "En ce moment",
+		"now": {
+			"focus": {
+				"label": "Priorité",
+				"text": "[Ce sur quoi vous travaillez ce mois-ci.]"
+			},
+			"availability": {
+				"label": "Disponibilité",
+				"text": "Disponible en freelance et en CDI."
+			},
+			"lookingFor": {
+				"label": "Je recherche",
+				"text": "[Le type de projet, d’équipe ou de poste que vous voulez ensuite.]"
+			}
 		}
 	},
 	"blog": {
