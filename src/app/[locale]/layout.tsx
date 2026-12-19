@@ -1,24 +1,13 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import "../globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import ThemeProvider from "@/components/layout/ThemeProvider";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { Analytics } from "@vercel/analytics/react";
 import { locales, site } from "@/data/site";
-
-const serif = Instrument_Serif({
-	subsets: ["latin"],
-	weight: "400",
-	style: ["normal", "italic"],
-	variable: "--font-serif",
-	display: "swap",
-});
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
-
-// Runs before first paint: stored theme, else system preference (no flash).
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
 
 type Props = {
 	children: React.ReactNode;
@@ -40,7 +29,11 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 		creator: site.author,
 		alternates: {
 			canonical: url,
-			languages: { en: `${site.url}/en`, fr: `${site.url}/fr` },
+			languages: {
+				en: `${site.url}/en`,
+				fr: `${site.url}/fr`,
+				"x-default": site.url,
+			},
 		},
 		openGraph: {
 			type: "website",
@@ -69,22 +62,21 @@ export default async function RootLayout({ children, params: { locale } }: Props
 	return (
 		<html
 			lang={locale}
-			className={`${serif.variable} ${sans.variable} ${mono.variable}`}
+			className={`${GeistSans.variable} ${GeistMono.variable}`}
 			suppressHydrationWarning
 		>
-			<head>
-				<script dangerouslySetInnerHTML={{ __html: themeScript }} />
-			</head>
-			<body className="overflow-x-hidden">
-				<a
-					href="#main"
-					className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
-				>
-					{t("skipToContent")}
-				</a>
-				<Navbar />
-				<main id="main">{children}</main>
-				<Footer />
+			<body>
+				<ThemeProvider>
+					<a
+						href="#main"
+						className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent-solid focus:px-4 focus:py-2 focus:text-on-accent"
+					>
+						{t("skipToContent")}
+					</a>
+					<Navbar />
+					<main id="main">{children}</main>
+					<Footer />
+				</ThemeProvider>
 				<Analytics />
 			</body>
 		</html>

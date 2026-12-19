@@ -1,11 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 
-type Link = { key: string; href: string; label: string; external: boolean };
-type Props = { links: Link[]; openLabel: string; closeLabel: string };
+type Props = {
+	links: { key: string; href: string; label: string }[];
+	navLabel: string;
+	openLabel: string;
+	closeLabel: string;
+};
 
-export default function MobileMenu({ links, openLabel, closeLabel }: Props) {
+export default function MobileMenu({ links, navLabel, openLabel, closeLabel }: Props) {
 	const [open, setOpen] = useState(false);
 
 	useEffect(() => {
@@ -23,28 +28,27 @@ export default function MobileMenu({ links, openLabel, closeLabel }: Props) {
 				aria-expanded={open}
 				aria-controls="mobile-menu"
 				aria-label={open ? closeLabel : openLabel}
-				className="inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors duration-150 hover:bg-surface-secondary"
+				className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border text-foreground-secondary transition-colors hover:text-foreground"
 			>
-				{open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+				{open ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
 			</button>
 
 			{open && (
 				<nav
 					id="mobile-menu"
-					aria-label={openLabel}
+					aria-label={navLabel}
 					className="absolute inset-x-0 top-full border-b border-border bg-background"
 				>
-					<ul className="page-container flex flex-col py-4">
-						{links.map(({ key, href, label, external }) => (
-							<li key={key}>
-								<a
+					<ul className="page-container py-2">
+						{links.map(({ key, href, label }) => (
+							<li key={key} className="border-b border-border last:border-0">
+								<Link
 									href={href}
 									onClick={() => setOpen(false)}
-									{...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-									className="block rounded-sm border-b border-border py-4 font-serif text-2xl text-foreground last:border-0"
+									className="block py-4 text-xl font-semibold text-foreground"
 								>
 									{label}
-								</a>
+								</Link>
 							</li>
 						))}
 					</ul>

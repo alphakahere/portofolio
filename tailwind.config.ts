@@ -11,52 +11,54 @@ const config: Config = {
 		"./src/app/**/*.{js,ts,jsx,tsx,mdx}",
 	],
 	theme: {
-		// Radius scale from docs/DESIGN_SYSTEM.md §6
 		borderRadius: {
 			none: "0",
-			sm: "4px",
-			md: "8px",
-			lg: "12px",
-			xl: "16px",
-			full: "9999px",
+			sm: "8px", // buttons, inputs
+			md: "12px", // containers
+			pill: "999px",
+		},
+		// Type scale from docs/DESIGN_SYSTEM.md §3
+		fontSize: {
+			xs: ["12px", { lineHeight: "1.4" }],
+			sm: ["14px", { lineHeight: "1.6" }],
+			base: ["16px", { lineHeight: "1.6" }],
+			lg: ["18px", { lineHeight: "1.6" }],
+			xl: ["20px", { lineHeight: "1.3", letterSpacing: "-0.02em" }],
+			"2xl": ["24px", { lineHeight: "1.3", letterSpacing: "-0.02em" }],
+			"3xl": ["32px", { lineHeight: "1.1", letterSpacing: "-0.03em" }],
+			"4xl": ["40px", { lineHeight: "1.1", letterSpacing: "-0.03em" }],
+			"5xl": ["48px", { lineHeight: "1", letterSpacing: "-0.03em" }],
+			"6xl": ["72px", { lineHeight: "1.02", letterSpacing: "-0.045em" }],
+			"7xl": ["88px", { lineHeight: "1.02", letterSpacing: "-0.045em" }],
 		},
 		extend: {
 			colors: {
 				background: token("background"),
-				foreground: token("foreground"),
+				foreground: {
+					DEFAULT: token("foreground"),
+					secondary: token("foreground-secondary"),
+					muted: token("foreground-muted"),
+				},
 				surface: {
 					DEFAULT: token("surface"),
-					secondary: token("surface-secondary"),
+					elevated: token("surface-elevated"),
 				},
-				muted: token("muted"),
 				border: token("border"),
-				primary: {
-					DEFAULT: token("primary"),
-					hover: token("primary-hover"),
-					foreground: token("primary-foreground"),
+				accent: {
+					DEFAULT: token("accent"),
+					hover: token("accent-hover"),
+					subtle: "rgb(var(--accent-subtle))", // carries its own alpha
+					solid: token("accent-solid"),
+					"solid-hover": token("accent-solid-hover"),
 				},
-				accent: token("accent"),
-				success: token("success"),
+				"on-accent": token("on-accent"),
 			},
 			fontFamily: {
-				serif: ["var(--font-serif)", "Georgia", "serif"],
-				sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-				mono: ["var(--font-mono)", "ui-monospace", "monospace"],
-			},
-			// Type scale from docs/DESIGN_SYSTEM.md §4
-			fontSize: {
-				xs: ["12px", { lineHeight: "16px" }],
-				sm: ["14px", { lineHeight: "20px" }],
-				base: ["16px", { lineHeight: "26px" }],
-				lg: ["18px", { lineHeight: "28px" }],
-				xl: ["20px", { lineHeight: "28px" }],
-				"2xl": ["28px", { lineHeight: "1.15" }],
-				"3xl": ["36px", { lineHeight: "1.1" }],
-				"4xl": ["48px", { lineHeight: "1.05" }],
-				"5xl": ["64px", { lineHeight: "1" }],
+				sans: ["var(--font-geist-sans)", "Inter", "system-ui", "sans-serif"],
+				mono: ["var(--font-geist-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
 			},
 			maxWidth: {
-				page: "1320px",
+				page: "1280px",
 			},
 		},
 	},

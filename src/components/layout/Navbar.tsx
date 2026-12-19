@@ -1,65 +1,50 @@
-import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { navItems } from "@/data/site";
 import Wordmark from "@/components/ui/Wordmark";
-import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import LangToggle from "@/components/ui/LangToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import ButtonLink from "@/components/ui/Button";
+import LocalClock from "@/components/ui/LocalClock";
 import MobileMenu from "./MobileMenu";
 
 export default function Navbar() {
 	const t = useTranslations("nav");
-	const links = navItems.map((item) => ({ ...item, label: t(item.key) }));
-	// Contact is the one button of the header; the other links sit in the pill.
-	const pillLinks = links.filter((link) => link.key !== "contact");
-	const contact = links.find((link) => link.key === "contact");
+	const locale = useLocale();
+	const links = navItems.map(({ key, hash }) => ({
+		key,
+		href: `/${locale}#${hash}`,
+		label: t(key),
+	}));
 
 	return (
-		<header className="ink sticky top-0 z-40 bg-background/80 backdrop-blur-md">
-			<div className="page-container relative flex h-16 items-center justify-between gap-6 lg:h-20">
-				<Wordmark />
+		<header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+			<div className="page-container flex h-16 items-center gap-2 sm:gap-3 lg:gap-7">
+				<Wordmark className="mr-auto" />
 
-				<nav
-					aria-label={t("mainLabel")}
-					className="absolute left-1/2 hidden -translate-x-1/2 lg:block"
-				>
-					<ul className="flex items-center gap-1 rounded-full border border-border bg-surface/60 p-1">
-						{pillLinks.map(({ key, href, label, ...rest }) => (
+				<nav aria-label={t("mainLabel")} className="hidden lg:block">
+					<ul className="flex items-center gap-7">
+						{links.map(({ key, href, label }) => (
 							<li key={key}>
-								<a
+								<Link
 									href={href}
-									{...("external" in rest
-										? { target: "_blank", rel: "noopener noreferrer" }
-										: {})}
-									className="block rounded-full px-4 py-1.5 text-sm text-foreground/80 transition-colors duration-150 hover:bg-surface-secondary hover:text-foreground"
+									className="inline-flex h-11 items-center text-sm text-foreground-secondary transition-colors hover:text-foreground"
 								>
 									{label}
-								</a>
+								</Link>
 							</li>
 						))}
 					</ul>
 				</nav>
 
-				<div className="flex items-center gap-3 sm:gap-4">
-					<LanguageSwitcher />
-					<ThemeToggle labelToDark={t("switchToDark")} labelToLight={t("switchToLight")} />
-					{contact && (
-						<span className="hidden lg:block">
-							<ButtonLink href={contact.href} arrow={false}>
-								{contact.label}
-							</ButtonLink>
-						</span>
-					)}
-					<MobileMenu
-						links={links.map(({ key, href, label, ...rest }) => ({
-							key,
-							href,
-							label,
-							external: "external" in rest,
-						}))}
-						openLabel={t("openMenu")}
-						closeLabel={t("closeMenu")}
-					/>
-				</div>
+				<LocalClock className="hidden sm:block" />
+				<LangToggle label={t("switchLanguage")} locale={locale} />
+				<ThemeToggle labelToDark={t("switchToDark")} labelToLight={t("switchToLight")} />
+				<MobileMenu
+					links={links}
+					navLabel={t("mainLabel")}
+					openLabel={t("openMenu")}
+					closeLabel={t("closeMenu")}
+				/>
 			</div>
 		</header>
 	);

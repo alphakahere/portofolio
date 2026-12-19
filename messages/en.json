@@ -1,83 +1,135 @@
 {
 	"meta": {
-		"title": "Alpha Amadou Diallo — Fullstack Developer & Technical Lead",
-		"description": "I build digital products that solve real problems. From ideas to production, I help turn complex challenges into reliable digital experiences."
+		"title": "Alpha Diallo, fullstack developer in Dakar",
+		"description": "I build products for West Africa’s real-world markets. Next.js, NestJS, React Native, from first prototype to production."
 	},
 	"nav": {
-		"about": "About",
 		"projects": "Projects",
-		"expertise": "Expertise",
-		"insights": "Insights",
+		"services": "Services",
+		"experience": "Experience",
+		"about": "About",
 		"contact": "Contact",
 		"mainLabel": "Main navigation",
 		"openMenu": "Open menu",
 		"closeMenu": "Close menu",
-		"languageLabel": "Language",
+		"switchLanguage": "EN / FR, switch to French",
 		"switchToDark": "Switch to dark theme",
 		"switchToLight": "Switch to light theme",
 		"skipToContent": "Skip to content"
 	},
 	"hero": {
-		"eyebrow": "Fullstack Developer · Technical Lead",
-		"headline": "I build digital products that solve <em>real</em> problems",
-		"text": "From ideas to production, I help turn complex challenges into reliable digital experiences.",
-		"primaryCta": "Explore my work",
-		"secondaryCta": "Let's talk",
-		"location": "Based in West Africa · Working worldwide"
+		"eyebrow": "Fullstack developer · Dakar, Senegal · Available for freelance and full-time",
+		"headline": "I build products for West Africa’s <nb>real-world</nb> markets.",
+		"text": "Next.js, NestJS, React Native. From first prototype to production.",
+		"primaryCta": "View projects",
+		"secondaryCta": "Contact me"
+	},
+	"stats": {
+		"label": "Key figures",
+		"years": "years building",
+		"products": "products shipped",
+		"markets": "markets · Senegal, Guinea"
 	},
 	"work": {
-		"eyebrow": "Selected work",
-		"title": "A selection<br></br>of things I've built",
-		"screenshotSoon": "Screenshot coming soon",
+		"title": "Selected work",
+		"clientWork": "Client work",
+		"region": "West Africa",
+		"places": {
+			"scanifood": "Conakry",
+			"endam": "Senegal",
+			"visitguinea": "Guinea"
+		},
+		"status": {
+			"live": "Live",
+			"in-progress": "In progress",
+			"beta": "Beta",
+			"delivered": "Phase 1 delivered",
+			"unknown": "[STATUS]"
+		}
+	},
+	"services": {
+		"title": "Services",
+		"link": "Work with me",
 		"items": {
-			"wekomkom": {
-				"category": "Financing platform · AI · Fullstack"
+			"web": {
+				"title": "Web apps",
+				"text": "Fast, accessible products in Next.js, built to scale past the MVP."
 			},
-			"visitguinea": {
-				"category": "Tourism · Product development"
+			"mobile": {
+				"title": "Mobile apps",
+				"text": "React Native apps designed for real connectivity and real devices."
 			},
-			"endam360": {
-				"category": "Business software · Data"
+			"backend": {
+				"title": "APIs and backend",
+				"text": "NestJS and PostgreSQL services with clean data models and solid auth."
+			},
+			"architecture": {
+				"title": "Architecture and CTO",
+				"text": "Technical direction for early-stage teams, from stack choice to delivery."
 			}
 		}
 	},
-	"expertise": {
-		"eyebrow": "What I do",
-		"title": "From ideas<br></br>to reliable products",
-		"text": "I design and develop modern digital solutions, with a focus on performance, scalability and real-world impact.",
-		"link": "Learn more about my approach",
+	"experience": {
+		"title": "Experience",
+		"present": "Present",
+		"unknownYear": "[YEAR]",
 		"items": {
-			"fullstack": "Fullstack development",
-			"mobile": "Mobile development",
-			"ai": "AI integration",
-			"architecture": "Software architecture",
-			"leadership": "Technical leadership"
+			"endam": {
+				"role": "Lead Developer · ENDAM",
+				"text": "[Two lines on scope: team, architecture, delivery.]"
+			},
+			"scanifood": {
+				"role": "Co-founder · Scanifood",
+				"text": "[Two lines on scope: product, team, first client.]"
+			}
+		}
+	},
+	"stack": {
+		"title": "Stack",
+		"groups": {
+			"frontend": "Frontend",
+			"backend": "Backend",
+			"mobile": "Mobile",
+			"data": "Data"
 		}
 	},
 	"about": {
-		"eyebrow": "A little about me",
-		"title": "I care about what we build, and how we build it",
-		"text": "I'm a developer, problem solver and lifelong learner, passionate about technology and its ability to create positive change.",
-		"link": "More about me",
-		"portraitAlt": "Alpha Amadou Diallo"
-	},
-	"testimonials": {
-		"eyebrow": "Testimonials",
-		"title": "What people say about working with me",
-		"previous": "Previous testimonial",
-		"next": "Next testimonial",
-		"items": {
-			"placeholder1": "Alpha is a skilled developer and a great teammate. He delivered a complex project with professionalism and a strong sense of ownership."
+		"title": "About",
+		"text": "I’m a fullstack developer and entrepreneur in Dakar, building products for francophone West African markets. I care about software that survives real conditions: patchy networks, mobile-first users, mixed payment methods.",
+		"venturesTitle": "Ventures",
+		"ventures": {
+			"scanifood": "Restaurant POS · Conakry",
+			"visitguinea": "Tourism mapping · Guinea"
 		}
 	},
 	"contact": {
-		"eyebrow": "Let's work together",
-		"title": "Have something meaningful to build?",
-		"text": "Let's discuss your project, your team or a potential collaboration.",
-		"cta": "Get in touch"
+		"title": "Let’s build something.",
+		"whatsappMissing": "WhatsApp [NUMBER]",
+		"form": {
+			"name": "Name",
+			"message": "Message",
+			"submit": "Write the email",
+			"hint": "Opens your email app with the message ready to send.",
+			"subject": "Message from {name}"
+		}
+	},
+	"case": {
+		"back": "All projects",
+		"role": "Role",
+		"year": "Year",
+		"stack": "Stack",
+		"status": "Status",
+		"location": "Location",
+		"problem": "Problem",
+		"approach": "Approach",
+		"decisions": "Technical decisions",
+		"diagram": "[Architecture diagram]",
+		"result": "Result",
+		"next": "Next project"
 	},
 	"footer": {
-		"rights": "All rights reserved.",
-		"socialLabel": "Social links"
+		"dark": "Dark",
+		"light": "Light",
+		"backToTop": "Back to top"
 	}
 }

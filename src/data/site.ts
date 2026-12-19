@@ -1,22 +1,26 @@
 export const locales = ["en", "fr"] as const;
 export type Locale = (typeof locales)[number];
+/** Used when `Accept-Language` matches none of the locales. */
 export const defaultLocale: Locale = "fr";
+
+export type Localized = Record<Locale, string>;
 
 export const site = {
 	url: "https://alphakahere.dev",
-	name: "AlphaKahere",
+	name: "Alpha Diallo",
 	author: "Alpha Amadou Diallo",
 	email: "hello@alphakahere.dev",
-	blog: "https://blog.alphakahere.dev/",
 	linkedin: "https://www.linkedin.com/in/alphakahere/",
 	github: "https://github.com/alphakahere",
+	/** TODO: e.g. "https://wa.me/221XXXXXXXXX". `null` shows a visible placeholder. */
+	whatsapp: null as string | null,
 };
 
-/** Header/footer navigation. `key` maps to `nav.<key>` in messages. */
+/** Header navigation. `key` maps to `nav.<key>` in messages, `hash` to a homepage section. */
 export const navItems = [
-	{ key: "about", href: "#about" },
-	{ key: "projects", href: "#work" },
-	{ key: "expertise", href: "#expertise" },
-	{ key: "insights", href: site.blog, external: true },
-	{ key: "contact", href: "#contact" },
+	{ key: "projects", hash: "work" },
+	{ key: "services", hash: "services" },
+	{ key: "experience", hash: "experience" },
+	{ key: "about", hash: "about" },
+	{ key: "contact", hash: "contact" },
 ] as const;

@@ -1,42 +1,42 @@
-import { useTranslations } from "next-intl";
-import { MapPin } from "lucide-react";
-import ButtonLink from "@/components/ui/Button";
-import HeroSketch from "@/components/ui/HeroSketch";
-import { site } from "@/data/site";
+import { useLocale, useTranslations } from "next-intl";
+import Button from "@/components/ui/Button";
+import { TagList } from "@/components/ui/Tag";
+import { HeroMapBackground, HeroMapInline } from "@/components/map/HeroMap";
+import { heroStack } from "@/data/profile";
 
 export default function Hero() {
 	const t = useTranslations("hero");
+	const locale = useLocale();
 
 	return (
-		<section aria-labelledby="hero-title" className="ink relative overflow-hidden">
-			<div className="page-container grid items-center gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:py-24">
-				<div className="lg:col-span-7">
-					<p className="eyebrow mb-6">{t("eyebrow")}</p>
-					<h1
-						id="hero-title"
-						className="mb-6 font-serif text-[clamp(2.5rem,6vw,4rem)] leading-[1.05] text-foreground"
-					>
-						{t.rich("headline", {
-							em: (chunks) => <span className="text-accent">{chunks}</span>,
-						})}
-					</h1>
-					<p className="mb-8 max-w-xl text-lg text-foreground/80">{t("text")}</p>
-					<div className="mb-8 flex flex-wrap gap-3">
-						<ButtonLink href="#work">{t("primaryCta")}</ButtonLink>
-						<ButtonLink href={`mailto:${site.email}`} variant="secondary">
-							{t("secondaryCta")}
-						</ButtonLink>
-					</div>
-					<p className="flex items-center gap-2 text-sm text-foreground/80">
-						<MapPin size={16} aria-hidden="true" className="text-muted" />
-						{t("location")}
-					</p>
+		<section className="relative overflow-hidden pb-12 pt-16 lg:pb-24 lg:pt-28">
+			<HeroMapBackground />
+			<div
+				aria-hidden="true"
+				className="absolute left-[-10%] top-[10%] h-4/5 w-[70%] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.1),transparent)]"
+			/>
+			<div className="page-container relative">
+				<p className="flex items-baseline gap-2.5 font-mono text-[13px] leading-normal text-foreground-muted">
+					<span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-pill bg-accent" />
+					{t("eyebrow")}
+				</p>
+				<h1 className="mt-7 max-w-[900px] text-[clamp(36px,11.3vw,44px)] font-semibold leading-[1.02] tracking-[-0.045em] md:text-7xl">
+					{t.rich("headline", {
+						nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
+					})}
+				</h1>
+				<p className="mt-7 max-w-[560px] text-lg text-foreground-secondary md:text-[20px]">
+					{t("text")}
+				</p>
+				<div className="mb-10 mt-10 flex flex-wrap gap-3">
+					<Button href={`/${locale}#work`}>{t("primaryCta")}</Button>
+					<Button href={`/${locale}#contact`} variant="secondary">
+						{t("secondaryCta")}
+					</Button>
 				</div>
-
-				<div className="lg:col-span-5">
-					<HeroSketch className="mx-auto w-full max-w-[280px] text-foreground/70 sm:max-w-[360px] lg:mr-0 lg:max-w-[420px]" />
-				</div>
+				<TagList items={heroStack} />
 			</div>
+			<HeroMapInline />
 		</section>
 	);
 }

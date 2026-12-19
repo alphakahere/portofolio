@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { useLocale } from "next-intl";
+import { site } from "@/data/site";
 
 export default function Wordmark({ className = "" }: { className?: string }) {
 	const locale = useLocale();
 	return (
 		<Link
 			href={`/${locale}`}
-			className={`rounded-sm text-lg font-semibold tracking-tight text-foreground ${className}`}
+			className={`inline-flex h-11 items-center whitespace-nowrap font-semibold text-foreground ${className}`}
 		>
-			ALPHAKAHERE<span className="text-primary">.</span>
+			{site.name}
 		</Link>
 	);
 }

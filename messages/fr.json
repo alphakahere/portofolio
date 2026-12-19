@@ -1,83 +1,135 @@
 {
 	"meta": {
-		"title": "Alpha Amadou Diallo — Développeur Fullstack & Technical Lead",
-		"description": "Je conçois des produits numériques qui résolvent de vrais problèmes. De l'idée à la production, j'aide à transformer des défis complexes en expériences numériques fiables."
+		"title": "Alpha Diallo, développeur fullstack à Dakar",
+		"description": "Je construis des produits pour les marchés ouest-africains. Next.js, NestJS, React Native, du premier prototype à la production."
 	},
 	"nav": {
-		"about": "À propos",
 		"projects": "Projets",
-		"expertise": "Expertise",
-		"insights": "Articles",
+		"services": "Services",
+		"experience": "Expérience",
+		"about": "À propos",
 		"contact": "Contact",
 		"mainLabel": "Navigation principale",
 		"openMenu": "Ouvrir le menu",
 		"closeMenu": "Fermer le menu",
-		"languageLabel": "Langue",
+		"switchLanguage": "EN / FR, passer en anglais",
 		"switchToDark": "Activer le thème sombre",
 		"switchToLight": "Activer le thème clair",
 		"skipToContent": "Aller au contenu"
 	},
 	"hero": {
-		"eyebrow": "Développeur Fullstack · Technical Lead",
-		"headline": "Je conçois des produits numériques qui résolvent de <em>vrais</em> problèmes",
-		"text": "De l'idée à la production, j'aide à transformer des défis complexes en expériences numériques fiables.",
-		"primaryCta": "Découvrir mes projets",
-		"secondaryCta": "Discutons",
-		"location": "Basé en Afrique de l'Ouest · Disponible partout dans le monde"
+		"eyebrow": "Développeur fullstack · Dakar, Sénégal · Disponible en freelance et en CDI",
+		"headline": "Je construis des produits pour les marchés <nb>ouest-africains.</nb>",
+		"text": "Next.js, NestJS, React Native. Du premier prototype à la production.",
+		"primaryCta": "Voir les projets",
+		"secondaryCta": "Me contacter"
+	},
+	"stats": {
+		"label": "Chiffres clés",
+		"years": "ans d’expérience",
+		"products": "produits livrés",
+		"markets": "marchés · Sénégal, Guinée"
 	},
 	"work": {
-		"eyebrow": "Projets sélectionnés",
-		"title": "Une sélection<br></br>de ce que j'ai construit",
-		"screenshotSoon": "Capture à venir",
+		"title": "Projets choisis",
+		"clientWork": "Projet client",
+		"region": "Afrique de l’Ouest",
+		"places": {
+			"scanifood": "Conakry",
+			"endam": "Sénégal",
+			"visitguinea": "Guinée"
+		},
+		"status": {
+			"live": "En ligne",
+			"in-progress": "En cours",
+			"beta": "Bêta",
+			"delivered": "Phase 1 livrée",
+			"unknown": "[STATUT]"
+		}
+	},
+	"services": {
+		"title": "Services",
+		"link": "Travailler avec moi",
 		"items": {
-			"wekomkom": {
-				"category": "Plateforme de financement · IA · Fullstack"
+			"web": {
+				"title": "Applications web",
+				"text": "Des produits rapides et accessibles en Next.js, prêts à grandir après le MVP."
 			},
-			"visitguinea": {
-				"category": "Tourisme · Développement produit"
+			"mobile": {
+				"title": "Applications mobiles",
+				"text": "Des apps React Native pensées pour les vrais réseaux et les vrais téléphones."
 			},
-			"endam360": {
-				"category": "Logiciel métier · Data"
+			"backend": {
+				"title": "API et backend",
+				"text": "Des services NestJS et PostgreSQL, avec des données bien modélisées et une authentification solide."
+			},
+			"architecture": {
+				"title": "Architecture et CTO",
+				"text": "Une direction technique pour les jeunes équipes, du choix de la stack à la livraison."
 			}
 		}
 	},
-	"expertise": {
-		"eyebrow": "Ce que je fais",
-		"title": "De l'idée<br></br>au produit fiable",
-		"text": "Je conçois et développe des solutions numériques modernes, en mettant l'accent sur la performance, la scalabilité et l'impact concret.",
-		"link": "En savoir plus sur mon approche",
+	"experience": {
+		"title": "Expérience",
+		"present": "Aujourd’hui",
+		"unknownYear": "[ANNÉE]",
 		"items": {
-			"fullstack": "Développement fullstack",
-			"mobile": "Développement mobile",
-			"ai": "Intégration de l'IA",
-			"architecture": "Architecture logicielle",
-			"leadership": "Leadership technique"
+			"endam": {
+				"role": "Lead Developer · ENDAM",
+				"text": "[Deux lignes sur le périmètre : équipe, architecture, livraison.]"
+			},
+			"scanifood": {
+				"role": "Cofondateur · Scanifood",
+				"text": "[Deux lignes sur le périmètre : produit, équipe, premier client.]"
+			}
+		}
+	},
+	"stack": {
+		"title": "Stack",
+		"groups": {
+			"frontend": "Frontend",
+			"backend": "Backend",
+			"mobile": "Mobile",
+			"data": "Données"
 		}
 	},
 	"about": {
-		"eyebrow": "Un peu plus sur moi",
-		"title": "Je tiens à ce que l'on construit, et à la manière de le construire",
-		"text": "Je suis développeur, résolveur de problèmes et éternel apprenant, passionné par la technologie et sa capacité à créer un changement positif.",
-		"link": "En savoir plus sur moi",
-		"portraitAlt": "Alpha Amadou Diallo"
-	},
-	"testimonials": {
-		"eyebrow": "Témoignages",
-		"title": "Ce que disent ceux qui ont travaillé avec moi",
-		"previous": "Témoignage précédent",
-		"next": "Témoignage suivant",
-		"items": {
-			"placeholder1": "Alpha est un développeur talentueux et un excellent coéquipier. Il a mené un projet complexe avec professionnalisme et un vrai sens des responsabilités."
+		"title": "À propos",
+		"text": "Développeur fullstack et entrepreneur à Dakar, je construis des produits pour les marchés francophones d’Afrique de l’Ouest. Je tiens à ce qu’un logiciel résiste aux conditions réelles : réseau instable, usage d’abord mobile, moyens de paiement variés.",
+		"venturesTitle": "Entreprises",
+		"ventures": {
+			"scanifood": "Caisse pour restaurants · Conakry",
+			"visitguinea": "Cartographie touristique · Guinée"
 		}
 	},
 	"contact": {
-		"eyebrow": "Travaillons ensemble",
-		"title": "Vous avez un projet qui compte ?",
-		"text": "Parlons de votre projet, de votre équipe ou d'une future collaboration.",
-		"cta": "Me contacter"
+		"title": "Construisons quelque chose.",
+		"whatsappMissing": "WhatsApp [NUMÉRO]",
+		"form": {
+			"name": "Nom",
+			"message": "Message",
+			"submit": "Écrire l’e-mail",
+			"hint": "Ouvre votre messagerie avec le message prêt à envoyer.",
+			"subject": "Message de {name}"
+		}
+	},
+	"case": {
+		"back": "Tous les projets",
+		"role": "Rôle",
+		"year": "Année",
+		"stack": "Stack",
+		"status": "Statut",
+		"location": "Lieu",
+		"problem": "Problème",
+		"approach": "Approche",
+		"decisions": "Choix techniques",
+		"diagram": "[Schéma d’architecture]",
+		"result": "Résultat",
+		"next": "Projet suivant"
 	},
 	"footer": {
-		"rights": "Tous droits réservés.",
-		"socialLabel": "Réseaux sociaux"
+		"dark": "Sombre",
+		"light": "Clair",
+		"backToTop": "Haut de page"
 	}
 }

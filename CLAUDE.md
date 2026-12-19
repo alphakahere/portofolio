@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Design system
 
-**Read `docs/DESIGN_SYSTEM.md` before creating or modifying any UI.** It is the source of truth for colors, typography, spacing, section order, content rules (no invented testimonials/metrics, real portrait only) and the definition of done (both themes, both languages, responsive, accessible).
+**Read `docs/DESIGN_SYSTEM.md` before creating or modifying any UI.** It is the source of truth for colors, typography, spacing, section order, content rules (no invented metrics, visible placeholders for unknown values) and accessibility. Every change must work in both themes and both languages.
 
 ## Commands
 
@@ -16,32 +16,37 @@ There is no test suite. Don't run `npm run build` while a `next dev` server is r
 
 ## Architecture
 
-Single-page personal portfolio (alphakahere.dev) on Next.js 14 App Router, TypeScript, Tailwind and `next-intl` v3. Deployed on Vercel.
+Personal portfolio (alphakahere.dev), one homepage plus case studies, on Next.js 14 App Router, TypeScript, Tailwind and `next-intl` v3. Deployed on Vercel.
 
 ### Routing and i18n
 
 - Pages live under `src/app/[locale]/`. Locales `en` and `fr` (default `fr`) are defined once in `src/data/site.ts` and used by `src/middleware.ts`, `src/i18n.ts` and `generateStaticParams` in the layout.
 - The layout and page call `unstable_setRequestLocale(locale)` for static rendering; keep this in any new `[locale]` route. Metadata is translated through `generateMetadata` (`meta.*` keys).
-- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Navbar and Footer are rendered by the layout.
+- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Case studies are at `src/app/[locale]/work/[slug]/page.tsx`. Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
+- The first visit to `/` follows `Accept-Language`, with `fr` as fallback.
 
 ### Content
 
-- **Translated text** is in `messages/en.json` and `messages/fr.json`, which must have identical keys. Inline markup uses next-intl rich text (`t.rich`) with tags like `<em>`, `<b>`, `<accent>` and `<br></br>` (rendered with `lineBreak` from `SectionHeading`).
-- **Non-translated data** is typed in `src/data/`: `site.ts` (URLs, email, nav items), `projects.ts` (slug, image, tech, link) and `testimonials.ts`. Components join the two by key, e.g. `t(\`items.${project.slug}.category\`)`.
-- Projects with `image: null` render a neutral placeholder card. Cards only become links when `href` is set.
-- `testimonials.ts` currently holds a **placeholder** testimonial that must be replaced with a real one before deploying.
+- **Interface text** is in `messages/en.json` and `messages/fr.json`, which must have identical keys.
+- **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows, the mini map and the case studies.
+- **Other data** is typed in `src/data/`: `site.ts` (URLs, email, nav) and `profile.ts` (stats, services, experience, stack, ventures). Components join it to messages by key.
+- Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`, `[STATUS]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
+- ENDAM may only be published with the client's written approval.
 
 ### Components
 
-- `components/layout/`: Navbar (sticky; desktop links plus `MobileMenu`), Footer.
-- `components/sections/`: one component per homepage section.
-- `components/ui/`: shared primitives. `Button.tsx` (`ButtonLink`, primary/secondary) is the only button style. Also `SectionHeading` (eyebrow + serif `h2`), `ThemeToggle`, `LanguageSwitcher`, `Wordmark`, `Arcs` (decorative circles).
-- Everything is a server component except `ThemeToggle`, `MobileMenu` and `TestimonialCarousel`. Those receive translated strings as props, so no `NextIntlClientProvider` is needed.
+- `components/layout/`: Navbar, MobileMenu, Footer, ThemeProvider.
+- `components/sections/`: one component per homepage section. `Section.tsx` is the shared wrapper (border, rhythm, h2, reveal).
+- `components/work/`: project rows; `WorkList` owns the hover state shared with the mini map.
+- `components/map/`: the graticule motif (hero, contact, mini map).
+- `components/ui/`: shared primitives. `Button` is the only button style.
+- Server components by default. Client components receive translated strings as props, so no `NextIntlClientProvider` is needed.
+- The contact form has no backend: it opens a prefilled `mailto:`.
 
 ### Theming and styling
 
-- Colors are semantic tokens: CSS variables in `src/app/globals.css` (`:root` = light, `.dark` = dark) mapped to Tailwind colors in `tailwind.config.ts` (`background`, `foreground`, `surface`, `muted`, `border`, `primary`, `accent`, `success`). Never hardcode theme colors.
-- Dark mode is class-based (`darkMode: "class"`). An inline script in the layout `<head>` applies the stored theme or the system preference before first paint; `ThemeToggle` flips the class and saves it to `localStorage`. To force dark tokens on one block, add `className="dark"` to it (the Testimonials band does this).
-- Tailwind's `fontSize` and `borderRadius` scales are overridden to match the design system. Fonts come from `next/font`: Instrument Serif (`font-serif`, headings), Inter (`font-sans`, UI) and JetBrains Mono (`font-mono`).
-- Shared component classes in `globals.css`: `.page-container` (max width plus padding), `.section` (vertical rhythm), `.eyebrow` (dot + uppercase label) and `.link-arrow`.
-- Remote images are allowed only from `picsum.photos` and `i.imgur.com` (`next.config.js`); local images are in `public/images/`. Path alias `@/*` → `src/*`.
+- Tailwind v3. Colors are semantic tokens: CSS variables (RGB channels) in `src/app/globals.css` mapped in `tailwind.config.ts`. Never hardcode theme colors.
+- Dark mode is class-based through `next-themes`, dark by default. Theme-dependent icons and labels are switched with CSS (`dark:`) to avoid hydration mismatches.
+- Tailwind's `fontSize` and `borderRadius` scales are overridden to match the design system; sizes from `text-xl` up include their tracking and line height. Fonts are Geist Sans and Geist Mono (`geist` package).
+- Shared classes in `globals.css`: `.page-container`, `.section`, `.eyebrow`, `.map-pulse`.
+- Path alias `@/*` → `src/*`. The package manager is Yarn (`package-lock.json` is stale).

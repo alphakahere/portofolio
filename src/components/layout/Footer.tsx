@@ -1,61 +1,26 @@
-import { useTranslations } from "next-intl";
-import { Github, Linkedin, Mail } from "lucide-react";
-import { navItems, site } from "@/data/site";
-import Wordmark from "@/components/ui/Wordmark";
-
-const socials = [
-	{ label: "LinkedIn", href: site.linkedin, Icon: Linkedin },
-	{ label: "GitHub", href: site.github, Icon: Github },
-	{ label: "Email", href: `mailto:${site.email}`, Icon: Mail },
-];
+import { useLocale, useTranslations } from "next-intl";
+import { site } from "@/data/site";
 
 export default function Footer() {
 	const t = useTranslations("footer");
-	const nav = useTranslations("nav");
+	const locale = useLocale();
 
 	return (
 		<footer className="border-t border-border">
-			<div className="page-container flex flex-col items-center gap-6 py-10 text-center lg:flex-row lg:justify-between lg:text-left">
-				<Wordmark className="text-base" />
-
-				<nav aria-label={nav("mainLabel")}>
-					<ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-						{navItems.map((item) => (
-							<li key={item.key}>
-								<a
-									href={item.href}
-									{...("external" in item
-										? { target: "_blank", rel: "noopener noreferrer" }
-										: {})}
-									className="rounded-sm text-sm text-foreground/80 transition-colors duration-150 hover:text-foreground"
-								>
-									{nav(item.key)}
-								</a>
-							</li>
-						))}
-					</ul>
-				</nav>
-
-				<ul aria-label={t("socialLabel")} className="flex items-center gap-4">
-					{socials.map(({ label, href, Icon }) => (
-						<li key={label}>
-							<a
-								href={href}
-								aria-label={label}
-								{...(href.startsWith("http")
-									? { target: "_blank", rel: "noopener noreferrer" }
-									: {})}
-								className="flex h-9 w-9 items-center justify-center rounded-full text-foreground transition-colors duration-150 hover:bg-surface-secondary hover:text-accent"
-							>
-								<Icon size={18} aria-hidden="true" />
-							</a>
-						</li>
-					))}
-				</ul>
-
-				<p className="text-xs text-muted">
-					© {new Date().getFullYear()} {site.name}. {t("rights")}
-				</p>
+			<div className="page-container flex min-h-[72px] flex-wrap items-center justify-between gap-x-6 font-mono text-xs text-foreground-muted">
+				<span>
+					© {new Date().getFullYear()} {site.name}
+				</span>
+				<span>
+					{locale.toUpperCase()} · <span className="dark:hidden">{t("light")}</span>
+					<span className="hidden dark:inline">{t("dark")}</span>
+				</span>
+				<a
+					href="#main"
+					className="inline-flex h-11 items-center transition-colors hover:text-foreground"
+				>
+					{t("backToTop")} ↑
+				</a>
 			</div>
 		</footer>
 	);

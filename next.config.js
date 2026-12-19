@@ -4,6 +4,7 @@ const withNextIntl = createNextIntlPlugin();
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	transpilePackages: ["geist"], // needed by next/font on Next 14
 	images: {
 		remotePatterns: [
 			{
