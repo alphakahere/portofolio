@@ -63,6 +63,7 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 - Container: `max-width: 1280px`, padding 32px (20px on mobile): `.page-container`.
 - Separators: `border-t border-border` between timeline and ventures rows, never between sections or projects.
 - Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags, all header controls).
+- Scrollbars (page and code blocks): 6px `foreground-muted` pill at 50%, full strength on hover, transparent track.
 - Shadows: none. Elevation = border + `bg-surface`.
 - Nav: sticky, 64px, translucent background with blur, no bottom border.
 - Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Header controls: the language thumb slides and the theme cross-fades, 250–300ms ease-out. Nothing else animated beyond hover colors. `prefers-reduced-motion: reduce` disables all of it.
@@ -109,7 +110,7 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **Experience**, `/[locale]/experience`: timeline.
 
 - **Blog**, `/[locale]/blog`: article rows (date, reading time, title, excerpt), no cover images.
-- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue.
+- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
 
 In the menu, Projects scrolls to its homepage section; Experience, About and Blog open their page, and the current page is filled.
 

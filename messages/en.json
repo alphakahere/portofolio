@@ -113,7 +113,9 @@
 		"frenchNotice": "This article is written in French.",
 		"source": "Source code",
 		"demo": "Demo",
-		"next": "Next article"
+		"next": "Next article",
+		"copy": "Copy",
+		"copied": "Copied"
 	},
 	"contact": {
 		"title": "Let’s build something."

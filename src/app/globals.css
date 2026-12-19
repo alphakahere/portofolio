@@ -60,6 +60,33 @@
 		@apply rounded-sm outline outline-2 outline-offset-2 outline-accent;
 	}
 
+	/* Scrollbars: thin pill on a transparent track. The transparent border insets the thumb
+	   while keeping a 12px grab area. */
+	::-webkit-scrollbar {
+		width: 12px;
+		height: 12px;
+	}
+	::-webkit-scrollbar-track,
+	::-webkit-scrollbar-corner {
+		background: transparent;
+	}
+	::-webkit-scrollbar-thumb {
+		border: 3px solid transparent;
+		border-radius: 9999px;
+		background: rgb(var(--foreground-muted) / 0.5) content-box;
+	}
+	::-webkit-scrollbar-thumb:hover,
+	::-webkit-scrollbar-thumb:active {
+		background-color: rgb(var(--foreground-muted));
+	}
+	/* Firefox only: in Chrome, these properties would disable the rules above */
+	@supports not selector(::-webkit-scrollbar) {
+		* {
+			scrollbar-width: thin;
+			scrollbar-color: rgb(var(--foreground-muted) / 0.5) transparent;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;

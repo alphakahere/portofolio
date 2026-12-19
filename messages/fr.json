@@ -113,7 +113,9 @@
 		"frenchNotice": "Cet article est rédigé en français.",
 		"source": "Code source",
 		"demo": "Démo",
-		"next": "Article suivant"
+		"next": "Article suivant",
+		"copy": "Copier",
+		"copied": "Copié"
 	},
 	"contact": {
 		"title": "Construisons quelque chose."
