@@ -84,7 +84,8 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
 - **ThemeToggle**: 44×44 round icon button whose label describes the action.
 - **Icon buttons** (`.icon-button`: theme, menu, social links): 44px circle. On hover, an inset circle filled with `border` grows in over 200ms, like the active language segment, and the icon turns `foreground`. Social links use `.icon-button-full`, where the fill covers the whole circle.
-- **SocialLinks**: 44px round icon links in the hero (`.icon-button`). A missing URL shows as a dashed, inert circle.
+- **ContactLinks** (About): social profiles with icon and name in two columns, then the email under a divider.
+- **SocialLinks**: 44px round icon links in the hero (`.icon-button`).
 
 ## 6. Map motif
 
@@ -108,7 +109,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 7. **Footer**: copyright, locale and theme state, back to top.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
-- **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact link and practical facts right (portrait first on phones), then How I work (4 principles), Technologies as grouped mono lists, and Right now. No logo wall.
+- **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact links and practical facts right (portrait first on phones), then How I work (4 principles), Technologies as grouped icon chips (monochrome), and Right now. No logo wall.
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
@@ -151,5 +152,5 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - Scanifood logo.
 - Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
 - Case studies: problem, approach, year, architecture diagram, metrics.
-- Instagram URL and CV (PDF).
+- CV (PDF).
 - Written approval to feature ENDAM.

@@ -11,16 +11,16 @@ function XLogo() {
 	);
 }
 
-const iconProps = { size: 18, strokeWidth: 1.6, "aria-hidden": true } as const;
+export const iconProps = { size: 18, strokeWidth: 1.6, "aria-hidden": true } as const;
 
-const socials = [
+export const socials = [
 	{ label: "LinkedIn", href: site.linkedin, icon: <Linkedin {...iconProps} /> },
 	{ label: "GitHub", href: site.github, icon: <Github {...iconProps} /> },
 	{ label: "Instagram", href: site.instagram, icon: <Instagram {...iconProps} /> },
 	{ label: "X", href: site.x, icon: <XLogo /> },
 ];
 
-/** Round icon links. A profile without a URL shows as a dashed, inert placeholder. */
+/** Round icon links. */
 export default function SocialLinks() {
 	const t = useTranslations("hero");
 
@@ -28,25 +28,15 @@ export default function SocialLinks() {
 		<ul aria-label={t("socialLabel")} className="flex flex-wrap gap-2">
 			{socials.map(({ label, href, icon }) => (
 				<li key={label}>
-					{href ? (
-						<a
-							href={href}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label={label}
-							className="icon-button icon-button-full"
-						>
-							{icon}
-						</a>
-					) : (
-						<span
-							title={`${label} [URL]`}
-							className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-dashed border-border text-foreground-muted"
-						>
-							{icon}
-							<span className="sr-only">{label} [URL]</span>
-						</span>
-					)}
+					<a
+						href={href}
+						target="_blank"
+						rel="noopener noreferrer"
+						aria-label={label}
+						className="icon-button icon-button-full"
+					>
+						{icon}
+					</a>
 				</li>
 			))}
 		</ul>

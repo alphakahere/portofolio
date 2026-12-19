@@ -110,7 +110,8 @@
 			"frontend": "Frontend",
 			"backend": "Backend",
 			"mobile": "Mobile",
-			"data": "Données"
+			"data": "Données",
+			"tools": "Outils"
 		}
 	},
 	"about": {
@@ -173,7 +174,8 @@
 				"label": "Je recherche",
 				"text": "[Le type de projet, d’équipe ou de poste que vous voulez ensuite.]"
 			}
-		}
+		},
+		"follow": "Me suivre"
 	},
 	"blog": {
 		"title": "Blog",

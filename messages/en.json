@@ -110,7 +110,8 @@
 			"frontend": "Frontend",
 			"backend": "Backend",
 			"mobile": "Mobile",
-			"data": "Data"
+			"data": "Data",
+			"tools": "Tools"
 		}
 	},
 	"about": {
@@ -173,7 +174,8 @@
 				"label": "Looking for",
 				"text": "[The kind of project, team or role you want next.]"
 			}
-		}
+		},
+		"follow": "Follow me"
 	},
 	"blog": {
 		"title": "Blog",

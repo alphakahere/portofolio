@@ -26,11 +26,13 @@ export const experience = [
 	stack: readonly string[];
 }[];
 
+/** Each item needs an icon in `tech-icons.ts`. */
 export const stackGroups = [
-	{ key: "frontend", items: ["Next.js", "React", "Tailwind CSS"] },
-	{ key: "backend", items: ["NestJS", "Express", "Symfony"] },
+	{ key: "frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
+	{ key: "backend", items: ["NestJS", "Express", "Symfony", "Firebase", "Supabase"] },
 	{ key: "mobile", items: ["React Native"] },
 	{ key: "data", items: ["PostgreSQL · PostGIS", "Prisma", "Redis"] },
+	{ key: "tools", items: ["Git", "Docker", "Vercel", "Claude", "Codex"] },
 ] as const;
 
 /** About page. TODO: replace the bracketed texts in messages (`about.*`). */

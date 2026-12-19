@@ -4,6 +4,7 @@ import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import PageSection from "@/components/layout/PageSection";
 import PageShell from "@/components/layout/PageShell";
 import Stack from "@/components/sections/Stack";
+import ContactLinks from "@/components/ui/ContactLinks";
 import TextLink from "@/components/ui/TextLink";
 import { facts, nowItems, principles } from "@/data/profile";
 import type { Locale } from "@/data/site";
@@ -25,7 +26,6 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 export default async function AboutPage({ params: { locale } }: Props) {
 	unstable_setRequestLocale(locale);
 	const t = await getTranslations("about");
-	const tHero = await getTranslations("hero");
 
 	return (
 		<PageShell title={t("title")}>
@@ -38,9 +38,7 @@ export default async function AboutPage({ params: { locale } }: Props) {
 						sizes="340px"
 						className="h-auto w-full max-w-[340px] rotate-3 rounded-md grayscale border border-border"
 					/>
-					<TextLink href={`/${locale}#contact`} className="mt-6">
-						{tHero("secondaryCta")}
-					</TextLink>
+					<ContactLinks className="mt-10 max-w-[340px]" />
 				</div>
 				<div className="max-w-[640px] space-y-5 text-foreground-secondary lg:col-start-1 lg:row-span-2 lg:row-start-1">
 					<p className="text-lg text-foreground md:text-[20px]">{t("text")}</p>

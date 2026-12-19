@@ -13,8 +13,7 @@ export const site = {
 	linkedin: "https://www.linkedin.com/in/alphakahere/",
 	github: "https://github.com/alphakahere",
 	x: "https://x.com/alphakahere",
-	/** TODO: profile URL. `null` shows a dashed placeholder in the hero. */
-	instagram: null as string | null,
+	instagram: "https://www.instagram.com/alphakahere/",
 	/** TODO: e.g. "/cv.pdf" (file in /public). The download button is hidden while `null`. */
 	cv: null as string | null,
 };
