@@ -11,8 +11,8 @@ export const services = ["web", "mobile", "backend", "architecture"] as const;
 
 /** TODO: set `start` (`null` shows [YEAR]) and replace the bracketed scope lines in messages. */
 export const experience = [
-	{ key: "endam", start: null, stack: ["Express", "React", "Mapbox"] },
-	{ key: "scanifood", start: null, stack: ["Symfony", "Next.js"] },
+	{ key: "endam", company: "ENDAM", start: null, stack: ["Express", "React", "Mapbox"] },
+	{ key: "scanifood", company: "Scanifood", start: null, stack: ["Symfony", "Next.js"] },
 ] as const;
 
 export const stackGroups = [

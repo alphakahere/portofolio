@@ -6,7 +6,8 @@ import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import { Badge, TagList } from "@/components/ui/Tag";
 import StatBlock from "@/components/ui/StatBlock";
 import { formatCoordinates, projects } from "@/data/projects";
-import { site, type Locale } from "@/data/site";
+import type { Locale } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: { locale: Locale; slug: string } };
 
@@ -19,24 +20,13 @@ export function generateStaticParams() {
 export function generateMetadata({ params: { locale, slug } }: Props): Metadata {
 	const project = projects.find((p) => p.slug === slug);
 	if (!project) return {};
-	const title = `${project.name} · ${site.name}`;
-	const description = project.pitch[locale];
-	const url = (l: Locale) => `${site.url}/${l}/work/${slug}`;
-	return {
-		title,
-		description,
-		alternates: { canonical: url(locale), languages: { en: url("en"), fr: url("fr") } },
-		openGraph: {
-			type: "article",
-			locale: locale === "fr" ? "fr_FR" : "en_US",
-			url: url(locale),
-			title,
-			description,
-			siteName: site.name,
-			images: [{ url: "/images/profile.png", alt: site.author }],
-		},
-		twitter: { card: "summary_large_image", title, description, images: ["/images/profile.png"] },
-	};
+	return pageMetadata({
+		locale,
+		path: `/work/${slug}`,
+		title: project.name,
+		description: project.pitch[locale],
+		type: "article",
+	});
 }
 
 function Meta({ label, children }: { label: string; children: ReactNode }) {

@@ -16,32 +16,31 @@ There is no test suite. Don't run `npm run build` while a `next dev` server is r
 
 ## Architecture
 
-Personal portfolio (alphakahere.dev), one homepage plus case studies, on Next.js 14 App Router, TypeScript, Tailwind and `next-intl` v3. Deployed on Vercel.
+Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case-study pages, on Next.js 14 App Router, TypeScript, Tailwind and `next-intl` v3. Deployed on Vercel.
 
 ### Routing and i18n
 
 - Pages live under `src/app/[locale]/`. Locales `en` and `fr` (default `fr`) are defined once in `src/data/site.ts` and used by `src/middleware.ts`, `src/i18n.ts` and `generateStaticParams` in the layout.
 - The layout and page call `unstable_setRequestLocale(locale)` for static rendering; keep this in any new `[locale]` route. Metadata is translated through `generateMetadata` (`meta.*` keys).
-- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Case studies are at `src/app/[locale]/work/[slug]/page.tsx`. Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
+- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Other pages: `about/`, `experience/` (both use `PageShell`) and case studies in `work/[slug]/`. Inner pages build their metadata with `pageMetadata` (`src/lib/metadata.ts`). Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
 - The first visit to `/` follows `Accept-Language`, with `fr` as fallback.
 
 ### Content
 
 - **Interface text** is in `messages/en.json` and `messages/fr.json`, which must have identical keys.
-- **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows, the mini map and the case studies.
+- **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows and the case studies.
 - **Other data** is typed in `src/data/`: `site.ts` (URLs, email, nav) and `profile.ts` (stats, services, experience, stack, ventures). Components join it to messages by key.
 - Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`, `[STATUS]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
 - ENDAM may only be published with the client's written approval.
 
 ### Components
 
-- `components/layout/`: Navbar, MobileMenu, Footer, ThemeProvider.
-- `components/sections/`: one component per homepage section. `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
-- `components/work/`: project rows; `WorkList` owns the hover state shared with the mini map.
-- `components/map/`: the graticule motif (hero, contact, mini map).
+- `components/layout/`: Navbar, NavPill, MobileMenu, Footer, PageShell, ThemeProvider.
+- `components/sections/`: one component per homepage section, plus `Stack` (About page). `Section.tsx` is the shared wrapper (rhythm, h2, reveal).
+- `components/work/`: project rows and the experience card beside them.
+- `components/map/`: the graticule motif (hero, contact).
 - `components/ui/`: shared primitives. `Button` is the only button style.
 - Server components by default. Client components receive translated strings as props, so no `NextIntlClientProvider` is needed.
-- The contact form has no backend: it opens a prefilled `mailto:`.
 
 ### Theming and styling
 

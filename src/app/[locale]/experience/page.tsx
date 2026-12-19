@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
+import PageShell from "@/components/layout/PageShell";
+import TimelineItem from "@/components/ui/TimelineItem";
+import { experience } from "@/data/profile";
+import type { Locale } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
+
+type Props = { params: { locale: Locale } };
+
+export async function generateMetadata({ params: { locale } }: Props): Promise<Metadata> {
+	const t = await getTranslations({ locale, namespace: "experience" });
+	return pageMetadata({
+		locale,
+		path: "/experience",
+		title: t("title"),
+		description: t("metaDescription"),
+	});
+}
+
+export default async function ExperiencePage({ params: { locale } }: Props) {
+	unstable_setRequestLocale(locale);
+	const t = await getTranslations("experience");
+
+	return (
+		<PageShell title={t("title")}>
+			<ol className="border-b border-border">
+				{experience.map(({ key, company, start, stack }) => (
+					<TimelineItem
+						key={key}
+						id={key}
+						dates={`${start ?? t("unknownYear")} – ${t("present")}`}
+						role={`${t(`items.${key}.role`)} · ${company}`}
+						text={t(`items.${key}.text`)}
+						stack={stack}
+					/>
+				))}
+			</ol>
+		</PageShell>
+	);
+}

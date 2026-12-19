@@ -1,45 +1,37 @@
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { Badge, Tag } from "@/components/ui/Tag";
-import type { Project } from "@/data/projects";
+import { formatCoordinates, type Project } from "@/data/projects";
+import type { Locale } from "@/data/site";
 
-/** Display strings, already translated. */
-export type ProjectRowData = {
-	slug: Project["slug"];
-	href: string;
-	index: string;
-	name: string;
-	pitch: string;
-	place: string;
-	status: string;
-	tags: string[];
-	role: string;
-};
+/** The whole row links to the case study. Details sit under the pitch at `lg`, where the card narrows the list. */
+export default function ProjectRow({ project }: { project: Project }) {
+	const t = useTranslations("work");
+	const locale = useLocale() as Locale;
+	const tags = [...(project.clientWork ? [t("clientWork")] : []), ...project.rowStack];
 
-type Props = { project: ProjectRowData; onActive: () => void };
-
-export default function ProjectRow({ project, onActive }: Props) {
 	return (
 		<Link
-			href={project.href}
-			onMouseEnter={onActive}
-			onFocus={onActive}
-			className="group grid items-start gap-4 border-t border-border py-7 transition-colors hover:bg-surface md:grid-cols-[56px_1.3fr_1fr] md:gap-6 md:px-4"
+			href={`/${locale}/work/${project.slug}`}
+			className="group grid items-start gap-4 rounded-md py-7 transition-colors hover:bg-surface md:grid-cols-[40px_1.3fr_1fr] md:-mx-4 md:gap-6 md:px-4 lg:grid-cols-[40px_1fr] xl:grid-cols-[40px_1.3fr_1fr]"
 		>
 			<span className="font-mono text-sm text-foreground-muted">{project.index}</span>
 			<div>
 				<h3 className="text-3xl font-semibold">{project.name}</h3>
-				<p className="mt-2 text-foreground-secondary">{project.pitch}</p>
-				<p className="mt-3 font-mono text-xs text-foreground-muted">{project.place}</p>
+				<p className="mt-2 text-foreground-secondary">{project.pitch[locale]}</p>
+				<p className="mt-3 font-mono text-xs text-foreground-muted">
+					{formatCoordinates(project.coordinates)} · {t(`places.${project.slug}`)}
+				</p>
 			</div>
-			<div>
+			<div className="lg:col-start-2 xl:col-start-auto">
 				<div className="flex flex-wrap gap-1.5">
-					<Badge>{project.status}</Badge>
-					{project.tags.map((tag) => (
+					<Badge>{t(`status.${project.status ?? "unknown"}`)}</Badge>
+					{tags.map((tag) => (
 						<Tag key={tag}>{tag}</Tag>
 					))}
 				</div>
 				<div className="mt-3 flex items-center justify-between gap-4">
-					<p className="font-mono text-xs text-foreground-muted">{project.role}</p>
+					<p className="font-mono text-xs text-foreground-muted">{project.role[locale]}</p>
 					<span
 						aria-hidden="true"
 						className="font-mono text-lg leading-none text-foreground-secondary transition-colors group-hover:text-accent"

@@ -15,15 +15,15 @@ export const site = {
 	x: "https://x.com/alphakahere",
 	/** TODO: profile URL. `null` shows a dashed placeholder in the hero. */
 	instagram: null as string | null,
-	/** TODO: e.g. "https://wa.me/221XXXXXXXXX". `null` shows a visible placeholder. */
-	whatsapp: null as string | null,
+	/** TODO: e.g. "/cv.pdf" (file in /public). The download button is hidden while `null`. */
+	cv: null as string | null,
 };
 
-/** Header navigation. `key` maps to `nav.<key>` in messages, `hash` to a homepage section. */
+/** Header navigation. `key` maps to `nav.<key>` in messages, `path` is appended to `/<locale>`. */
 export const navItems = [
-	{ key: "projects", hash: "work" },
-	{ key: "services", hash: "services" },
-	{ key: "experience", hash: "experience" },
-	{ key: "about", hash: "about" },
-	{ key: "contact", hash: "contact" },
+	{ key: "about", path: "/about" },
+	{ key: "services", path: "#services" },
+	{ key: "projects", path: "#work" },
+	{ key: "experience", path: "/experience" },
+	{ key: "contact", path: "#contact" },
 ] as const;

@@ -32,7 +32,6 @@
 	"work": {
 		"title": "Projets choisis",
 		"clientWork": "Projet client",
-		"region": "Afrique de l’Ouest",
 		"places": {
 			"scanifood": "Conakry",
 			"endam": "Sénégal",
@@ -70,15 +69,18 @@
 	},
 	"experience": {
 		"title": "Expérience",
+		"metaDescription": "Le parcours d’Alpha Diallo : lead developer sur ENDAM et cofondateur de Scanifood.",
 		"present": "Aujourd’hui",
 		"unknownYear": "[ANNÉE]",
+		"explore": "Voir mon parcours",
+		"downloadCv": "Télécharger mon CV",
 		"items": {
 			"endam": {
-				"role": "Lead Developer · ENDAM",
+				"role": "Lead Developer",
 				"text": "[Deux lignes sur le périmètre : équipe, architecture, livraison.]"
 			},
 			"scanifood": {
-				"role": "Cofondateur · Scanifood",
+				"role": "Cofondateur",
 				"text": "[Deux lignes sur le périmètre : produit, équipe, premier client.]"
 			}
 		}
@@ -94,6 +96,7 @@
 	},
 	"about": {
 		"title": "À propos",
+		"metaDescription": "Alpha Diallo, développeur fullstack et entrepreneur à Dakar, construit des produits pour les marchés francophones d’Afrique de l’Ouest.",
 		"text": "Développeur fullstack et entrepreneur à Dakar, je construis des produits pour les marchés francophones d’Afrique de l’Ouest. Je tiens à ce qu’un logiciel résiste aux conditions réelles : réseau instable, usage d’abord mobile, moyens de paiement variés.",
 		"venturesTitle": "Entreprises",
 		"ventures": {
@@ -102,15 +105,7 @@
 		}
 	},
 	"contact": {
-		"title": "Construisons quelque chose.",
-		"whatsappMissing": "WhatsApp [NUMÉRO]",
-		"form": {
-			"name": "Nom",
-			"message": "Message",
-			"submit": "Écrire l’e-mail",
-			"hint": "Ouvre votre messagerie avec le message prêt à envoyer.",
-			"subject": "Message de {name}"
-		}
+		"title": "Construisons quelque chose."
 	},
 	"case": {
 		"back": "Tous les projets",

@@ -1,33 +1,22 @@
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import Section from "./Section";
-import WorkList from "@/components/work/WorkList";
-import { formatCoordinates, projects } from "@/data/projects";
-import type { Locale } from "@/data/site";
+import ExperienceCard from "@/components/work/ExperienceCard";
+import ProjectRow from "@/components/work/ProjectRow";
+import { projects } from "@/data/projects";
 
 export default function SelectedWork() {
 	const t = useTranslations("work");
-	const locale = useLocale() as Locale;
 
 	return (
-		<Section
-			id="work"
-			title={t("title")}
-			aside={`${projects[0].index} – ${projects[projects.length - 1].index}`}
-		>
-			<WorkList
-				mapLabel={t("region")}
-				projects={projects.map((project) => ({
-					slug: project.slug,
-					href: `/${locale}/work/${project.slug}`,
-					index: project.index,
-					name: project.name,
-					pitch: project.pitch[locale],
-					place: `${formatCoordinates(project.coordinates)} · ${t(`places.${project.slug}`)}`,
-					status: t(`status.${project.status ?? "unknown"}`),
-					tags: [...(project.clientWork ? [t("clientWork")] : []), ...project.rowStack],
-					role: project.role[locale],
-				}))}
-			/>
+		<Section id="work" title={t("title")}>
+			<div className="grid items-start gap-12 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px] xl:gap-14">
+				<div>
+					{projects.map((project) => (
+						<ProjectRow key={project.slug} project={project} />
+					))}
+				</div>
+				<ExperienceCard />
+			</div>
 		</Section>
 	);
 }

@@ -11,7 +11,7 @@ A minimal, typographic portfolio with one recurring motif: a **map graticule** (
 - Typography carries the design. No stock photos, no decorative illustrations, no heavy shadows.
 - Sections are separated by whitespace only, with no divider lines. 1px borders separate rows and outline containers.
 - Blue is rare and meaningful: primary CTAs, links, focus rings, city dots, hover states. Everything else is black, white, grays.
-- The map motif appears only in the hero, the contact section and the project mini map.
+- The map motif appears only in the hero and the contact section.
 - Motion is subtle: scroll reveal, dot pulse and the language and theme switches only.
 
 ## 2. Color tokens
@@ -61,7 +61,7 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 
 - Spacing grid: 4px. Section vertical padding: 88px desktop, 64px mobile. Hero: 112px top, 96px bottom on desktop.
 - Container: `max-width: 1280px`, padding 32px (20px on mobile): `.page-container`.
-- Separators: `border-t border-border` between rows inside a section, never between sections.
+- Separators: `border-t border-border` between timeline and ventures rows, never between sections or projects.
 - Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags, all header controls).
 - Shadows: none. Elevation = border + `bg-surface`.
 - Nav: sticky, 64px, translucent background with blur, no bottom border.
@@ -75,14 +75,13 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **TextLink**: accent text with a trailing `→`.
 - **Tag** (stack): mono 12, pill, border. **Badge** (status): mono 12, pill, `accent-subtle` background, accent text.
 - **StatBlock**: 48px number, mono eyebrow label, separated by borders (case studies). The hero uses the same look in `HeroStats`, as compact rows on phones.
-- **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. `surface` background and accent arrow on hover. One column below `md`.
-- **MiniMap** (`components/map`): 200×240, hidden below `lg`. Dots are projected from each project's real coordinates. The hovered or focused project is at full opacity, the others at 50%.
+- **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. No divider lines; rounded `surface` background and accent arrow on hover. One column below `md`.
+- **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
 - **ThemeToggle**: 44×44 round icon button whose label describes the action.
 - **Icon buttons** (`.icon-button`: theme, menu, social links): 44px circle. On hover, an inset circle filled with `border` grows in over 200ms, like the active language segment, and the icon turns `foreground`. Social links use `.icon-button-full`, where the fill covers the whole circle.
 - **SocialLinks**: 44px round icon links in the hero (`.icon-button`). A missing URL shows as a dashed, inert circle.
-- **FormField**: real `<label>` above, transparent bordered control.
 
 ## 6. Map motif
 
@@ -97,15 +96,18 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 ## 7. Page structure (order)
 
-1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (Projects, Services, Experience, About), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
+1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Services, Projects, Experience), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
 2. **Hero**: status eyebrow, h1, 3 key figures, two CTAs, social icons (LinkedIn, GitHub, Instagram, X), map motif.
-3. **Selected work**: 3 ProjectRows + MiniMap.
-4. **Services**: 4 columns, mono numbers, "Work with me" link.
-5. **Experience**: timeline.
-6. **Stack**: grouped mono lists. No logo wall.
-7. **About + Ventures**: bio left, discreet ventures rows right.
-8. **Contact**: giant closing line, primary CTA, WhatsApp / LinkedIn / GitHub, minimal form.
-9. **Footer**: copyright, locale and theme state, back to top.
+3. **Services**: 4 columns, mono numbers, "Work with me" link.
+4. **Selected work**: 3 ProjectRows on the left, ExperienceCard on the right.
+5. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
+6. **Footer**: copyright, locale and theme state, back to top.
+
+Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
+- **About**, `/[locale]/about`: bio left, ventures rows linking to their case studies right, then the stack as grouped mono lists. No logo wall.
+- **Experience**, `/[locale]/experience`: timeline.
+
+In the menu, Projects and Services scroll to homepage sections; Experience and About open their page, and the current page is filled.
 
 Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack, status, coordinates), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
 
@@ -139,5 +141,5 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - VisitGuinea status; demo or live links for the three projects.
 - Experience dates and scope lines.
 - Case studies: problem, approach, year, architecture diagram, metrics.
-- WhatsApp number and Instagram URL.
+- Instagram URL and CV (PDF).
 - Written approval to feature ENDAM.

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 
 export default function MobileMenu({ links, navLabel, openLabel, closeLabel }: Props) {
 	const [open, setOpen] = useState(false);
+	const pathname = usePathname();
 
 	useEffect(() => {
 		if (!open) return;
@@ -45,7 +47,8 @@ export default function MobileMenu({ links, navLabel, openLabel, closeLabel }: P
 								<Link
 									href={href}
 									onClick={() => setOpen(false)}
-									className="block py-4 text-xl font-semibold text-foreground"
+									aria-current={pathname === href ? "page" : undefined}
+									className="block py-4 text-xl font-semibold text-foreground aria-[current]:text-accent"
 								>
 									{label}
 								</Link>
