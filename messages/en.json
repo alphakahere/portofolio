@@ -18,16 +18,19 @@
 		"skipToContent": "Skip to content"
 	},
 	"hero": {
-		"eyebrow": "Fullstack developer · Dakar, Senegal · Available for freelance and full-time",
-		"headline": "I build products for West Africa’s <nb>real-world</nb> markets.",
-		"primaryCta": "View projects",
+		"eyebrow": "Dakar, Senegal",
+		"headline": "Hi, I’m Alpha <nb>Amadou Diallo.</nb>",
+		"lead": "As a full-stack developer and product builder, I design and develop modern digital products, from concept to launch.",
+		"leadSecondary": "I help companies and entrepreneurs turn their ideas into tangible web and mobile solutions.",
+		"portraitAlt": "Portrait of Alpha Amadou Diallo, smiling",
+		"primaryCta": "My projects",
 		"secondaryCta": "Contact me",
 		"socialLabel": "Social profiles"
 	},
 	"stats": {
-		"years": "years building",
-		"products": "products shipped",
-		"markets": "markets · Senegal, Guinea"
+		"years": "years of experience",
+		"projects": "projects built",
+		"client": "client projects"
 	},
 	"work": {
 		"title": "Selected work",

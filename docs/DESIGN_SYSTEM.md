@@ -11,7 +11,7 @@ A minimal, typographic portfolio with one recurring motif: a **map graticule** (
 - Typography carries the design. No stock photos, no decorative illustrations, no heavy shadows.
 - Sections are separated by whitespace only, with no divider lines. 1px borders separate rows and outline containers.
 - Blue is rare and meaningful: primary CTAs, links, focus rings, city dots, hover states. Everything else is black, white, grays.
-- The map motif appears only in the hero and the contact section.
+- The map motif appears only in the contact section.
 - Motion is subtle: scroll reveal, dot pulse and the language and theme switches only.
 
 ## 2. Color tokens
@@ -45,7 +45,7 @@ Geist Sans for headings and body. Geist Mono for metadata, tags, coordinates, ye
 
 | Role | Size | Weight | Tracking | Line height | Class |
 |---|---|---|---|---|---|
-| Hero h1 | 88 desktop, 44 mobile (36 at 320px) | 600 | -0.045em | 1.02 | `md:text-7xl` |
+| Hero h1 | 72 desktop, 40 mobile (32 at 320px) | 600 | -0.045em | 1.02 | `md:text-6xl` |
 | Closing statement | 72 / 40 | 600 | -0.045em | 1.02 | `md:text-6xl` |
 | Stat number | 48 | 600 | -0.03em | 1 | `text-5xl` |
 | Section h2 | 40 | 600 | -0.03em | 1.1 | `text-4xl` |
@@ -65,7 +65,7 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 - Radius: `rounded-sm` 8px (buttons, inputs), `rounded-md` 12px (containers), `rounded-pill` (badges, tags, all header controls).
 - Scrollbars (page and code blocks): 6px `foreground-muted` pill at 50%, full strength on hover, transparent track.
 - Shadows: none. Elevation = border + `bg-surface`.
-- Nav: sticky, 64px, translucent background with blur, no bottom border.
+- Nav: sticky, 64px, no bottom border. Transparent at the top of the page; translucent background with blur once the page scrolls (`HeaderShell`).
 - Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Header controls: the language thumb slides and the theme cross-fades, 250–300ms ease-out. Nothing else animated beyond hover colors. `prefers-reduced-motion: reduce` disables all of it.
 
 ## 5. Components
@@ -91,17 +91,17 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 - Latitude lines every 50px with ~30px of sag. Longitude lines every 80px, bowing outward from the center meridian.
 - Stroke: `currentColor` through `text-border`, 1px at 55% opacity, so the grid stays barely visible, faded at the edges with a radial mask.
-- Optional soft glow behind the headline: accent at 10%, radial.
+- Hero glow (not part of the map): accent at 10%, radial, behind the headline.
+- Hero dot grid (`.dot-grid`, not part of the map): 1px dots every 28px in `foreground` at 13%, from the top of the page (behind the header) to the bottom of the hero, within the 1280px page width (inside the container padding), fading out toward the bottom and over the outer 15% on each side, so it has no hard edge.
 - City dots: 4px accent with a pulsing ring (scale 1→3.2, opacity .6→0, 2.4s).
-- Arc between Dakar and Conakry: 1.2px dashed (`4 5`), accent.
-- Labels: mono 12px, `foreground-muted`. **Dots and labels never overlap text.** On desktop they sit right of the headline; below `lg` the map moves under the hero content.
+- Labels, if any: mono 12px, `foreground-muted`. **Dots and labels never overlap text.**
 - Contact: faint graticule and a single pulsing dot above the closing line.
 - All decorative SVG is `aria-hidden="true"`.
 
 ## 7. Page structure (order)
 
 1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Projects, Experience, Blog), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
-2. **Hero**: status eyebrow, h1, 3 key figures, two CTAs, social icons (LinkedIn, GitHub, Instagram, X), map motif.
+2. **Hero**: round avatar (`public/images/hero-avatar.png`, 120px on small screens and 200px from `lg`, `rounded-pill`, 4px `border-border`), above the text on small screens and centered in the space right of the text from `lg`, raised 48px; location eyebrow (city), greeting h1 with the full name, two-sentence lead (`foreground-secondary`); the text column is 720px max, 3 key figures (years of experience; all projects and client projects, counted from `projects.ts`), two CTAs, social icons (LinkedIn, GitHub, Instagram, X). Dot grid in the background; no map in the hero.
 3. **Services**: 4 columns, mono numbers, "Work with me" link.
 4. **Selected work**: 3 ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
 5. **Blog**: the 3 latest articles, "All articles" link.
@@ -146,7 +146,6 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 ## 11. Open items before launch
 
-- Real stats for the hero (years, products shipped).
 - VisitGuinea status; demo or live links for the three projects.
 - About page: story, languages, work mode, two principles and Right now.
 - Scanifood logo.

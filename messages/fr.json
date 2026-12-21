@@ -18,16 +18,19 @@
 		"skipToContent": "Aller au contenu"
 	},
 	"hero": {
-		"eyebrow": "Développeur fullstack · Dakar, Sénégal · Disponible en freelance et en CDI",
-		"headline": "Je construis des produits pour les marchés <nb>ouest-africains.</nb>",
-		"primaryCta": "Voir les projets",
+		"eyebrow": "Dakar, Sénégal",
+		"headline": "Salut, je suis Alpha <nb>Amadou Diallo.</nb>",
+		"lead": "Développeur fullstack et product builder, je conçois et développe des produits digitaux modernes, du concept à la mise en production.",
+		"leadSecondary": "J’accompagne les entreprises et les entrepreneurs dans la transformation de leurs idées en solutions web et mobiles concrètes.",
+		"portraitAlt": "Portrait d’Alpha Amadou Diallo, souriant",
+		"primaryCta": "Mes projets",
 		"secondaryCta": "Me contacter",
 		"socialLabel": "Réseaux sociaux"
 	},
 	"stats": {
 		"years": "ans d’expérience",
-		"products": "produits livrés",
-		"markets": "marchés · Sénégal, Guinée"
+		"projects": "projets réalisés",
+		"client": "projets clients"
 	},
 	"work": {
 		"title": "Projets choisis",

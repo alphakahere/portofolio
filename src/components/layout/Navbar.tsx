@@ -5,6 +5,7 @@ import LangToggle from "@/components/ui/LangToggle";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import NavPill from "./NavPill";
 import MobileMenu from "./MobileMenu";
+import HeaderShell from "./HeaderShell";
 
 export default function Navbar() {
 	const t = useTranslations("nav");
@@ -19,7 +20,7 @@ export default function Navbar() {
 	const pillLinks = links.filter(({ key }) => key !== "contact");
 
 	return (
-		<header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
+		<HeaderShell>
 			<div className="page-container relative flex h-16 items-center gap-2 sm:gap-3 lg:gap-5">
 				<Wordmark className="mr-auto" />
 
@@ -34,6 +35,6 @@ export default function Navbar() {
 					closeLabel={t("closeMenu")}
 				/>
 			</div>
-		</header>
+		</HeaderShell>
 	);
 }

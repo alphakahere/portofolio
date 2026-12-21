@@ -1,10 +1,12 @@
 /** Non-translated homepage data. Labels live in messages under the same keys. */
 
-/** TODO: replace [X] with real numbers. */
+import { projects } from "./projects";
+
+/** Hero figures. Project counts come from `projects.ts`, so adding a project updates them. */
 export const stats = [
-	{ key: "years", value: "[X]+" },
-	{ key: "products", value: "[X]" },
-	{ key: "markets", value: "2" },
+	{ key: "years", value: "+5" },
+	{ key: "projects", value: String(projects.length) },
+	{ key: "client", value: String(projects.filter((project) => project.clientWork).length) },
 ] as const;
 
 export const services = ["web", "mobile", "backend", "architecture"] as const;
