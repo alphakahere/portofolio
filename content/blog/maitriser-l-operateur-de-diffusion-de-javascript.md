@@ -1,6 +1,6 @@
 ---
 title: "Maîtriser l'opérateur de diffusion de JavaScript"
-excerpt: "Dans ce tutoriel, nous explorerons l'une des fonctionnalités clés de JavaScript ES6 : la destructuration (spread opretor en anglais), et comment l'utiliser efficacement dans votre code."
+excerpt: "Dans ce tutoriel, nous explorerons l'opérateur de diffusion (spread operator en anglais) de JavaScript ES6, et comment l'utiliser efficacement dans votre code."
 publishedAt: 2024-05-09
 tags: [web, javascript]
 cover: /images/blog/maitriser-l-operateur-de-diffusion-de-javascript/cover.png

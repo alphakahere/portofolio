@@ -1,6 +1,6 @@
 ---
 title: "Validation des formulaires en React à l’aide de React Hook Form et Yup"
-excerpt: "Dans ce tu tutoriel, nous parlons de la validation des formulaires en React  à l’aide de React hook form et Yup."
+excerpt: "Dans ce tutoriel, nous parlons de la validation des formulaires en React à l’aide de React Hook Form et Yup."
 publishedAt: 2022-02-19
 tags: [web, javascript, react, reacthookform, yup]
 cover: /images/blog/validation-des-formulaires-en-react-a-l-aide-de-react-hook-form-et-yup/cover.png

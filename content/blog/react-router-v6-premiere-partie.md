@@ -1,6 +1,6 @@
 ---
-title: "React Router V6 : Prémière Partie"
-excerpt: "Hello 👋,  dans ce tutoriel nous allons voir comment configurer react router v6 dans une application React."
+title: "React Router v6 : première partie"
+excerpt: "Hello 👋, dans ce tutoriel, nous allons voir comment configurer React Router v6 dans une application React."
 publishedAt: 2022-10-01
 tags: [web, javascript, react, reactrouter]
 cover: /images/blog/react-router-v6-premiere-partie/cover.png

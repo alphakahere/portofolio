@@ -1,5 +1,5 @@
 ---
-title: "Maîtriser la Destructuration en JavaScript et React"
+title: "Maîtriser la destructuration en JavaScript et React"
 excerpt: "Dans ce tutoriel, nous explorerons l'une des fonctionnalités clés de JavaScript ES6 : la destructuration (ou destructuring en anglais), et comment l'utiliser efficacement dans votre code."
 publishedAt: 2024-04-24
 tags: [web, javascript, react, reactserie, react-prerequisite]

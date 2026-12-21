@@ -1,6 +1,6 @@
 ---
 title: "Introduction à React JS"
-excerpt: "React est la libraire javascript la plus populaire pour la construction des interfaces utilisateurs. Elle a été developpé par Facebook et lancé en 2013 en tant que  projet open source"
+excerpt: "React est la bibliothèque JavaScript la plus populaire pour la construction des interfaces utilisateur. Elle a été développée par Facebook et lancée en 2013 en tant que projet open source."
 publishedAt: 2024-04-13
 tags: [web, javascript, react, reactserie]
 cover: /images/blog/introduction-a-react-js/cover.png

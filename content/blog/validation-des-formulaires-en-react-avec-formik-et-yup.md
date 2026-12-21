@@ -1,6 +1,6 @@
 ---
 title: "Validation des formulaires à l'aide de Formik et Yup"
-excerpt: "Dans ce tutoriel , nous allons voir comment valider un formulaire d’inscription avec Formik et Yup."
+excerpt: "Dans ce tutoriel, nous allons voir comment valider un formulaire d’inscription avec Formik et Yup."
 publishedAt: 2022-01-09
 tags: [web, javascript, react, formik, yup]
 cover: /images/blog/validation-des-formulaires-en-react-avec-formik-et-yup/cover.png
