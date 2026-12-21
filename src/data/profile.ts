@@ -9,7 +9,7 @@ export const stats = [
 	{ key: "client", value: String(projects.filter((project) => project.clientWork).length) },
 ] as const;
 
-export const services = ["web", "mobile", "backend", "architecture"] as const;
+export const services = ["web", "mobile", "ai", "audit"] as const;
 
 /**
  * TODO: set `start` and `end` (`null` shows [YEAR]) and replace the bracketed texts in messages.

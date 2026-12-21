@@ -102,7 +102,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Projects, Experience, Blog), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
 2. **Hero**: round avatar (`public/images/hero-avatar.png`, 120px on small screens and 200px from `lg`, `rounded-pill`, 4px `border-border`), above the text on small screens and centered in the space right of the text from `lg`, raised 48px; location eyebrow (city), greeting h1 with the full name, two-sentence lead (`foreground-secondary`); the text column is 720px max, 3 key figures (years of experience; all projects and client projects, counted from `projects.ts`), two CTAs, social icons (LinkedIn, GitHub, Instagram, X). Dot grid in the background; no map in the hero.
-3. **Services**: 4 columns, mono numbers, "Work with me" link.
+3. **Services**: "My services" title with a one-line intro, then 4 services (web, mobile, AI and automation, audit and maintenance) in 4 columns (2 on tablets, 1 on phones), mono numbers, "Work with me" link.
 4. **Selected work**: 3 ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
 5. **Blog**: the 3 latest articles, "All articles" link.
 6. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.

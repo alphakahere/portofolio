@@ -8,7 +8,7 @@ export default function Services() {
 	const locale = useLocale();
 
 	return (
-		<Section id="services" title={t("title")}>
+		<Section id="services" title={t("title")} intro={t("intro")}>
 			<ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
 				{services.map((key, i) => (
 					<li key={key}>

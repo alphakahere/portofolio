@@ -59,24 +59,25 @@
 		}
 	},
 	"services": {
-		"title": "Services",
+		"title": "Mes services",
+		"intro": "J’accompagne les entreprises et les entrepreneurs dans la conception, le développement et l’évolution de leurs produits digitaux.",
 		"link": "Travailler avec moi",
 		"items": {
 			"web": {
 				"title": "Applications web",
-				"text": "Des produits rapides et accessibles en Next.js, prêts à grandir après le MVP."
+				"text": "Je conçois et développe des applications web modernes, performantes et évolutives. Des plateformes sur mesure aux applications métier, je transforme vos besoins en solutions fiables et intuitives."
 			},
 			"mobile": {
 				"title": "Applications mobiles",
-				"text": "Des apps React Native pensées pour les vrais réseaux et les vrais téléphones."
+				"text": "Je développe des applications mobiles adaptées aux besoins de vos utilisateurs, avec une expérience fluide et cohérente sur Android et iOS."
 			},
-			"backend": {
-				"title": "API et backend",
-				"text": "Des services NestJS et PostgreSQL, avec des données bien modélisées et une authentification solide."
+			"ai": {
+				"title": "Intelligence artificielle et automatisation",
+				"text": "J’intègre des fonctionnalités d’intelligence artificielle dans vos applications pour automatiser des processus, améliorer l’expérience utilisateur et créer de nouvelles possibilités pour votre activité."
 			},
-			"architecture": {
-				"title": "Architecture et CTO",
-				"text": "Une direction technique pour les jeunes équipes, du choix de la stack à la livraison."
+			"audit": {
+				"title": "Audit, optimisation et maintenance",
+				"text": "J’analyse vos applications existantes pour identifier les problèmes techniques, améliorer leurs performances, renforcer leur sécurité et assurer leur stabilité. Je vous accompagne également dans leur maintenance et leur évolution."
 			}
 		}
 	},
