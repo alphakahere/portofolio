@@ -195,14 +195,14 @@
 	},
 	"case": {
 		"back": "All projects",
-		"role": "Role",
-		"year": "Year",
-		"stack": "Stack",
-		"problem": "Problem",
-		"approach": "Approach",
+		"about": "About",
+		"features": "Features",
+		"result": "Results",
+		"screens": "Screens",
+		"contribution": "My contribution",
 		"decisions": "Technical decisions",
-		"diagram": "[Architecture diagram]",
-		"result": "Result",
+		"stack": "Stack",
+		"visit": "Visit the site",
 		"next": "Next project"
 	},
 	"footer": {

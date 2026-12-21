@@ -120,15 +120,24 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 
 In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 
-Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
+Case study, `/[locale]/work/[slug]`: one reading column, 920px max. Parts are headed by a mono eyebrow (`h2.eyebrow`), 56px apart.
+1. **Header**: 64px logo circle beside the name (h1, `text-4xl`), with the role (15px, `foreground-secondary`) and Badges (Client work, status when known) on one line below it; pitch; positioning tags (platforms included: Web, PWA, iOS…); site link (arrow icon + host name) when there is one. A divider follows.
+2. **About**: the context. For a product built alone (`solo`), followed by what was built and the main challenge.
+3. **Features**: 3–4 lines, each an accent check icon, the feature name in `foreground` and one line of text.
+4. **Results**: bordered cards (`rounded-md`), label under a large figure, verifiable figures only.
+5. **Screens**: real interfaces only, column width, each with a caption. Hidden while a project has none.
+6. **My contribution**: what was built and the main challenge, for projects built with others (not `solo`).
+7. **Technical decisions**: dotted list, then the architecture diagram, hidden while there is none.
+8. **Stack**: tags.
+9. "Visit the site" secondary Button when there is a site, then the full-width "Next project" link.
 
 ## 8. Content model
 
 The `Project` interface in `src/data/projects.ts` is the reference.
 
-- **Scanifood**: restaurant ordering and POS platform, Conakry. Co-founder, COO evolving to CTO. Live, first client acquired.
-- **ENDAM**: agricultural management with satellite monitoring. Client work, Lead Developer. Phase 1 delivered. Publish only with the client's approval, and anonymize partner names and financial data.
-- **VisitGuinea**: tourism mapping platform for Guinea, "living map". Founder, product and engineering.
+- **Scanifood**: restaurant management software (sales, point of sale, expenses, QR code menus), Conakry. Co-founder, COO evolving to CTO. Live, first client acquired.
+- **ENDAM**: agricultural management with satellite monitoring, field agents and financing. Client work, Lead Developer. Phase 1 delivered. Publish only with the client's approval, and anonymize partner names and financial data.
+- **VisitGuinea**: platform to explore Guinea and connect travelers with tourism providers, web and PWA, live at visit-guinea.com (FR and EN). Founder, product and engineering.
 
 ## 9. i18n
 
@@ -148,10 +157,9 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 ## 11. Open items before launch
 
-- Demo or live links for the three projects.
+- Demo or live links for Scanifood and ENDAM.
 - About page: story, languages, work mode, two principles and Right now.
-- Scanifood logo.
 - Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
-- Case studies: problem, approach, year, architecture diagram, metrics.
+- Case studies: context, contribution, screenshots, architecture diagrams, metrics.
 - CV (PDF).
 - Written approval to feature ENDAM.

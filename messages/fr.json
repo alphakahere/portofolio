@@ -195,14 +195,14 @@
 	},
 	"case": {
 		"back": "Tous les projets",
-		"role": "Rôle",
-		"year": "Année",
-		"stack": "Stack",
-		"problem": "Problème",
-		"approach": "Approche",
+		"about": "À propos",
+		"features": "Fonctionnalités",
+		"result": "Résultats",
+		"screens": "Écrans",
+		"contribution": "Ma contribution",
 		"decisions": "Choix techniques",
-		"diagram": "[Schéma d’architecture]",
-		"result": "Résultat",
+		"stack": "Stack",
+		"visit": "Visiter le site",
 		"next": "Projet suivant"
 	},
 	"footer": {
