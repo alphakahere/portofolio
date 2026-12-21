@@ -44,19 +44,7 @@
 			"client": "Client work"
 		},
 		"metaDescription": "Products built by Alpha Diallo: web platforms and maps for Senegal and Guinea.",
-		"clientWork": "Client work",
-		"places": {
-			"scanifood": "Conakry",
-			"endam": "Senegal",
-			"visitguinea": "Guinea"
-		},
-		"status": {
-			"live": "Live",
-			"in-progress": "In progress",
-			"beta": "Beta",
-			"delivered": "Phase 1 delivered",
-			"unknown": "[STATUS]"
-		}
+		"clientWork": "Client work"
 	},
 	"services": {
 		"title": "My services",
@@ -206,8 +194,6 @@
 		"role": "Role",
 		"year": "Year",
 		"stack": "Stack",
-		"status": "Status",
-		"location": "Location",
 		"problem": "Problem",
 		"approach": "Approach",
 		"decisions": "Technical decisions",

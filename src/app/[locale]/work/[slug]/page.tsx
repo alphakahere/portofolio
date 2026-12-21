@@ -3,9 +3,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
-import { Badge, TagList } from "@/components/ui/Tag";
+import { TagList } from "@/components/ui/Tag";
 import StatBlock from "@/components/ui/StatBlock";
-import { formatCoordinates, projects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -56,7 +56,6 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 	const project = projects[position];
 	const next = projects[(position + 1) % projects.length];
 	const t = await getTranslations("case");
-	const w = await getTranslations("work");
 	const e = await getTranslations("experience");
 
 	return (
@@ -77,15 +76,6 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 				<dl className="mt-12 grid gap-8 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-3">
 					<Meta label={t("role")}>{project.role[locale]}</Meta>
 					<Meta label={t("year")}>{project.year ?? e("unknownYear")}</Meta>
-					<Meta label={t("status")}>
-						<Badge>{w(`status.${project.status ?? "unknown"}`)}</Badge>
-					</Meta>
-					<Meta label={t("location")}>
-						{w(`places.${project.slug}`)}
-						<span className="block font-mono text-xs text-foreground-muted">
-							{formatCoordinates(project.coordinates)}
-						</span>
-					</Meta>
 					<Meta label={t("stack")}>
 						<TagList items={project.stack} />
 					</Meta>

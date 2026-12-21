@@ -1,18 +1,12 @@
 import type { Localized } from "./site";
 
-export type ProjectStatus = "live" | "in-progress" | "beta" | "delivered";
-
 /** Content model: docs/DESIGN_SYSTEM.md §8. Text in [brackets] is a visible placeholder. */
 export interface Project {
 	slug: "scanifood" | "endam" | "visitguinea";
-	index: string;
 	name: string;
 	/** `tile`: show on white, for dark artwork. `null` = no file yet, shown as a dashed initial. */
 	logo: { src: string; width: number; height: number; tile?: boolean } | null;
-	/** `null` = to be confirmed, shown as [STATUS]. */
-	status: ProjectStatus | null;
 	clientWork: boolean;
-	coordinates: { lat: number; lng: number };
 	stack: readonly string[];
 	/** Shorter list for the homepage row. */
 	rowStack: readonly string[];
@@ -39,12 +33,9 @@ const tbdMetric = { value: "[X]", label: { en: "[metric]", fr: "[indicateur]" } 
 export const projects: readonly Project[] = [
 	{
 		slug: "scanifood",
-		index: "01",
 		name: "Scanifood",
 		logo: null, // TODO: add the file to public/images/logos
-		status: "live",
 		clientWork: false,
-		coordinates: { lat: 9.64, lng: -13.58 },
 		stack: ["Symfony", "Next.js", "React"],
 		rowStack: ["Symfony", "Next.js", "React"],
 		year: null,
@@ -64,12 +55,9 @@ export const projects: readonly Project[] = [
 	{
 		// ⚠️ Publish only with the client's written approval. Keep partner names and financial data out.
 		slug: "endam",
-		index: "02",
 		name: "ENDAM",
 		logo: { src: "/images/logos/endam.png", width: 164, height: 101, tile: true },
-		status: "delivered",
 		clientWork: true,
-		coordinates: { lat: 14.69, lng: -17.44 },
 		stack: ["Express", "Prisma", "PostgreSQL", "Redis", "React", "Mapbox"],
 		rowStack: ["Express", "Prisma", "Mapbox"],
 		year: null,
@@ -88,12 +76,9 @@ export const projects: readonly Project[] = [
 	},
 	{
 		slug: "visitguinea",
-		index: "03",
 		name: "VisitGuinea",
 		logo: { src: "/images/logos/visitguinea.svg", width: 48, height: 48 },
-		status: null,
 		clientWork: false,
-		coordinates: { lat: 9.95, lng: -11.24 },
 		stack: ["Next.js", "NestJS", "PostGIS", "Mapbox GL"],
 		rowStack: ["NestJS", "PostGIS", "Mapbox GL"],
 		year: null,
@@ -111,10 +96,3 @@ export const projects: readonly Project[] = [
 		metrics: [tbdMetric, tbdMetric],
 	},
 ];
-
-/** "9.64°N 13.58°W" */
-export function formatCoordinates({ lat, lng }: { lat: number; lng: number }): string {
-	const part = (value: number, positive: string, negative: string) =>
-		`${Math.abs(value).toFixed(2)}°${value >= 0 ? positive : negative}`;
-	return `${part(lat, "N", "S")} ${part(lng, "E", "W")}`;
-}

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
-import { Badge, Tag } from "@/components/ui/Tag";
-import { formatCoordinates, type Project } from "@/data/projects";
+import ProjectLogo from "./ProjectLogo";
+import { Tag } from "@/components/ui/Tag";
+import type { Project } from "@/data/projects";
 import type { Locale } from "@/data/site";
 
-/** The whole row links to the case study. Details sit under the pitch at `lg`, where the card narrows the list. */
+/** The whole row links to the case study: logo and name, pitch, then tags. */
 export default function ProjectRow({ project }: { project: Project }) {
 	const t = useTranslations("work");
 	const locale = useLocale() as Locale;
@@ -13,33 +14,27 @@ export default function ProjectRow({ project }: { project: Project }) {
 	return (
 		<Link
 			href={`/${locale}/work/${project.slug}`}
-			className="group grid items-start gap-4 rounded-md py-7 transition-colors hover:bg-surface md:grid-cols-[40px_1.3fr_1fr] md:-mx-4 md:gap-6 md:px-4 lg:grid-cols-[40px_1fr] xl:grid-cols-[40px_1.3fr_1fr]"
+			className="group relative grid items-start gap-4 rounded-md py-7 pr-8 transition-colors hover:bg-surface md:-mx-4 md:pl-4 md:pr-12"
 		>
-			<span className="font-mono text-sm text-foreground-muted">{project.index}</span>
 			<div>
-				<h3 className="text-3xl font-semibold">{project.name}</h3>
-				<p className="mt-2 text-foreground-secondary">{project.pitch[locale]}</p>
-				<p className="mt-3 font-mono text-xs text-foreground-muted">
-					{formatCoordinates(project.coordinates)} · {t(`places.${project.slug}`)}
-				</p>
-			</div>
-			<div className="lg:col-start-2 xl:col-start-auto">
-				<div className="flex flex-wrap gap-1.5">
-					<Badge>{t(`status.${project.status ?? "unknown"}`)}</Badge>
-					{tags.map((tag) => (
-						<Tag key={tag}>{tag}</Tag>
-					))}
+				<div className="flex items-center gap-4">
+					<ProjectLogo project={project} />
+					<h3 className="min-w-0 text-3xl font-semibold">{project.name}</h3>
 				</div>
-				<div className="mt-3 flex items-center justify-between gap-4">
-					<p className="font-mono text-xs text-foreground-muted">{project.role[locale]}</p>
-					<span
-						aria-hidden="true"
-						className="font-mono text-lg leading-none text-foreground-secondary transition-colors group-hover:text-accent"
-					>
-						→
-					</span>
-				</div>
+				<p className="mt-4 text-foreground-secondary">{project.pitch[locale]}</p>
 			</div>
+			<div className="flex flex-wrap gap-1.5">
+				{tags.map((tag) => (
+					<Tag key={tag}>{tag}</Tag>
+				))}
+			</div>
+			{/* Level with the logo and name, on the right edge of the row. */}
+			<span
+				aria-hidden="true"
+				className="absolute right-0 top-7 flex h-12 items-center md:right-4 font-mono text-lg leading-none text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+			>
+				→
+			</span>
 		</Link>
 	);
 }

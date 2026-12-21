@@ -31,7 +31,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 - **Projects** are in `src/data/projects.ts`, with their text inline as `Record<"en" | "fr", string>`. They feed the homepage rows and the case studies.
 - **Other data** is typed in `src/data/`: `site.ts` (URLs, email, nav) and `profile.ts` (stats, services, experience, stack, About page lists). Components join it to messages by key.
 - **Blog articles** are Markdown files in `content/blog/` (file name = slug, front matter typed in `src/lib/blog.ts`), read at build time, and exist only in French. Their images are in `public/images/blog/<slug>/`. Beyond standard Markdown: `==highlight==`, a code block title with ` ```jsx filename="App.jsx" `, internal links without the locale (`/blog/slug`), and Loom embed links that render as videos. The English site shows them with a notice, and their canonical URL is the French page.
-- Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`, `[STATUS]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
+- Unknown values are visible placeholders in brackets (`[X]`, `[YEAR]`). Never replace them with invented values. `grep -rn "\[[A-ZÀ-Ý]" messages src/data` finds most of them; `null` values in `src/data/` render as placeholders too.
 - ENDAM may only be published with the client's written approval.
 
 ### Components

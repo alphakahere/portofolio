@@ -76,9 +76,10 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **TextLink**: accent text with a trailing `→`.
 - **Tag** (stack): mono 12, pill, border. **Badge** (status): mono 12, pill, `accent-subtle` background, accent text.
 - **StatBlock**: 48px number, mono eyebrow label, separated by borders (case studies). The hero uses the same look in `HeroStats`, as compact rows on phones.
-- **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. No divider lines; rounded `surface` background and accent arrow on hover. One column below `md`.
-- **ProjectCard** (`components/work`): the whole card is a link, on `surface` with no border. Logo (48px high, on a white tile for dark artwork, dashed initial when missing) and badge, name, pitch, tags, then role and coordinates with an arrow. Accent name and arrow on hover.
+- **ProjectRow** (`components/work`): the whole row is a link. Logo circle and name on one line, pitch below, then tags. No index, status, location or role. No divider lines; on hover, rounded `surface` background and an accent arrow on the right, level with the name. One column below `md`.
+- **ProjectCard** (`components/work`): the whole card is a link, on `surface` with no border. Logo circle and name on one line, then pitch and tags. No status, location or role. On hover, accent name and an accent arrow at the right of the name line.
 - **FilterPills** (`components/ui`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. `ProjectFilter` (`components/work`) hides the other cards, with no animation. `TechFilter` (`components/ui`) dims the other chips to 25% over 200ms, so the layout never moves.
+- **ProjectLogo** (`components/work`): 48px circle with a 1px `border`. Wordmarks (`tile`) sit whole on white with 6px padding; square marks fill the circle; a missing logo is a dashed circle with the initial.
 - **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
@@ -118,7 +119,7 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 
 In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 
-Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack, status, coordinates), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
+Case study, `/[locale]/work/[slug]`: header with metadata grid (role, year, stack), then Problem, Approach, Technical decisions (architecture diagram slot), Result (2–3 metric blocks), "Next project" link.
 
 ## 8. Content model
 
@@ -126,7 +127,7 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 - **Scanifood**: restaurant ordering and POS platform, Conakry. Co-founder, COO evolving to CTO. Live, first client acquired.
 - **ENDAM**: agricultural management with satellite monitoring. Client work, Lead Developer. Phase 1 delivered. Publish only with the client's approval, and anonymize partner names and financial data.
-- **VisitGuinea**: tourism mapping platform for Guinea, "living map". Founder, product and engineering. Status to be confirmed.
+- **VisitGuinea**: tourism mapping platform for Guinea, "living map". Founder, product and engineering.
 
 ## 9. i18n
 
@@ -142,11 +143,11 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - Visible focus ring on every interactive element.
 - Touch targets at least 44px high.
 - Test both themes for contrast, including `foreground-muted` on `surface`, and widths from 320px up.
-- Avoid: gradients beyond the single hero glow, emoji as icons, left-border accent cards, lorem ipsum, invented metrics. Unknown values stay as visible placeholders (`[X]+`, `[STATUS]`, `[YEAR]`).
+- Avoid: gradients beyond the single hero glow, emoji as icons, left-border accent cards, lorem ipsum, invented metrics. Unknown values stay as visible placeholders (`[X]`, `[YEAR]`).
 
 ## 11. Open items before launch
 
-- VisitGuinea status; demo or live links for the three projects.
+- Demo or live links for the three projects.
 - About page: story, languages, work mode, two principles and Right now.
 - Scanifood logo.
 - Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
