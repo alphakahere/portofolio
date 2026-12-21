@@ -5,6 +5,7 @@ import TimelineItem from "@/components/ui/TimelineItem";
 import { experience } from "@/data/profile";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
+import { formatPeriod } from "@/lib/period";
 
 type Props = { params: { locale: Locale } };
 
@@ -29,9 +30,10 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 					<TimelineItem
 						key={key}
 						id={key}
-						dates={`${start ?? t("unknownYear")} – ${
-							end === "present" ? t("present") : end ?? t("unknownYear")
-						}`}
+						dates={formatPeriod(start, end, locale, {
+							present: t("present"),
+							unknown: t("unknownYear"),
+						})}
 						role={`${t(`items.${key}.role`)} · ${company}`}
 						text={t(`items.${key}.text`)}
 						stack={stack}

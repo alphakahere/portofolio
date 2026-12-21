@@ -36,7 +36,7 @@
 		"title": "Selected work",
 		"all": "View all projects",
 		"pageTitle": "Projects",
-		"intro": "Products I’ve built for Senegal and Guinea, as a founder or for clients. Each one opens a case study: the problem, the approach and the technical decisions.",
+		"intro": "Discover a selection of digital products that I have designed and developed. From web platforms to SaaS solutions, each project is an opportunity to transform an idea or a business need into a concrete, useful solution designed with users in mind.",
 		"filters": {
 			"label": "Filter projects",
 			"all": "All",
@@ -71,24 +71,24 @@
 	},
 	"experience": {
 		"title": "Experience",
-		"intro": "My path as a developer and co-founder, from client work to my own products. For each role: what I was in charge of and the tools I used.",
-		"metaDescription": "Where Alpha Diallo has worked: lead developer on ENDAM and co-founder of Scanifood.",
+		"intro": "My path as a developer, from web and frontend roles to fullstack and lead developer. For each role: my responsibilities and the tools I used.",
+		"metaDescription": "Where Alpha Diallo has worked: lead developer at Concree, and before that fullstack, frontend and web developer roles.",
 		"present": "Present",
 		"unknownYear": "[YEAR]",
 		"explore": "Explore my experience",
 		"downloadCv": "Download CV",
 		"items": {
-			"endam": {
-				"role": "Lead Developer",
-				"text": "[Two lines on scope: team, architecture, delivery.]"
-			},
-			"scanifood": {
-				"role": "Co-founder",
-				"text": "[Two lines on scope: product, team, first client.]"
-			},
 			"concree": {
-				"role": "[Fullstack Developer]",
+				"role": "Lead Developer / Fullstack Developer",
 				"text": "[Sample: built and maintained web platforms for entrepreneurs, from API to interface.]"
+			},
+			"innovatelq": {
+				"role": "Fullstack Developer",
+				"text": "[Two lines on scope: projects, stack, what you delivered.]"
+			},
+			"epastelsoft": {
+				"role": "Frontend Developer · Freelance, remote",
+				"text": "[Two lines on scope: projects, stack, what you delivered.]"
 			},
 			"volkeno": {
 				"role": "Web Developer",
@@ -140,7 +140,7 @@
 		"principles": {
 			"network": {
 				"title": "Plan for patchy networks",
-				"text": "Scanifood’s point of sale is built to keep working offline."
+				"text": "ScaniFood’s point of sale is built to keep working offline."
 			},
 			"mobile": {
 				"title": "Mobile first",

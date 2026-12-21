@@ -12,14 +12,38 @@ export const stats = [
 export const services = ["web", "mobile", "ai", "audit"] as const;
 
 /**
- * TODO: set `start` and `end` (`null` shows [YEAR]) and replace the bracketed texts in messages.
- * Concree and Volkeno are sample entries: only the Volkeno role is confirmed.
+ * Most recent first. Dates are "YYYY-MM" (or "YYYY"), `null` shows [YEAR].
+ * TODO: scope lines still in brackets.
  */
 export const experience = [
-	{ key: "endam", company: "ENDAM", start: null, end: "present", stack: ["Express", "React", "Mapbox"] },
-	{ key: "scanifood", company: "Scanifood", start: null, end: "present", stack: ["Symfony", "Next.js"] },
-	{ key: "concree", company: "Concree", start: null, end: null, stack: ["[Stack]"] },
-	{ key: "volkeno", company: "Volkeno", start: null, end: null, stack: ["[Stack]"] },
+	{
+		key: "concree",
+		company: "Concree",
+		start: "2024-09",
+		end: "present",
+		stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "NestJS", "Prisma", "Pusher", "AI integration"],
+	},
+	{
+		key: "innovatelq",
+		company: "Innovatelq",
+		start: "2024-05",
+		end: "2024-09",
+		stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "REST APIs", "Prisma"],
+	},
+	{
+		key: "epastelsoft",
+		company: "Epastelsoft",
+		start: "2024-01",
+		end: "2024-05",
+		stack: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+	},
+	{
+		key: "volkeno",
+		company: "Volkeno",
+		start: "2021-11",
+		end: "2024-02",
+		stack: ["React", "Next.js", "TypeScript", "Laravel", "Bootstrap", "Tailwind CSS"],
+	},
 ] as const satisfies readonly {
 	key: string;
 	company: string;

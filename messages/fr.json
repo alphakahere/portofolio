@@ -36,7 +36,7 @@
 		"title": "Projets choisis",
 		"all": "Voir tous les projets",
 		"pageTitle": "Projets",
-		"intro": "Des produits construits pour le Sénégal et la Guinée, en tant que fondateur ou pour des clients. Chacun ouvre une étude de cas : le problème, l’approche et les choix techniques.",
+		"intro": "Découvrez une sélection de produits digitaux que j’ai conçus et développés. Des plateformes web aux solutions SaaS, chaque projet est une occasion de transformer une idée ou un besoin métier en une solution concrète, utile et pensée pour ses utilisateurs.",
 		"filters": {
 			"label": "Filtrer les projets",
 			"all": "Tous",
@@ -71,27 +71,27 @@
 	},
 	"experience": {
 		"title": "Expérience",
-		"intro": "Mon parcours de développeur et de cofondateur, des projets clients à mes propres produits. Pour chaque poste : mes responsabilités et les outils utilisés.",
-		"metaDescription": "Le parcours d’Alpha Diallo : lead developer sur ENDAM et cofondateur de Scanifood.",
+		"intro": "Mon parcours de développeur, du web et du frontend jusqu’au fullstack et au poste de lead developer. Pour chaque poste : mes responsabilités et les outils utilisés.",
+		"metaDescription": "Le parcours d’Alpha Diallo : lead developer chez Concree, après des postes de développeur fullstack, frontend et web.",
 		"present": "Aujourd’hui",
 		"unknownYear": "[ANNÉE]",
 		"explore": "Voir mon parcours",
 		"downloadCv": "Télécharger mon CV",
 		"items": {
-			"endam": {
-				"role": "Lead Developer",
-				"text": "[Deux lignes sur le périmètre : équipe, architecture, livraison.]"
-			},
-			"scanifood": {
-				"role": "Cofondateur",
-				"text": "[Deux lignes sur le périmètre : produit, équipe, premier client.]"
-			},
 			"concree": {
-				"role": "[Développeur fullstack]",
+				"role": "Lead Developer / Développeur Fullstack",
 				"text": "[Exemple : conception et maintenance de plateformes web pour entrepreneurs, de l’API à l’interface.]"
 			},
+			"innovatelq": {
+				"role": "Développeur Fullstack",
+				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]"
+			},
+			"epastelsoft": {
+				"role": "Développeur Frontend · Freelance, à distance",
+				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]"
+			},
 			"volkeno": {
-				"role": "Développeur web",
+				"role": "Développeur Web",
 				"text": "[Exemple : développement d’applications web pour des clients, de la maquette à la production.]"
 			}
 		}
@@ -140,7 +140,7 @@
 		"principles": {
 			"network": {
 				"title": "Prévoir les coupures de réseau",
-				"text": "La caisse de Scanifood est conçue pour continuer à fonctionner hors ligne."
+				"text": "La caisse de ScaniFood est conçue pour continuer à fonctionner hors ligne."
 			},
 			"mobile": {
 				"title": "Le mobile d’abord",

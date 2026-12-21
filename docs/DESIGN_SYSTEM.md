@@ -135,8 +135,8 @@ Case study, `/[locale]/work/[slug]`: one reading column, 920px max. Parts are he
 
 The `Project` interface in `src/data/projects.ts` is the reference.
 
-- **Scanifood**: restaurant management software (sales, point of sale, expenses, QR code menus), Conakry. Co-founder, COO evolving to CTO. Live, first client acquired.
-- **ENDAM**: agricultural management with satellite monitoring, field agents and financing. Client work, Lead Developer. Phase 1 delivered. Publish only with the client's approval, and anonymize partner names and financial data.
+- **ScaniFood**: restaurant management SaaS (sales, cash registers, stock, expenses, QR code menus and ordering, several branches), Conakry. Co-founder and frontend developer (React, Next.js; Symfony backend). Live, used by one restaurant.
+- **ENDAM**: agricultural management with satellite monitoring (Copernicus), field agents, financing and human-validated AI recommendations, web and mobile, live at endam-agri.com. Client work, Lead Developer (fullstack). Publish only with the client's approval, and anonymize partner names and financial data.
 - **VisitGuinea**: platform to explore Guinea and connect travelers with tourism providers, web and PWA, live at visit-guinea.com (FR and EN). Founder, product and engineering.
 
 ## 9. i18n
@@ -157,9 +157,8 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 ## 11. Open items before launch
 
-- Demo or live links for Scanifood and ENDAM.
 - About page: story, languages, work mode, two principles and Right now.
-- Experience dates and scope lines. Concree and Volkeno are sample entries in brackets.
+- Experience: scope lines for Concree, Innovatelq, Epastelsoft and Volkeno.
 - Case studies: context, contribution, screenshots, architecture diagrams, metrics.
 - CV (PDF).
 - Written approval to feature ENDAM.

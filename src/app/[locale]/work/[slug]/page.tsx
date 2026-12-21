@@ -168,28 +168,30 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 					</Part>
 				)}
 
-				<Part title={t("decisions")}>
-					<ul className="space-y-3 text-foreground-secondary">
-						{project.decisions.map((decision) => (
-							<li key={decision.en} className="flex gap-3">
-								<span
-									aria-hidden="true"
-									className="mt-[0.7em] h-1 w-1 shrink-0 rounded-pill bg-foreground-muted"
+				{(project.decisions.length > 0 || project.diagram) && (
+					<Part title={t("decisions")}>
+						<ul className="space-y-3 text-foreground-secondary">
+							{project.decisions.map((decision) => (
+								<li key={decision.en} className="flex gap-3">
+									<span
+										aria-hidden="true"
+										className="mt-[0.7em] h-1 w-1 shrink-0 rounded-pill bg-foreground-muted"
+									/>
+									<p>{decision[locale]}</p>
+								</li>
+							))}
+						</ul>
+						{project.diagram && (
+							<div className="mt-8">
+								<Figure
+									image={project.diagram}
+									locale={locale}
+									sizes="(min-width: 920px) 856px, 100vw"
 								/>
-								<p>{decision[locale]}</p>
-							</li>
-						))}
-					</ul>
-					{project.diagram && (
-						<div className="mt-8">
-							<Figure
-								image={project.diagram}
-								locale={locale}
-								sizes="(min-width: 920px) 856px, 100vw"
-							/>
-						</div>
-					)}
-				</Part>
+							</div>
+						)}
+					</Part>
+				)}
 
 				<Part title={t("stack")}>
 					<TagList items={project.stack} />

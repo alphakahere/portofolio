@@ -4,6 +4,7 @@ import { ArrowDown, Briefcase } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { experience } from "@/data/profile";
 import { site } from "@/data/site";
+import { formatPeriod } from "@/lib/period";
 
 /** Short work history beside the homepage projects. Rows open their entry on /experience. */
 export default function ExperienceCard() {
@@ -47,8 +48,10 @@ export default function ExperienceCard() {
 								<span className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm text-foreground-secondary">
 									{t(`items.${key}.role`)}
 									<span className="ml-auto whitespace-nowrap font-mono text-xs text-foreground-muted">
-										{start ?? t("unknownYear")} –{" "}
-										{end === "present" ? t("present") : end ?? t("unknownYear")}
+										{formatPeriod(start, end, locale, {
+											present: t("present"),
+											unknown: t("unknownYear"),
+										})}
 									</span>
 								</span>
 							</span>
