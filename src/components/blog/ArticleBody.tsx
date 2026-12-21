@@ -5,19 +5,31 @@ import Image from "next/image";
 import Link from "next/link";
 import Markdown, { type Components } from "react-markdown";
 import CodeBlock from "./CodeBlock";
+import type { ArticleHeading } from "@/lib/blog";
 import remarkMark from "@/lib/remark-mark";
 
 const media = "my-6 block rounded-md border border-border";
 const linkStyle =
 	"break-words text-accent underline underline-offset-4 transition-colors hover:text-accent-hover";
 
-const components = (locale: string): Components => ({
+const components = (locale: string, headingIds: Map<number, string>): Components => ({
 	p: ({ children }) => <p className="my-5">{children}</p>,
-	h2: ({ children }) => (
-		<h2 className="mb-4 mt-12 text-2xl font-semibold text-foreground">{children}</h2>
+	// `id` from getHeadings, matched by source line; `scroll-mt` clears the sticky header
+	h2: ({ node, children }) => (
+		<h2
+			id={headingIds.get(node?.position?.start.line ?? 0)}
+			className="mb-4 mt-12 scroll-mt-24 text-2xl font-semibold text-foreground"
+		>
+			{children}
+		</h2>
 	),
-	h3: ({ children }) => (
-		<h3 className="mb-3 mt-10 text-xl font-semibold text-foreground">{children}</h3>
+	h3: ({ node, children }) => (
+		<h3
+			id={headingIds.get(node?.position?.start.line ?? 0)}
+			className="mb-3 mt-10 scroll-mt-24 text-xl font-semibold text-foreground"
+		>
+			{children}
+		</h3>
 	),
 	h4: ({ children }) => <h4 className="mb-3 mt-8 font-semibold text-foreground">{children}</h4>,
 	h5: ({ children }) => <h5 className="mb-3 mt-8 font-semibold text-foreground">{children}</h5>,
@@ -103,9 +115,12 @@ const components = (locale: string): Components => ({
 	},
 });
 
-export default function ArticleBody({ body, locale }: { body: string; locale: string }) {
+type Props = { body: string; locale: string; headings: ArticleHeading[] };
+
+export default function ArticleBody({ body, locale, headings }: Props) {
+	const headingIds = new Map(headings.map(({ line, id }) => [line, id]));
 	return (
-		<Markdown remarkPlugins={[remarkMark]} components={components(locale)}>
+		<Markdown remarkPlugins={[remarkMark]} components={components(locale, headingIds)}>
 			{body}
 		</Markdown>
 	);

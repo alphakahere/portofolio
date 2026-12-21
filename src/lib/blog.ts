@@ -133,3 +133,44 @@ export function getTopic(tags: string[]): string | undefined {
 	const lower = tags.map((tag) => tag.toLowerCase());
 	return TOPICS.find(([tag]) => lower.includes(tag))?.[1];
 }
+
+export type ArticleHeading = { id: string; text: string; line: number };
+
+/** "Étape 4 : les schémas" → "etape-4-les-schemas" */
+function slugify(text: string): string {
+	return text
+		.normalize("NFD")
+		.replace(/[\u0300-\u036f]/g, "")
+		.toLowerCase()
+		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/^-+|-+$/g, "");
+}
+
+/**
+ * The article's sections (`##` and `###`, outside code blocks), for the contents list. `line` is the
+ * heading's line in `body`, which ArticleBody uses to give the rendered heading the same `id`.
+ */
+export function getHeadings(body: string): ArticleHeading[] {
+	const headings: ArticleHeading[] = [];
+	const seen = new Map<string, number>();
+	let fence: string | null = null;
+	body.split("\n").forEach((raw, index) => {
+		const fenceMatch = raw.match(/^\s*(```|~~~)/);
+		if (fenceMatch) {
+			fence = fence === null ? fenceMatch[1] : fence === fenceMatch[1] ? null : fence;
+			return;
+		}
+		if (fence) return;
+		const match = raw.match(/^#{2,3}\s+(.+?)\s*#*\s*$/);
+		if (!match) return;
+		const text = match[1]
+			.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+			.replace(/(\*\*|__|==|`|\*|_)/g, "")
+			.trim();
+		const base = slugify(text) || "section";
+		const count = (seen.get(base) ?? 0) + 1;
+		seen.set(base, count);
+		headings.push({ id: count === 1 ? base : `${base}-${count}`, text, line: index + 1 });
+	});
+	return headings;
+}

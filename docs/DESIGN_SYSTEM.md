@@ -116,7 +116,7 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
 - **Blog**, `/[locale]/blog`: a short intro under the title, then FilterPills by tag (All first, then tags by article count) and the article rows (date, reading time, title, excerpt), no cover images. The active tag is kept in `?tag=`, so links can open a filtered list. Only tags with a display name in `src/lib/blog.ts` are shown; catch-all and series tags (`web`, `reactserie`) stay out.
-- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags (each links to the blog filtered by that tag) and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
+- **Article**, `/[locale]/blog/[slug]`: text at 720px max on the left; a "Sommaire" list of the article's sections first (`##` and `###`, flat, shown from 2 sections, each linking to its heading), then date, reading time, tags (each links to the blog filtered by that tag) and links, in a 220px column on the right (above the text below `lg`). From `lg` the column is sticky and scrolls on its own when taller than the screen. then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
 
 In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 

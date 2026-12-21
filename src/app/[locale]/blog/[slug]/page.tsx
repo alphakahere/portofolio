@@ -5,7 +5,7 @@ import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import ArticleBody from "@/components/blog/ArticleBody";
 import { TagLinkList } from "@/components/ui/Tag";
 import type { Locale } from "@/data/site";
-import { ARTICLE_LOCALE, formatDate, getArticle, getArticles, getTags } from "@/lib/blog";
+import { ARTICLE_LOCALE, formatDate, getArticle, getArticles, getHeadings, getTags } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: { locale: Locale; slug: string } };
@@ -41,6 +41,7 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 		{ label: t("source"), href: article.source },
 		{ label: t("demo"), href: article.demo },
 	].filter((link): link is { label: string; href: string } => Boolean(link.href));
+	const headings = getHeadings(article.body);
 	const tags = getTags(article.tags).map(({ slug, label }) => ({ label, href: `/${locale}/blog?tag=${slug}` }));
 
 	return (
@@ -60,8 +61,28 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 				</h1>
 			</header>
 
-			<div className="page-container grid gap-10 pb-16 pt-10 md:pb-[88px] lg:grid-cols-[220px_minmax(0,720px)] lg:gap-16 lg:pt-14">
-				<div className="space-y-5">
+			<div className="page-container grid gap-10 pb-16 pt-10 md:pb-[88px] lg:grid-cols-[minmax(0,720px)_220px] lg:justify-between lg:gap-16 lg:pt-14">
+				{/* Meta column: first on small screens, right of the text from `lg`, where it stays in view. */}
+				<div className="space-y-5 lg:sticky lg:top-24 lg:order-last lg:max-h-[calc(100vh-8rem)] lg:self-start lg:overflow-y-auto">
+					{headings.length >= 2 && (
+						<nav aria-labelledby="toc-title" className="border-b border-border pb-5">
+							<p id="toc-title" className="eyebrow mb-2">
+								{t("toc")}
+							</p>
+							<ol lang={ARTICLE_LOCALE}>
+								{headings.map(({ id, text }) => (
+									<li key={id}>
+										<a
+											href={`#${id}`}
+											className="flex min-h-[44px] items-center py-1.5 text-sm text-foreground-secondary transition-colors hover:text-foreground"
+										>
+											{text}
+										</a>
+									</li>
+								))}
+							</ol>
+						</nav>
+					)}
 					<p className="font-mono text-xs leading-[1.8] text-foreground-muted">
 						<time dateTime={article.publishedAt}>{formatDate(article.publishedAt, locale)}</time>
 						<br />
@@ -92,7 +113,7 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 					lang={ARTICLE_LOCALE}
 					className="min-w-0 break-words text-base leading-[1.75] text-foreground-secondary [&>:first-child]:mt-0"
 				>
-					<ArticleBody body={article.body} locale={locale} />
+					<ArticleBody body={article.body} locale={locale} headings={headings} />
 				</div>
 			</div>
 
