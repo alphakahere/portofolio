@@ -22,7 +22,7 @@ Personal portfolio (alphakahere.dev), a homepage plus About, Experience and case
 
 - Pages live under `src/app/[locale]/`. Locales `en` and `fr` (default `fr`) are defined once in `src/data/site.ts` and used by `src/middleware.ts`, `src/i18n.ts` and `generateStaticParams` in the layout.
 - The layout and page call `unstable_setRequestLocale(locale)` for static rendering; keep this in any new `[locale]` route. Metadata is translated through `generateMetadata` (`meta.*` keys).
-- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Other pages: `about/`, `experience/`, `work/`, `blog/` (all use `PageShell`), articles in `blog/[slug]/` and case studies in `work/[slug]/`. Inner pages build their metadata with `pageMetadata` (`src/lib/metadata.ts`). Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
+- `src/app/[locale]/page.tsx` stacks the homepage sections in the order required by the design system. Other pages: `about/`, `experience/`, `work/`, `blog/` (all use `PageShell`), articles in `blog/[slug]/`, case studies in `work/[slug]/` and job pages in `experience/[key]/`. Inner pages build their metadata with `pageMetadata` (`src/lib/metadata.ts`). Navbar and Footer are rendered by the layout, so in-page links must include the locale (`/${locale}#work`).
 - The first visit to `/` follows `Accept-Language`, with `fr` as fallback.
 
 ### Content

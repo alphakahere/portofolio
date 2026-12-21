@@ -80,20 +80,44 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Développeur Fullstack",
-				"text": "[Exemple : conception et maintenance de plateformes web pour entrepreneurs, de l’API à l’interface.]"
+				"text": "[Exemple : conception et maintenance de plateformes web pour entrepreneurs, de l’API à l’interface.]",
+				"missions": [
+					"[Une mission, et ce qu’elle a apporté.]",
+					"[Une autre mission.]"
+				]
 			},
 			"innovatelq": {
 				"role": "Développeur Fullstack",
-				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]"
+				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]",
+				"missions": [
+					"[Une mission, et ce qu’elle a apporté.]",
+					"[Une autre mission.]"
+				]
 			},
 			"epastelsoft": {
 				"role": "Développeur Frontend · Freelance, à distance",
-				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]"
+				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]",
+				"missions": [
+					"[Une mission, et ce qu’elle a apporté.]",
+					"[Une autre mission.]"
+				]
 			},
 			"volkeno": {
 				"role": "Développeur Web",
-				"text": "[Exemple : développement d’applications web pour des clients, de la maquette à la production.]"
+				"text": "[Exemple : développement d’applications web pour des clients, de la maquette à la production.]",
+				"missions": [
+					"[Une mission, et ce qu’elle a apporté.]",
+					"[Une autre mission.]"
+				]
 			}
+		},
+		"detail": {
+			"back": "Tout le parcours",
+			"missions": "Missions",
+			"projects": "Projets",
+			"stack": "Stack",
+			"next": "Poste suivant",
+			"more": "En savoir plus"
 		}
 	},
 	"stack": {

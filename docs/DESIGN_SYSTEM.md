@@ -81,8 +81,8 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **FilterPills** (`components/ui`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. `ProjectFilter` (`components/work`) hides the other cards, with no animation. `TechFilter` (`components/ui`) dims the other chips to 25% over 200ms, so the layout never moves.
 - **ProjectLogo** (`components/work`): 48px circle with a 1px `border`, filled with `border` (white for dark wordmarks, `tile`), and the whole logo inside with 8px padding (12px on the sides for `tile` wordmarks, so they clear the curve). A missing logo is a dashed circle with the initial.
 - **ArticleRow** (`components/blog`): the whole row is a link, one column. Mono meta line (date, or topic on the homepage, · reading time), title, excerpt. No divider lines; on hover, `surface` background, accent title and an accent arrow on the right, level with the title.
-- **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
-- **TimelineItem**: mono dates on the left; role, description and tags on the right.
+- **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its page (`/experience/[key]`), then a secondary button to that page and a CV download (hidden until a file exists).
+- **TimelineItem**: mono dates on the left; role (a link to the job's page when there is one), description, tags and a "Read more" link on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
 - **ThemeToggle**: 44×44 round icon button whose label describes the action.
 - **Icon buttons** (`.icon-button`: theme, menu, social links): 44px circle. On hover, an inset circle filled with `border` grows in over 200ms, like the active language segment, and the icon turns `foreground`. Social links use `.icon-button-full`, where the fill covers the whole circle.
@@ -113,6 +113,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact links and practical facts right (portrait first on phones), then How I work (4 principles), Technologies (short intro, filter pills by area, then one wrapping list of monochrome icon chips), and Right now. No logo wall.
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
+- **Job**, `/[locale]/experience/[key]`: laid out like a case study (one 920px column, mono eyebrow parts). Header: back link, 64px initial circle beside the company (h1), role, mono dates, summary. Then Missions (accent check list), Projects (ProjectCards of the case studies built there, hidden while none), Stack, and the full-width "Next role" link.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
 - **Blog**, `/[locale]/blog`: a short intro under the title, then FilterPills by tag (All first, then tags by article count) and the article rows (date, reading time, title, excerpt), no cover images. The active tag is kept in `?tag=`, so links can open a filtered list. Only tags with a display name in `src/lib/blog.ts` are shown; catch-all and series tags (`web`, `reactserie`) stay out.
@@ -158,7 +159,7 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 ## 11. Open items before launch
 
 - About page: story, languages, work mode, two principles and Right now.
-- Experience: scope lines for Concree, Innovatelq, Epastelsoft and Volkeno.
+- Experience: summaries and missions for Concree, Innovatelq, Epastelsoft and Volkeno, and the case studies built at each.
 - Case studies: context, contribution, screenshots, architecture diagrams, metrics.
 - CV (PDF).
 - Written approval to feature ENDAM.

@@ -6,7 +6,7 @@ import { experience } from "@/data/profile";
 import { site } from "@/data/site";
 import { formatPeriod } from "@/lib/period";
 
-/** Short work history beside the homepage projects. Rows open their entry on /experience. */
+/** Short work history beside the homepage projects. Rows open the job's page. */
 export default function ExperienceCard() {
 	const t = useTranslations("experience");
 	const locale = useLocale();
@@ -32,7 +32,7 @@ export default function ExperienceCard() {
 				{experience.map(({ key, company, start, end }) => (
 					<li key={key}>
 						<Link
-							href={`/${locale}/experience#${key}`}
+							href={`/${locale}/experience/${key}`}
 							className="group flex items-center gap-4 rounded-sm p-2 py-3 transition-colors duration-200 hover:bg-surface"
 						>
 							<span

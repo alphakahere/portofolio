@@ -80,20 +80,44 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Fullstack Developer",
-				"text": "[Sample: built and maintained web platforms for entrepreneurs, from API to interface.]"
+				"text": "[Sample: built and maintained web platforms for entrepreneurs, from API to interface.]",
+				"missions": [
+					"[One mission, and what it delivered.]",
+					"[Another mission.]"
+				]
 			},
 			"innovatelq": {
 				"role": "Fullstack Developer",
-				"text": "[Two lines on scope: projects, stack, what you delivered.]"
+				"text": "[Two lines on scope: projects, stack, what you delivered.]",
+				"missions": [
+					"[One mission, and what it delivered.]",
+					"[Another mission.]"
+				]
 			},
 			"epastelsoft": {
 				"role": "Frontend Developer · Freelance, remote",
-				"text": "[Two lines on scope: projects, stack, what you delivered.]"
+				"text": "[Two lines on scope: projects, stack, what you delivered.]",
+				"missions": [
+					"[One mission, and what it delivered.]",
+					"[Another mission.]"
+				]
 			},
 			"volkeno": {
 				"role": "Web Developer",
-				"text": "[Sample: developed web applications for clients, from mockup to production.]"
+				"text": "[Sample: developed web applications for clients, from mockup to production.]",
+				"missions": [
+					"[One mission, and what it delivered.]",
+					"[Another mission.]"
+				]
 			}
+		},
+		"detail": {
+			"back": "All experience",
+			"missions": "Missions",
+			"projects": "Projects",
+			"stack": "Stack",
+			"next": "Next role",
+			"more": "Read more"
 		}
 	},
 	"stack": {

@@ -1,6 +1,6 @@
 /** Non-translated homepage data. Labels live in messages under the same keys. */
 
-import { projects } from "./projects";
+import { projects, type Project } from "./projects";
 
 /** Hero figures. Project counts come from `projects.ts`, so adding a project updates them. */
 export const stats = [
@@ -13,7 +13,8 @@ export const services = ["web", "mobile", "ai", "audit"] as const;
 
 /**
  * Most recent first. Dates are "YYYY-MM" (or "YYYY"), `null` shows [YEAR].
- * TODO: scope lines still in brackets.
+ * Each job has a page at /experience/[key]; its text and missions are in messages (`experience.items`).
+ * TODO: scope lines and missions still in brackets.
  */
 export const experience = [
 	{
@@ -22,6 +23,7 @@ export const experience = [
 		start: "2024-09",
 		end: "present",
 		stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "NestJS", "Prisma", "Pusher", "AI integration"],
+		projects: [],
 	},
 	{
 		key: "innovatelq",
@@ -29,6 +31,7 @@ export const experience = [
 		start: "2024-05",
 		end: "2024-09",
 		stack: ["React", "TypeScript", "Tailwind CSS", "Node.js", "Express", "REST APIs", "Prisma"],
+		projects: [],
 	},
 	{
 		key: "epastelsoft",
@@ -36,6 +39,7 @@ export const experience = [
 		start: "2024-01",
 		end: "2024-05",
 		stack: ["HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+		projects: [],
 	},
 	{
 		key: "volkeno",
@@ -43,6 +47,7 @@ export const experience = [
 		start: "2021-11",
 		end: "2024-02",
 		stack: ["React", "Next.js", "TypeScript", "Laravel", "Bootstrap", "Tailwind CSS"],
+		projects: [],
 	},
 ] as const satisfies readonly {
 	key: string;
@@ -50,6 +55,8 @@ export const experience = [
 	start: string | null;
 	end: string | null;
 	stack: readonly string[];
+	/** Case studies built in this job, linked from its page. Hidden while empty. */
+	projects: readonly Project["slug"][];
 }[];
 
 /** In display order. Each item needs an icon in `tech-icons.ts`. */

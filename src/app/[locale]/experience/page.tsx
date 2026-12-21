@@ -37,6 +37,8 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 						role={`${t(`items.${key}.role`)} · ${company}`}
 						text={t(`items.${key}.text`)}
 						stack={stack}
+						href={`/${locale}/experience/${key}`}
+						moreLabel={t("detail.more")}
 					/>
 				))}
 			</ol>
