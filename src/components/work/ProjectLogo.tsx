@@ -2,8 +2,9 @@ import Image from "next/image";
 import type { Project } from "@/data/projects";
 
 /**
- * 48px circle. Decorative: the project name always follows. Wordmarks (`tile`) sit whole on white,
- * square marks fill the circle, and a missing logo is a dashed initial.
+ * 48px circle with the whole logo inside, 8px padding (12px on the sides for wide wordmarks, `tile`, so they
+ * clear the curve). Filled with `border`, or white for `tile`. Decorative: the project name always follows.
+ * A missing logo is a dashed initial.
  */
 export default function ProjectLogo({ project: { logo, name } }: { project: Project }) {
 	if (!logo) {
@@ -18,15 +19,11 @@ export default function ProjectLogo({ project: { logo, name } }: { project: Proj
 	}
 	return (
 		<span
-			className={`relative block h-12 w-12 shrink-0 overflow-hidden rounded-pill border border-border ${logo.tile ? "bg-white" : ""}`}
+			className={`block h-12 w-12 shrink-0 rounded-pill border border-border ${logo.tile ? "bg-white px-3 py-2" : "bg-border p-2"}`}
 		>
-			<Image
-				src={logo.src}
-				alt=""
-				fill
-				sizes="48px"
-				className={logo.tile ? "object-contain p-1.5" : "object-cover"}
-			/>
+			<span className="relative block h-full w-full">
+				<Image src={logo.src} alt="" fill sizes="32px" className="object-contain" />
+			</span>
 		</span>
 	);
 }
