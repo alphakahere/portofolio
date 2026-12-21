@@ -106,10 +106,13 @@
 	},
 	"stack": {
 		"title": "Technologies",
+		"intro": "The tools I use to design, build and ship web and mobile products.",
+		"filterLabel": "Highlight technologies by area",
+		"all": "All",
 		"groups": {
 			"frontend": "Frontend",
-			"backend": "Backend",
 			"mobile": "Mobile",
+			"backend": "Backend",
 			"data": "Data",
 			"tools": "Tools"
 		}

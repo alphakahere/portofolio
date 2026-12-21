@@ -78,7 +78,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **StatBlock**: 48px number, mono eyebrow label, separated by borders (case studies). The hero uses the same look in `HeroStats`, as compact rows on phones.
 - **ProjectRow** (`components/work`): the whole row is a link. Index · name, pitch, coordinates · badges, tags, role, arrow. No divider lines; rounded `surface` background and accent arrow on hover. One column below `md`.
 - **ProjectCard** (`components/work`): the whole card is a link, on `surface` with no border. Logo (48px high, on a white tile for dark artwork, dashed initial when missing) and badge, name, pitch, tags, then role and coordinates with an arrow. Accent name and arrow on hover.
-- **ProjectFilter** (`components/work`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. No animation.
+- **FilterPills** (`components/ui`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. `ProjectFilter` (`components/work`) hides the other cards, with no animation. `TechFilter` (`components/ui`) dims the other chips to 25% over 200ms, so the layout never moves.
 - **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
@@ -109,7 +109,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 7. **Footer**: copyright, locale and theme state, back to top.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
-- **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact links and practical facts right (portrait first on phones), then How I work (4 principles), Technologies as grouped icon chips (monochrome), and Right now. No logo wall.
+- **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact links and practical facts right (portrait first on phones), then How I work (4 principles), Technologies (short intro, filter pills by area, then one wrapping list of monochrome icon chips), and Right now. No logo wall.
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 

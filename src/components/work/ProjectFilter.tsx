@@ -1,5 +1,6 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import FilterPills from "@/components/ui/FilterPills";
 
 type Props = {
 	/** Accessible name of the filter group. */
@@ -15,25 +16,13 @@ export default function ProjectFilter({ label, filters, items }: Props) {
 
 	return (
 		<>
-			<div role="group" aria-label={label} className="mb-8 flex flex-wrap gap-2">
-				{filters.map((filter) => {
-					const pressed = filter.key === active.key;
-					return (
-						<button
-							key={filter.key}
-							type="button"
-							aria-pressed={pressed}
-							onClick={() => setActive(filter)}
-							className={`inline-flex min-h-[44px] items-center gap-2 rounded-pill border border-border px-4 text-sm transition-colors duration-200 hover:text-foreground ${
-								pressed ? "bg-border text-foreground" : "text-foreground-secondary"
-							}`}
-						>
-							{filter.label}
-							<span className="font-mono text-xs">{filter.slugs.length}</span>
-						</button>
-					);
-				})}
-			</div>
+			<FilterPills
+				label={label}
+				filters={filters.map(({ key, label, slugs }) => ({ key, label, count: slugs.length }))}
+				active={active.key}
+				onChange={(key) => setActive(filters.find((filter) => filter.key === key) ?? filters[0])}
+				className="mb-8"
+			/>
 			<ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
 				{items
 					.filter(({ slug }) => active.slugs.includes(slug))

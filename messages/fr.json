@@ -106,10 +106,13 @@
 	},
 	"stack": {
 		"title": "Technologies",
+		"intro": "Les outils que j’utilise pour concevoir, développer et mettre en ligne des produits web et mobiles.",
+		"filterLabel": "Mettre en avant les technologies par domaine",
+		"all": "Toutes",
 		"groups": {
 			"frontend": "Frontend",
-			"backend": "Backend",
 			"mobile": "Mobile",
+			"backend": "Backend",
 			"data": "Données",
 			"tools": "Outils"
 		}

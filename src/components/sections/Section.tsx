@@ -9,7 +9,7 @@ export default function Section({ id, title, children }: Props) {
 		<section id={id} aria-labelledby={`${id}-title`} className="section">
 			<div className="page-container">
 				<Reveal>
-					<h2 id={`${id}-title`} className="mb-10 text-4xl font-semibold md:mb-12">
+					<h2 id={`${id}-title`} className="mb-10 text-4xl font-semibold">
 						{title}
 					</h2>
 					{children}

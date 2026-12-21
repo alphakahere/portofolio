@@ -26,11 +26,11 @@ export const experience = [
 	stack: readonly string[];
 }[];
 
-/** Each item needs an icon in `tech-icons.ts`. */
+/** In display order. Each item needs an icon in `tech-icons.ts`. */
 export const stackGroups = [
 	{ key: "frontend", items: ["Next.js", "React", "TypeScript", "Tailwind CSS"] },
-	{ key: "backend", items: ["NestJS", "Express", "Symfony", "Firebase", "Supabase"] },
 	{ key: "mobile", items: ["React Native"] },
+	{ key: "backend", items: ["NestJS", "Express", "Symfony", "Firebase", "Supabase"] },
 	{ key: "data", items: ["PostgreSQL · PostGIS", "Prisma", "Redis"] },
 	{ key: "tools", items: ["Git", "Docker", "Vercel", "Claude", "Codex"] },
 ] as const;
