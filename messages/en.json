@@ -174,9 +174,12 @@
 	},
 	"blog": {
 		"title": "Blog",
+		"homeTitle": "Articles",
 		"intro": "Step-by-step tutorials on JavaScript, React and Next.js, with code you can copy and reuse. All articles are written in French.",
 		"metaDescription": "Articles and tutorials by Alpha Diallo on JavaScript, React and Next.js, written in French.",
 		"all": "All articles",
+		"filterLabel": "Filter articles by topic",
+		"allTags": "All",
 		"readingTime": "{minutes} min read",
 		"inFrench": "in French",
 		"frenchNotice": "This article is written in French.",

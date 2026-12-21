@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import ArticleBody from "@/components/blog/ArticleBody";
-import { TagList } from "@/components/ui/Tag";
+import { TagLinkList } from "@/components/ui/Tag";
 import type { Locale } from "@/data/site";
-import { ARTICLE_LOCALE, formatDate, getArticle, getArticles } from "@/lib/blog";
+import { ARTICLE_LOCALE, formatDate, getArticle, getArticles, getTags } from "@/lib/blog";
 import { pageMetadata } from "@/lib/metadata";
 
 type Props = { params: { locale: Locale; slug: string } };
@@ -41,6 +41,7 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 		{ label: t("source"), href: article.source },
 		{ label: t("demo"), href: article.demo },
 	].filter((link): link is { label: string; href: string } => Boolean(link.href));
+	const tags = getTags(article.tags).map(({ slug, label }) => ({ label, href: `/${locale}/blog?tag=${slug}` }));
 
 	return (
 		<article>
@@ -69,7 +70,7 @@ export default async function ArticlePage({ params: { locale, slug } }: Props) {
 					{locale !== ARTICLE_LOCALE && (
 						<p className="text-sm text-foreground-secondary">{t("frenchNotice")}</p>
 					)}
-					{article.tags.length > 0 && <TagList items={article.tags} />}
+					{tags.length > 0 && <TagLinkList items={tags} />}
 					{links.length > 0 && (
 						<ul className="flex flex-wrap gap-x-6 text-sm">
 							{links.map(({ label, href }) => (

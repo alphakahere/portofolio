@@ -66,7 +66,7 @@ Scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 / 40 / 48 / 72 / 88.
 - Scrollbars (page and code blocks): 6px `foreground-muted` pill at 50%, full strength on hover, transparent track.
 - Shadows: none. Elevation = border + `bg-surface`.
 - Nav: sticky, 64px, no bottom border. Transparent at the top of the page; translucent background with blur once the page scrolls (`HeaderShell`).
-- Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Header controls: the language thumb slides and the theme cross-fades, 250–300ms ease-out. Nothing else animated beyond hover colors. `prefers-reduced-motion: reduce` disables all of it.
+- Motion: scroll reveal = opacity 0→1 and translateY 8px→0, 200–300ms ease-out, once. Dot pulse 2.4s. Header controls: the language thumb slides and the theme cross-fades, 250–300ms ease-out. Project and article arrows fade in on hover or keyboard focus (200ms). Nothing else animated beyond hover colors. `prefers-reduced-motion: reduce` disables all of it.
 
 ## 5. Components
 
@@ -80,6 +80,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **ProjectCard** (`components/work`): the whole card is a link, on `surface` with no border. Logo circle and name on one line, then pitch and tags. No status, location or role. On hover, accent name and an accent arrow at the right of the name line.
 - **FilterPills** (`components/ui`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. `ProjectFilter` (`components/work`) hides the other cards, with no animation. `TechFilter` (`components/ui`) dims the other chips to 25% over 200ms, so the layout never moves.
 - **ProjectLogo** (`components/work`): 48px circle with a 1px `border`. Wordmarks (`tile`) sit whole on white with 6px padding; square marks fill the circle; a missing logo is a dashed circle with the initial.
+- **ArticleRow** (`components/blog`): the whole row is a link, one column. Mono meta line (date, or topic on the homepage, · reading time), title, excerpt. No divider lines; on hover, `surface` background, accent title and an accent arrow on the right, level with the title.
 - **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its entry on the Experience page, then a secondary button to that page and a CV download (hidden until a file exists).
 - **TimelineItem**: mono dates on the left; role, description and tags on the right.
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
@@ -105,7 +106,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 2. **Hero**: round avatar (`public/images/hero-avatar.png`, 120px on small screens and 200px from `lg`, `rounded-pill`, 4px `border-border`), above the text on small screens and centered in the space right of the text from `lg`, raised 48px; location eyebrow (city), greeting h1 with the full name, two-sentence lead (`foreground-secondary`); the text column is 720px max, 3 key figures (years of experience; all projects and client projects, counted from `projects.ts`), two CTAs, social icons (LinkedIn, GitHub, Instagram, X). Dot grid in the background; no map in the hero.
 3. **Services**: "My services" title with a one-line intro, then 4 services (web, mobile, AI and automation, audit and maintenance) in 4 columns (2 on tablets, 1 on phones), mono numbers, "Work with me" link.
 4. **Selected work**: 3 ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
-5. **Blog**: the 3 latest articles, "All articles" link.
+5. **Articles**: "Articles" title with the blog intro, the 3 latest articles as ArticleRows showing the topic (from the tags) instead of the date, "All articles" link.
 6. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
 7. **Footer**: copyright, locale and theme state, back to top.
 
@@ -114,8 +115,8 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
-- **Blog**, `/[locale]/blog`: a short intro under the title, then article rows (date, reading time, title, excerpt), no cover images.
-- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
+- **Blog**, `/[locale]/blog`: a short intro under the title, then FilterPills by tag (All first, then tags by article count) and the article rows (date, reading time, title, excerpt), no cover images. The active tag is kept in `?tag=`, so links can open a filtered list. Only tags with a display name in `src/lib/blog.ts` are shown; catch-all and series tags (`web`, `reactserie`) stay out.
+- **Article**, `/[locale]/blog/[slug]`: date, reading time, tags (each links to the blog filtered by that tag) and links on the left, text at 720px max on the right, then the next article. Code is nearly monochrome, with keywords in blue. Each code block has an icon-only copy button in its top-right corner.
 
 In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 

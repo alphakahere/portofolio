@@ -174,9 +174,12 @@
 	},
 	"blog": {
 		"title": "Blog",
+		"homeTitle": "Articles",
 		"intro": "Des tutoriels pas à pas sur JavaScript, React et Next.js, avec du code à copier et à réutiliser.",
 		"metaDescription": "Articles et tutoriels d’Alpha Diallo sur JavaScript, React et Next.js.",
 		"all": "Tous les articles",
+		"filterLabel": "Filtrer les articles par sujet",
+		"allTags": "Tous",
 		"readingTime": "{minutes} min de lecture",
 		"inFrench": "en français",
 		"frenchNotice": "Cet article est rédigé en français.",

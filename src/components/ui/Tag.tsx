@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 const base = "inline-block whitespace-nowrap rounded-pill px-2.5 py-1 font-mono text-xs";
@@ -27,6 +28,25 @@ export function TagList({ items }: { items: readonly string[] }) {
 			{items.map((item) => (
 				<li key={item}>
 					<Tag>{item}</Tag>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+/** Tags that open a filtered list. The link is 44px high; the pill inside keeps the Tag look. */
+export function TagLinkList({ items }: { items: readonly { label: string; href: string }[] }) {
+	return (
+		<ul className="flex flex-wrap gap-x-1.5">
+			{items.map(({ label, href }) => (
+				<li key={href}>
+					<Link href={href} className="group/tag inline-flex min-h-[44px] items-center">
+						<span
+							className={`${base} border border-border text-foreground-secondary transition-colors group-hover/tag:border-foreground-muted group-hover/tag:text-foreground`}
+						>
+							{label}
+						</span>
+					</Link>
 				</li>
 			))}
 		</ul>
