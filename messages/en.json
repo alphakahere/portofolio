@@ -80,34 +80,43 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Fullstack Developer",
-				"text": "[Sample: built and maintained web platforms for entrepreneurs, from API to interface.]",
+				"text": "Lead developer of Wekomkom, Concree’s platform for entrepreneurs: I lead the architecture of the new version, from frontend to backend. I also design and build Kangam, Concree’s internal collaborative tool.",
 				"missions": [
-					"[One mission, and what it delivered.]",
-					"[Another mission.]"
+					"Lead the technical architecture of the new version of Wekomkom and make the technical calls, frontend and backend.",
+					"Build the interfaces in React and Tailwind CSS, working closely with the UX/UI team.",
+					"Build the backend in Node.js and Express: APIs and CI/CD pipelines.",
+					"Integrate the AI recommendations designed by the AI team: funding, mentors and events matched to each entrepreneur’s profile.",
+					"Design and build Kangam, the internal tool that replaces WhatsApp, email and spreadsheets: the React, TypeScript and shadcn/ui interface, the NestJS API with Prisma, PostgreSQL and Redis, and real-time updates with Socket.IO."
 				]
 			},
 			"innovatelq": {
 				"role": "Fullstack Developer",
-				"text": "[Two lines on scope: projects, stack, what you delivered.]",
+				"text": "Fullstack developer at a software development agency, building web platforms for its internal projects.",
 				"missions": [
-					"[One mission, and what it delivered.]",
-					"[Another mission.]"
+					"Design the architecture of web platforms for internal projects, with codebases that scale and stay maintainable.",
+					"Build responsive React interfaces connected to the backend services.",
+					"Build backends in Node.js and Express: API structure and database management.",
+					"Automate deployments from GitHub to the VPS servers."
 				]
 			},
 			"epastelsoft": {
-				"role": "Frontend Developer · Freelance, remote",
-				"text": "[Two lines on scope: projects, stack, what you delivered.]",
+				"role": "Frontend Developer · Freelance",
+				"text": "Freelance frontend developer, remote: from mockups to responsive pages in HTML, Tailwind CSS and JavaScript.",
 				"missions": [
-					"[One mission, and what it delivered.]",
-					"[Another mission.]"
+					"Build web projects in HTML and CSS with Tailwind CSS, pixel-accurate to the design.",
+					"Turn mockups into responsive, cross-browser, mobile-first interfaces.",
+					"Build interactive elements in vanilla JavaScript on clean, semantic HTML.",
+					"Work remotely with design teams to match the visual specs precisely."
 				]
 			},
 			"volkeno": {
 				"role": "Web Developer",
-				"text": "[Sample: developed web applications for clients, from mockup to production.]",
+				"text": "From intern to experienced developer in two and a half years, on more than 10 web projects in health, real estate, e-commerce and education.",
 				"missions": [
-					"[One mission, and what it delivered.]",
-					"[Another mission.]"
+					"Build dynamic interfaces in React with Bootstrap, and in Next.js with Tailwind CSS.",
+					"Ship user-focused features: forms, data visualization and interactive components.",
+					"Build the frontend side of payments: checkout forms, payment method selection and transaction result screens, with the backend teams.",
+					"Mentor junior developers and interns on React good practices and modern web development."
 				]
 			}
 		},
@@ -117,8 +126,13 @@
 			"projects": "Projects",
 			"stack": "Stack",
 			"next": "Next role",
-			"more": "Read more"
-		}
+			"more": "Read more",
+			"internal": "Internal tool, not public",
+			"visit": "Visit {company}’s website",
+			"moreInfo": "More info",
+			"steps": "Progression"
+		},
+		"unknownPlace": "[Location]"
 	},
 	"stack": {
 		"title": "Technologies",

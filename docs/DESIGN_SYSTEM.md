@@ -81,8 +81,9 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 - **FilterPills** (`components/ui`): 44px pill buttons with a count; the active one is filled with `border`, like the menu. `ProjectFilter` (`components/work`) hides the other cards, with no animation. `TechFilter` (`components/ui`) dims the other chips to 25% over 200ms, so the layout never moves.
 - **ProjectLogo** (`components/work`): 48px circle with a 1px `border`, filled with `border` (white for dark wordmarks, `tile`), and the whole logo inside with 8px padding (12px on the sides for `tile` wordmarks, so they clear the curve). A missing logo is a dashed circle with the initial.
 - **ArticleRow** (`components/blog`): the whole row is a link, one column. Mono meta line (date, or topic on the homepage, · reading time), title, excerpt. No divider lines; on hover, `surface` background, accent title and an accent arrow on the right, level with the title.
-- **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Initial, company, role and dates per job, each linking to its page (`/experience/[key]`), then a secondary button to that page and a CV download (hidden until a file exists).
-- **TimelineItem**: mono dates on the left; role (a link to the job's page when there is one), description, tags and a "Read more" link on the right.
+- **ExperienceCard** (`components/work`): bordered card beside the projects (below them under `lg`). Company logo circle (`CompanyLogo`: the company's symbol only, no wordmark, on `border` or on white for `tile`; the initial when there is none), company, role and dates per job, each linking to its page (`/experience/[key]`), then a secondary button to that page and a CV download (hidden until a file exists).
+- **TimelineItem**: mono dates and location (city or remote, `[Location]` when unknown) on the left; role (a link to the job's page when there is one), description, the compact Progression when there is one, tags and a "Read more" link on the right.
+- **HoverCard**: a product named in a job's summary (`products` in `experience`, e.g. Wekomkom and the internal Kangam at Concree) is a dotted-underline link, or a button for an internal tool with no public site; on mouse hover or keyboard focus a card opens below it: `surface-elevated`, 1px border, `rounded-md`, no shadow, name, one-line description, then the mono host, or a lock icon and "Internal tool, not public". No animation; Escape closes it. Only the first mention in a text gets it (`ProductText`).
 - **LangToggle**: 44px high bordered pill with two mono segments, `EN` and `FR`. A sliding thumb filled with `border` marks the active one, which is inert; the other links to the same page in that language. Below `sm`, only the other language is shown. No flags.
 - **ThemeToggle**: 44×44 round icon button whose label describes the action.
 - **Icon buttons** (`.icon-button`: theme, menu, social links): 44px circle. On hover, an inset circle filled with `border` grows in over 200ms, like the active language segment, and the icon turns `foreground`. Social links use `.icon-button-full`, where the fill covers the whole circle.
@@ -113,7 +114,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 - **About**, `/[locale]/about`: bio left, portrait (grayscale, tilted 3°), contact links and practical facts right (portrait first on phones), then How I work (4 principles), Technologies (short intro, filter pills by area, then one wrapping list of monochrome icon chips), and Right now. No logo wall.
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
-- **Job**, `/[locale]/experience/[key]`: laid out like a case study (one 920px column, mono eyebrow parts). Header: back link, 64px initial circle beside the company (h1), role, mono dates, summary. Then Missions (accent check list), Projects (ProjectCards of the case studies built there, hidden while none), Stack, and the full-width "Next role" link.
+- **Job**, `/[locale]/experience/[key]`: laid out like a case study (one 920px column, mono eyebrow parts). Header: back link, 64px company logo circle beside the company (h1), role, mono dates · location, summary. Progression, when the job had several titles (`steps`, oldest first: thin vertical line, hollow dots, the latest dot in accent, title and mono dates), sits in a 260px column on the right from `lg` (sticky, page widened to 1140px) and above Missions below `lg`. Then Missions (accent check list), Projects (ProjectCards of the case studies built there, hidden while none), Stack, a "More info" part with a "Visit [company]'s website" link (arrow icon) when there is a site, and the full-width "Next role" link.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
 
 - **Blog**, `/[locale]/blog`: a short intro under the title, then FilterPills by tag (All first, then tags by article count) and the article rows (date, reading time, title, excerpt), no cover images. The active tag is kept in `?tag=`, so links can open a filtered list. Only tags with a display name in `src/lib/blog.ts` are shown; catch-all and series tags (`web`, `reactserie`) stay out.
@@ -159,7 +160,7 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 ## 11. Open items before launch
 
 - About page: story, languages, work mode, two principles and Right now.
-- Experience: summaries and missions for Concree, Innovatelq, Epastelsoft and Volkeno, and the case studies built at each.
+- Experience: the case studies built at each job, if any.
 - Case studies: context, contribution, screenshots, architecture diagrams, metrics.
 - CV (PDF).
 - Written approval to feature ENDAM.

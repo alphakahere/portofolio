@@ -80,34 +80,43 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Développeur Fullstack",
-				"text": "[Exemple : conception et maintenance de plateformes web pour entrepreneurs, de l’API à l’interface.]",
+				"text": "Lead developer de Wekomkom, la plateforme de Concree pour les entrepreneurs : je pilote l’architecture de la nouvelle version, du frontend au backend. Je conçois et développe aussi Kangam, l’outil collaboratif interne de Concree.",
 				"missions": [
-					"[Une mission, et ce qu’elle a apporté.]",
-					"[Une autre mission.]"
+					"Diriger l’architecture technique de la nouvelle version de Wekomkom et prendre les décisions techniques, frontend comme backend.",
+					"Développer les interfaces en React et Tailwind CSS, en lien étroit avec l’équipe UX/UI.",
+					"Construire le backend en Node.js et Express : API, et pipelines CI/CD.",
+					"Intégrer les recommandations par IA conçues par l’équipe IA : financements, mentors et événements proposés selon le profil de chaque entrepreneur.",
+					"Concevoir et développer Kangam, l’outil interne qui remplace WhatsApp, e-mails et tableurs : l’interface en React, TypeScript et shadcn/ui, l’API en NestJS avec Prisma, PostgreSQL et Redis, et le temps réel avec Socket.IO."
 				]
 			},
 			"innovatelq": {
 				"role": "Développeur Fullstack",
-				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]",
+				"text": "Développeur fullstack dans une agence de développement logiciel, sur des plateformes web pour ses projets internes.",
 				"missions": [
-					"[Une mission, et ce qu’elle a apporté.]",
-					"[Une autre mission.]"
+					"Concevoir l’architecture de plateformes web pour les projets internes, avec des bases de code évolutives et maintenables.",
+					"Développer des interfaces responsives en React, connectées aux services backend.",
+					"Développer les backends en Node.js et Express : structure des API et gestion des bases de données.",
+					"Automatiser les déploiements de GitHub vers les serveurs VPS."
 				]
 			},
 			"epastelsoft": {
-				"role": "Développeur Frontend · Freelance, à distance",
-				"text": "[Deux lignes sur le périmètre : projets, stack, ce que vous avez livré.]",
+				"role": "Développeur Frontend · Freelance",
+				"text": "Intégrateur frontend en freelance, à distance : des maquettes aux pages responsives, en HTML, Tailwind CSS et JavaScript.",
 				"missions": [
-					"[Une mission, et ce qu’elle a apporté.]",
-					"[Une autre mission.]"
+					"Intégrer des projets web en HTML et CSS avec Tailwind CSS, au pixel près.",
+					"Transformer les maquettes en interfaces responsives, compatibles avec tous les navigateurs et pensées mobile d’abord.",
+					"Développer les éléments interactifs en JavaScript natif, sur un HTML propre et sémantique.",
+					"Travailler à distance avec les équipes design pour respecter fidèlement les spécifications visuelles."
 				]
 			},
 			"volkeno": {
 				"role": "Développeur Web",
-				"text": "[Exemple : développement d’applications web pour des clients, de la maquette à la production.]",
+				"text": "De stagiaire à développeur confirmé en deux ans et demi, sur plus de 10 projets web dans la santé, l’immobilier, l’e-commerce et l’éducation.",
 				"missions": [
-					"[Une mission, et ce qu’elle a apporté.]",
-					"[Une autre mission.]"
+					"Développer des interfaces dynamiques en React avec Bootstrap, et en Next.js avec Tailwind CSS.",
+					"Réaliser des fonctionnalités centrées sur l’utilisateur : formulaires, visualisation de données, composants interactifs.",
+					"Intégrer les paiements côté frontend : formulaires de paiement, choix du moyen de paiement, écrans de retour de transaction, avec les équipes backend.",
+					"Accompagner les développeurs juniors et les stagiaires sur les bonnes pratiques React et le développement web moderne."
 				]
 			}
 		},
@@ -117,8 +126,13 @@
 			"projects": "Projets",
 			"stack": "Stack",
 			"next": "Poste suivant",
-			"more": "En savoir plus"
-		}
+			"more": "En savoir plus",
+			"internal": "Outil interne, non public",
+			"visit": "Voir le site de {company}",
+			"moreInfo": "Plus d’infos",
+			"steps": "Évolution"
+		},
+		"unknownPlace": "[Lieu]"
 	},
 	"stack": {
 		"title": "Technologies",

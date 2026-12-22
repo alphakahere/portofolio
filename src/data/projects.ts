@@ -108,7 +108,7 @@ export const projects: readonly Project[] = [
 		name: "ScaniFood",
 		logo: { src: "/images/logos/scanifood.png", width: 64, height: 64 },
 		clientWork: false,
-		stack: ["React", "Next.js", "Symfony"],
+		stack: ["React", "Next.js", "Symfony", "API Platform", "Mercure", "Docker"],
 		rowStack: ["Product Building", "SaaS", "Restaurant Tech", "POS", "QR Menu"],
 		status: { en: "Live", fr: "En production" },
 		url: "https://scanifood.com",

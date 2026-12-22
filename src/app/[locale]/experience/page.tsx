@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import PageShell from "@/components/layout/PageShell";
+import ProductText from "@/components/ui/ProductText";
 import TimelineItem from "@/components/ui/TimelineItem";
+import JobSteps from "@/components/work/JobSteps";
 import { experience } from "@/data/profile";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,7 +28,7 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 	return (
 		<PageShell title={t("title")} intro={t("intro")}>
 			<ol className="border-b border-border">
-				{experience.map(({ key, company, start, end, stack }) => (
+				{experience.map(({ key, company, location, start, end, stack, products, steps }) => (
 					<TimelineItem
 						key={key}
 						id={key}
@@ -34,8 +36,33 @@ export default async function ExperiencePage({ params: { locale } }: Props) {
 							present: t("present"),
 							unknown: t("unknownYear"),
 						})}
+						place={location?.[locale] ?? t("unknownPlace")}
 						role={`${t(`items.${key}.role`)} · ${company}`}
-						text={t(`items.${key}.text`)}
+						text={
+							<ProductText
+								text={t(`items.${key}.text`)}
+								products={products.map((p) => ({
+									name: p.name[locale],
+									url: p.url,
+									description: p.description[locale],
+								}))}
+								internalLabel={t("detail.internal")}
+							/>
+						}
+						extra={
+							steps.length > 1 && (
+								<JobSteps
+									compact
+									steps={steps.map((step) => ({
+										title: step.title[locale],
+										period: formatPeriod(step.start, step.end, locale, {
+											present: t("present"),
+											unknown: t("unknownYear"),
+										}),
+									}))}
+								/>
+							)
+						}
 						stack={stack}
 						href={`/${locale}/experience/${key}`}
 						moreLabel={t("detail.more")}

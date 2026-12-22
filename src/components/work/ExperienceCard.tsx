@@ -2,6 +2,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowDown, Briefcase } from "lucide-react";
 import Button from "@/components/ui/Button";
+import CompanyLogo from "@/components/work/CompanyLogo";
 import { experience } from "@/data/profile";
 import { site } from "@/data/site";
 import { formatPeriod } from "@/lib/period";
@@ -29,18 +30,13 @@ export default function ExperienceCard() {
 			</div>
 
 			<ul className="-mx-2 mb-5">
-				{experience.map(({ key, company, start, end }) => (
+				{experience.map(({ key, company, logo, start, end }) => (
 					<li key={key}>
 						<Link
 							href={`/${locale}/experience/${key}`}
 							className="group flex items-center gap-4 rounded-sm p-2 py-3 transition-colors duration-200 hover:bg-surface"
 						>
-							<span
-								aria-hidden="true"
-								className="flex h-10 w-10 shrink-0 items-center justify-center rounded-pill border border-border font-mono text-sm text-foreground-secondary"
-							>
-								{company.charAt(0)}
-							</span>
+							<CompanyLogo company={company} logo={logo} />
 							<span className="min-w-0 flex-1">
 								<span className="block font-semibold transition-colors duration-200 group-hover:text-accent">
 									{company}
