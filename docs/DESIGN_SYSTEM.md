@@ -112,7 +112,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 7. **Footer**: copyright, locale and theme state, back to top.
 
 Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
-- **About**, `/[locale]/about`: bio left, portrait (`public/images/about-portrait.png`, grayscale, shown uncropped, tilted 3°), practical facts (Based in…) then contact links right (portrait first on phones), then How I work (4 principles), Technologies (short intro, filter pills by area, then one wrapping list of monochrome icon chips). No logo wall.
+- **About**, `/[locale]/about`: no page-name title. Left column (640px): the h1 "I'm Alpha Amadou Diallo…" sentence at 40px (32px on phones), the bio (first paragraph as the lead), then How it started, What interests me, Between Dakar and Conakry and Sharing what I learn (h2 at 32px, 56px apart; the last ends with the blog link). Right column (420px): portrait (`public/images/about-portrait.png`, grayscale, uncropped, tilted 3°), then practical facts (Based in…) and contact links. On phones: heading and bio, portrait, facts and links, then the sections. Below, full width: How I work (`Process`: intro, then five numbered principles on a timeline, horizontal from `lg` with a line and hollow dot over each column, vertical below; each with mono number, h3, a one-line summary in `foreground` and two short paragraphs; then a "My philosophy" eyebrow and a lead line), Technologies (short intro, filter pills by area, then one wrapping list of monochrome icon chips) and Let's work together (a paragraph and a closing line in `foreground`) just before the Contact me button. No logo wall.
 - **Experience**, `/[locale]/experience`: a short intro under the title, then the timeline.
 - **Job**, `/[locale]/experience/[key]`: laid out like a case study (one 920px column, mono eyebrow parts). Header: back link, 64px company logo circle beside the company (h1), role, mono dates · location, summary. Progression, when the job had several titles (`steps`, oldest first: thin vertical line, hollow dots, the latest dot in accent, title and mono dates), sits in a 260px column on the right from `lg` (sticky, page widened to 1140px) and above Missions below `lg`. Then Missions (accent check list), Projects (ProjectCards of the case studies built there, hidden while none), Stack, a "More info" part with a "Visit [company]'s website" link (arrow icon) when there is a site, and the full-width "Next role" link.
 - **Projects**, `/[locale]/work`: a short intro under the title, then filters (all, own products, client work) and every project in a grid of ProjectCards (3 columns, 2 on tablets, 1 on phones).
@@ -159,7 +159,7 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 
 ## 11. Open items before launch
 
-- About page: story, work mode, two principles.
+- About page: work mode.
 - Experience: the case studies built at each job, if any.
 - Case studies: context, contribution, screenshots, architecture diagrams, metrics.
 - CV (PDF).

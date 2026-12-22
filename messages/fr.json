@@ -150,11 +150,12 @@
 	"about": {
 		"title": "À propos",
 		"metaDescription": "Alpha Diallo, développeur fullstack et entrepreneur à Dakar, construit des produits pour les marchés francophones d’Afrique de l’Ouest.",
-		"text": "Développeur fullstack et entrepreneur à Dakar, je construis des produits pour les marchés francophones d’Afrique de l’Ouest. Je tiens à ce qu’un logiciel résiste aux conditions réelles : réseau instable, usage d’abord mobile, moyens de paiement variés.",
+		"lead": "Je suis Alpha Amadou Diallo, développeur et passionné par la création de produits digitaux.",
+		"bio": [
+			"J’aime partir d’une idée, comprendre le problème qu’elle cherche à résoudre et lui donner vie à travers une solution concrète.",
+			"J’ai commencé chez Volkeno en 2021 comme stagiaire et j’en suis reparti développeur confirmé, après plus de dix projets web. Depuis septembre 2024, je suis Lead Developer chez Concree : je pilote la nouvelle version de Wekomkom et je développe Kangam, l’outil interne de l’équipe. En parallèle, j’ai cofondé ScaniFood et créé VisitGuinea."
+		],
 		"portraitAlt": "Alpha Diallo, souriant, bras croisés",
-		"story": "[Deux ou trois lignes : comment vous avez découvert le développement, et ce qui vous a fait rester.]",
-		"between": "[Deux ou trois lignes : votre lien avec Dakar et Conakry, et pourquoi vous construisez pour ces marchés.]",
-		"writing": "J’écris aussi des tutoriels sur JavaScript, React et Next.js.",
 		"readBlog": "Lire le blog",
 		"facts": {
 			"location": {
@@ -174,24 +175,82 @@
 				"value": "[À distance / sur site]"
 			}
 		},
-		"principlesTitle": "Ma façon de travailler",
-		"principles": {
-			"network": {
-				"title": "Prévoir les coupures de réseau",
-				"text": "La caisse de ScaniFood est conçue pour continuer à fonctionner hors ligne."
-			},
-			"mobile": {
-				"title": "Le mobile d’abord",
-				"text": "[Une ou deux lignes : un projet où les usages mobiles ont guidé vos choix.]"
-			},
-			"data": {
-				"title": "Soigner le modèle de données",
-				"text": "VisitGuinea repose sur un seul modèle géospatial pour les sites, les zones d’agents et les itinéraires."
-			},
-			"feedback": {
-				"title": "[Livrer tôt, tester avec les utilisateurs]",
-				"text": "[Une ou deux lignes : une fois où les retours des utilisateurs ont changé le produit.]"
-			}
+		"story": {
+			"title": "Comment tout a commencé",
+			"paragraphs": [
+				"J’ai découvert le développement pendant mes études en informatique. Ce qui m’a captivé, c’est de partir d’une idée et d’en faire quelque chose que d’autres personnes utilisent vraiment.",
+				"Cette curiosité ne m’a pas quitté : j’aime toujours découvrir des problèmes que je ne connais pas et apprendre ce qu’il faut pour les résoudre."
+			]
+		},
+		"interests": {
+			"title": "Ce qui m’intéresse",
+			"paragraphs": [
+				"Les produits web et mobiles, l’architecture logicielle et l’intégration de l’intelligence artificielle dans les applications, avec une validation humaine quand l’enjeu l’exige, comme pour les recommandations d’ENDAM.",
+				"J’aime aussi les domaines que je ne connais pas encore : l’agriculture et le suivi satellite pour ENDAM, la restauration pour ScaniFood, le tourisme pour VisitGuinea."
+			]
+		},
+		"places": {
+			"title": "Entre Dakar et Conakry",
+			"paragraphs": [
+				"Je vis à Dakar et je construis aussi pour la Guinée. VisitGuinea aide les voyageurs à découvrir le pays et à joindre ses guides, agences et hébergements ; ScaniFood s’adresse aux restaurants de Conakry.",
+				"Ces marchés ont leurs conditions : réseau instable, usage d’abord mobile, moyens de paiement variés. C’est pour cela que VisitGuinea reste lisible hors ligne sur les pages déjà consultées. J’aimerais continuer à construire des produits adaptés aux réalités locales, capables de toucher un public plus large."
+			]
+		},
+		"sharing": {
+			"title": "Partager ce que j’apprends",
+			"paragraphs": [
+				"J’écris des tutoriels et des articles sur JavaScript, React et Next.js. C’est ma façon de documenter ce que j’apprends et de le rendre accessible à d’autres développeurs ; écrire m’aide aussi à prendre du recul sur ma pratique."
+			]
+		},
+		"process": {
+			"title": "Comment je travaille",
+			"intro": [
+				"Je ne commence pas un projet par le code, mais par ce qu’il faut construire, pourquoi, et pour qui. Ces cinq étapes sont des principes plutôt qu’une méthode figée : je les adapte selon que le projet démarre ou existe déjà."
+			],
+			"steps": [
+				{
+					"title": "Comprendre avant de construire",
+					"summary": "Besoins, objectifs et utilisateurs.",
+					"text": [
+						"Je prends le temps de cerner le besoin, les utilisateurs et les contraintes métier avant de chercher une solution. Sur ENDAM, j’ai d’abord appris les pratiques agricoles, les financements et les indices comme le NDVI."
+					]
+				},
+				{
+					"title": "Réfléchir à la solution",
+					"summary": "Fonctionnalités, architecture et stratégie technique.",
+					"text": [
+						"Je cherche la solution la plus simple qui réponde aux objectifs. Chez ScaniFood, rattacher les commandes à la table ne suffisait pas : le serveur peut regrouper les clients qui le souhaitent."
+					]
+				},
+				{
+					"title": "Concevoir et développer",
+					"summary": "Conception, développement et collaboration.",
+					"text": [
+						"Qualité du code, expérience utilisateur, performances et maintenabilité, en lien avec les designers, les développeurs et les équipes métier. Sur Kangam, je développe à la fois l’interface React et l’API NestJS."
+					]
+				},
+				{
+					"title": "Tester et améliorer",
+					"summary": "Tests, retours et optimisation.",
+					"text": [
+						"Un produit ne s’améliore pas parce qu’il fonctionne : je vérifie, je corrige et j’intègre les retours. Kangam a des tests unitaires et une passe de revue sur chacun de ses écrans."
+					]
+				},
+				{
+					"title": "Mettre en production et faire évoluer",
+					"summary": "Déploiement, maintenance et nouvelles évolutions.",
+					"text": [
+						"La mise en production est le début de la vie réelle du produit. Chez Concree, je pilote la nouvelle version de Wekomkom, une plateforme déjà utilisée par des entrepreneurs."
+					]
+				}
+			],
+			"philosophyTitle": "Ma philosophie",
+			"philosophy": "Des solutions pragmatiques, des choix techniques réfléchis et le travail en équipe. Un bon produit répond à un vrai besoin, apporte de la valeur à ses utilisateurs et peut évoluer dans le temps."
+		},
+		"together": {
+			"title": "Travaillons ensemble",
+			"text": "Entrepreneur avec une idée à concrétiser, entreprise qui veut développer un produit ou équipe à la recherche d’un développeur impliqué : je serais ravi d’échanger avec vous.",
+			"closing": "Une idée, un projet ou simplement envie de discuter ? Parlons-en."
 		},
 		"follow": "Me suivre"
 	},

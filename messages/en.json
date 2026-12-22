@@ -150,11 +150,12 @@
 	"about": {
 		"title": "About",
 		"metaDescription": "Alpha Diallo, fullstack developer and entrepreneur in Dakar, building products for francophone West African markets.",
-		"text": "I’m a fullstack developer and entrepreneur in Dakar, building products for francophone West African markets. I care about software that survives real conditions: patchy networks, mobile-first users, mixed payment methods.",
+		"lead": "I’m Alpha Amadou Diallo, a developer with a passion for creating digital products.",
+		"bio": [
+			"I enjoy starting with an idea, understanding the problem it aims to solve, and bringing it to life through a concrete solution.",
+			"I started at Volkeno in 2021 as an intern and left as an experienced developer, after more than ten web projects. Since September 2024, I’ve been Lead Developer at Concree: I lead the new version of Wekomkom and build Kangam, the team’s internal tool. Alongside that, I co-founded ScaniFood and created VisitGuinea."
+		],
 		"portraitAlt": "Alpha Diallo, smiling, arms crossed",
-		"story": "[Two or three lines: how you got into development, and what made you stay.]",
-		"between": "[Two or three lines: your link to Dakar and Conakry, and why you build for these markets.]",
-		"writing": "I also write tutorials in French about JavaScript, React and Next.js.",
 		"readBlog": "Read the blog",
 		"facts": {
 			"location": {
@@ -174,24 +175,82 @@
 				"value": "[Remote / on-site]"
 			}
 		},
-		"principlesTitle": "How I work",
-		"principles": {
-			"network": {
-				"title": "Plan for patchy networks",
-				"text": "ScaniFood’s point of sale is built to keep working offline."
-			},
-			"mobile": {
-				"title": "Mobile first",
-				"text": "[One or two lines: a project where mobile users shaped your choices.]"
-			},
-			"data": {
-				"title": "Get the data model right",
-				"text": "VisitGuinea uses a single geospatial model for sites, agent zones and itineraries."
-			},
-			"feedback": {
-				"title": "[Ship early, test with users]",
-				"text": "[One or two lines: a time user feedback changed the product.]"
-			}
+		"story": {
+			"title": "How it started",
+			"paragraphs": [
+				"I discovered software development during my computer science studies. What won me over was starting from an idea and turning it into something other people actually use.",
+				"That curiosity has stayed with me: I still enjoy discovering problems I don’t know yet and learning what it takes to solve them."
+			]
+		},
+		"interests": {
+			"title": "What interests me",
+			"paragraphs": [
+				"Web and mobile products, software architecture and bringing artificial intelligence into applications, with a human in the loop when the stakes call for it, as with ENDAM’s recommendations.",
+				"I also enjoy fields I don’t know yet: farming and satellite monitoring for ENDAM, restaurants for ScaniFood, tourism for VisitGuinea."
+			]
+		},
+		"places": {
+			"title": "Between Dakar and Conakry",
+			"paragraphs": [
+				"I live in Dakar and also build for Guinea. VisitGuinea helps travelers discover the country and reach its guides, agencies and accommodations; ScaniFood is aimed at restaurants in Conakry.",
+				"These markets have their own conditions: unstable networks, mobile-first use, many ways to pay. That’s why VisitGuinea stays readable offline on pages already visited. I want to keep building products suited to local realities that can also reach a wider audience."
+			]
+		},
+		"sharing": {
+			"title": "Sharing what I learn",
+			"paragraphs": [
+				"I write tutorials and articles about JavaScript, React and Next.js. It’s my way of documenting what I learn and making it available to other developers; writing also helps me step back from my own practice."
+			]
+		},
+		"process": {
+			"title": "How I work",
+			"intro": [
+				"I don’t start a project with code, but with what needs to be built, why, and for whom. These five steps are principles rather than a fixed method: I adapt them depending on whether the project is starting out or already exists."
+			],
+			"steps": [
+				{
+					"title": "Understand before building",
+					"summary": "Needs, goals and users.",
+					"text": [
+						"I take the time to pin down the need, the users and the business constraints before looking for a solution. On ENDAM, I first learned about farming practices, financing and indices such as NDVI."
+					]
+				},
+				{
+					"title": "Think the solution through",
+					"summary": "Features, architecture and technical strategy.",
+					"text": [
+						"I look for the simplest solution that meets the goals. At ScaniFood, tying orders to the table wasn’t enough: the waiter can group the guests who want to be together."
+					]
+				},
+				{
+					"title": "Design and build",
+					"summary": "Design, development and collaboration.",
+					"text": [
+						"Code quality, user experience, performance and maintainability, working with designers, developers and business teams. On Kangam, I build both the React interface and the NestJS API."
+					]
+				},
+				{
+					"title": "Test and improve",
+					"summary": "Testing, feedback and optimization.",
+					"text": [
+						"A product doesn’t get better just because it works: I check, fix and bring in feedback. Kangam has unit tests and a review pass over every one of its screens."
+					]
+				},
+				{
+					"title": "Ship and keep evolving",
+					"summary": "Deployment, maintenance and new features.",
+					"text": [
+						"Going live is the start of the product’s real life. At Concree, I lead the new version of Wekomkom, a platform already used by entrepreneurs."
+					]
+				}
+			],
+			"philosophyTitle": "My philosophy",
+			"philosophy": "Pragmatic solutions, well-considered technical choices and teamwork. A good product meets a real need, brings value to its users and can evolve over time."
+		},
+		"together": {
+			"title": "Let’s work together",
+			"text": "Whether you’re an entrepreneur with an idea to bring to life, a company looking to build a product or a team looking for a committed developer, I’d be glad to talk with you.",
+			"closing": "An idea, a project, or just want to chat? Let’s talk."
 		},
 		"follow": "Follow me"
 	},

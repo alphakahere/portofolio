@@ -3,10 +3,11 @@ import Image from "next/image";
 import { getTranslations, unstable_setRequestLocale } from "next-intl/server";
 import PageSection from "@/components/layout/PageSection";
 import PageShell from "@/components/layout/PageShell";
+import Process from "@/components/sections/Process";
 import Stack from "@/components/sections/Stack";
 import ContactLinks from "@/components/ui/ContactLinks";
 import TextLink from "@/components/ui/TextLink";
-import { facts, principles } from "@/data/profile";
+import { facts } from "@/data/profile";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import portrait from "../../../../public/images/about-portrait.png";
@@ -26,11 +27,22 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 export default async function AboutPage({ params: { locale } }: Props) {
 	unstable_setRequestLocale(locale);
 	const t = await getTranslations("about");
+	const bio = t.raw("bio") as string[];
 
 	return (
-		<PageShell title={t("title")}>
+		<PageShell>
 			<div className="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_420px] lg:grid-rows-[auto_1fr]">
-				<div className="lg:col-start-2">
+				<div className="max-w-[640px] space-y-5 text-foreground-secondary lg:col-start-1 lg:row-start-1">
+					<h1 className="mb-8 text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-foreground md:text-4xl">
+						{t("lead")}
+					</h1>
+					{bio.map((paragraph, i) => (
+						<p key={paragraph} className={i === 0 ? "text-lg text-foreground md:text-[20px]" : undefined}>
+							{paragraph}
+						</p>
+					))}
+				</div>
+				<div className="lg:col-start-2 lg:row-start-1">
 					<Image
 						src={portrait}
 						alt={t("portraitAlt")}
@@ -40,14 +52,7 @@ export default async function AboutPage({ params: { locale } }: Props) {
 						className="h-auto w-full max-w-[420px] rotate-3 rounded-md border border-border grayscale"
 					/>
 				</div>
-				<div className="max-w-[640px] space-y-5 text-foreground-secondary lg:col-start-1 lg:row-span-2 lg:row-start-1">
-					<p className="text-lg text-foreground md:text-[20px]">{t("text")}</p>
-					<p>{t("story")}</p>
-					<p>{t("between")}</p>
-					<p>{t("writing")}</p>
-					<TextLink href={`/${locale}/blog`}>{t("readBlog")}</TextLink>
-				</div>
-				<div className="lg:col-start-2">
+				<div className="lg:col-start-2 lg:row-start-2">
 					<dl className="border-b border-border">
 						{facts.map((key) => (
 							<div
@@ -63,22 +68,37 @@ export default async function AboutPage({ params: { locale } }: Props) {
 					</dl>
 					<ContactLinks className="mt-10" />
 				</div>
+				<div className="max-w-[640px] space-y-14 lg:col-start-1 lg:row-start-2">
+					{(["story", "interests", "places", "sharing"] as const).map((key) => (
+						<section key={key} aria-labelledby={`${key}-title`}>
+							<h2 id={`${key}-title`} className="mb-5 text-3xl font-semibold">
+								{t(`${key}.title`)}
+							</h2>
+							<div className="space-y-5 text-foreground-secondary">
+								{(t.raw(`${key}.paragraphs`) as string[]).map((paragraph) => (
+									<p key={paragraph}>{paragraph}</p>
+								))}
+							</div>
+							{key === "sharing" && (
+								<TextLink href={`/${locale}/blog`} className="mt-4">
+									{t("readBlog")}
+								</TextLink>
+							)}
+						</section>
+					))}
+				</div>
 			</div>
 
-			<PageSection id="principles" title={t("principlesTitle")}>
-				<ul className="grid gap-x-16 gap-y-10 md:grid-cols-2">
-					{principles.map((key) => (
-						<li key={key}>
-							<h3 className="text-xl font-semibold">{t(`principles.${key}.title`)}</h3>
-							<p className="mt-1.5 max-w-[520px] text-foreground-secondary">
-								{t(`principles.${key}.text`)}
-							</p>
-						</li>
-					))}
-				</ul>
-			</PageSection>
+			<Process />
 
 			<Stack />
+
+			<PageSection id="together" title={t("together.title")}>
+				<div className="max-w-[720px] space-y-5 text-lg text-foreground-secondary">
+					<p>{t("together.text")}</p>
+					<p className="font-medium text-foreground">{t("together.closing")}</p>
+				</div>
+			</PageSection>
 		</PageShell>
 	);
 }

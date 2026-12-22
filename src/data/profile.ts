@@ -174,4 +174,3 @@ export const stackGroups = [
 
 /** About page. TODO: replace the bracketed texts in messages (`about.*`). */
 export const facts = ["location", "timezone", "languages", "mode"] as const;
-export const principles = ["network", "mobile", "data", "feedback"] as const;
