@@ -19,7 +19,7 @@ export default function Hero() {
 			</div>
 			<div
 				aria-hidden="true"
-				className="absolute left-[-10%] top-[10%] h-4/5 w-[70%] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.1),transparent)]"
+				className="absolute left-[-10%] top-[10%] hidden h-4/5 w-[70%] bg-[radial-gradient(closest-side,rgb(var(--accent)/0.1),transparent)] dark:block"
 			/>
 			<div className="page-container relative flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-16">
 				{/* Avatar: above the text on small screens, centered in the space to its right from `lg`. */}

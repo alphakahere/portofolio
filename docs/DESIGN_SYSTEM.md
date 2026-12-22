@@ -94,8 +94,8 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 
 - Latitude lines every 50px with ~30px of sag. Longitude lines every 80px, bowing outward from the center meridian.
 - Stroke: `currentColor` through `text-border`, 1px at 55% opacity, so the grid stays barely visible, faded at the edges with a radial mask.
-- Hero glow (not part of the map): accent at 10%, radial, behind the headline.
-- Hero dot grid (`.dot-grid`, not part of the map): 1px dots every 28px in `foreground` at 13%, from the top of the page (behind the header) to the bottom of the hero, within the 1280px page width (inside the container padding), fading out toward the bottom and over the outer 15% on each side, so it has no hard edge.
+- Hero glow (not part of the map): accent at 10%, radial, behind the headline. Dark theme only: on the light background it reads as a stain.
+- Hero dot grid (`.dot-grid`, not part of the map): 1px dots every 28px in `foreground` at 15% (light) and `accent` at 22% (dark), from the top of the page (behind the header) to the bottom of the hero, within the 1280px page width (inside the container padding), fading out toward the bottom and over the outer 15% on each side, so it has no hard edge.
 - City dots: 4px accent with a pulsing ring (scale 1→3.2, opacity .6→0, 2.4s).
 - Labels, if any: mono 12px, `foreground-muted`. **Dots and labels never overlap text.**
 - Contact: faint graticule and a single pulsing dot above the closing line.
