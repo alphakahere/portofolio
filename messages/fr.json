@@ -151,7 +151,7 @@
 		"title": "À propos",
 		"metaDescription": "Alpha Diallo, développeur fullstack et entrepreneur à Dakar, construit des produits pour les marchés francophones d’Afrique de l’Ouest.",
 		"text": "Développeur fullstack et entrepreneur à Dakar, je construis des produits pour les marchés francophones d’Afrique de l’Ouest. Je tiens à ce qu’un logiciel résiste aux conditions réelles : réseau instable, usage d’abord mobile, moyens de paiement variés.",
-		"portraitAlt": "Alpha Diallo, souriant, au bord de la mer",
+		"portraitAlt": "Alpha Diallo, souriant, bras croisés",
 		"story": "[Deux ou trois lignes : comment vous avez découvert le développement, et ce qui vous a fait rester.]",
 		"between": "[Deux ou trois lignes : votre lien avec Dakar et Conakry, et pourquoi vous construisez pour ces marchés.]",
 		"writing": "J’écris aussi des tutoriels sur JavaScript, React et Next.js.",
@@ -167,7 +167,7 @@
 			},
 			"languages": {
 				"label": "Langues",
-				"value": "[Langues]"
+				"value": "Français, anglais, pular"
 			},
 			"mode": {
 				"label": "Mode de travail",
@@ -191,21 +191,6 @@
 			"feedback": {
 				"title": "[Livrer tôt, tester avec les utilisateurs]",
 				"text": "[Une ou deux lignes : une fois où les retours des utilisateurs ont changé le produit.]"
-			}
-		},
-		"nowTitle": "En ce moment",
-		"now": {
-			"focus": {
-				"label": "Priorité",
-				"text": "[Ce sur quoi vous travaillez ce mois-ci.]"
-			},
-			"availability": {
-				"label": "Disponibilité",
-				"text": "Disponible en freelance et en CDI."
-			},
-			"lookingFor": {
-				"label": "Je recherche",
-				"text": "[Le type de projet, d’équipe ou de poste que vous voulez ensuite.]"
 			}
 		},
 		"follow": "Me suivre"

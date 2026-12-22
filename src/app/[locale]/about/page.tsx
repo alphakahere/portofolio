@@ -6,10 +6,10 @@ import PageShell from "@/components/layout/PageShell";
 import Stack from "@/components/sections/Stack";
 import ContactLinks from "@/components/ui/ContactLinks";
 import TextLink from "@/components/ui/TextLink";
-import { facts, nowItems, principles } from "@/data/profile";
+import { facts, principles } from "@/data/profile";
 import type { Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
-import portrait from "../../../../public/images/profile.png";
+import portrait from "../../../../public/images/about-portrait.png";
 
 type Props = { params: { locale: Locale } };
 
@@ -29,16 +29,16 @@ export default async function AboutPage({ params: { locale } }: Props) {
 
 	return (
 		<PageShell title={t("title")}>
-			<div className="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_340px] lg:grid-rows-[auto_1fr]">
+			<div className="grid gap-x-20 gap-y-10 lg:grid-cols-[1fr_420px] lg:grid-rows-[auto_1fr]">
 				<div className="lg:col-start-2">
 					<Image
 						src={portrait}
 						alt={t("portraitAlt")}
 						priority
-						sizes="340px"
-						className="h-auto w-full max-w-[340px] rotate-3 rounded-md grayscale border border-border"
+						placeholder="blur"
+						sizes="420px"
+						className="h-auto w-full max-w-[420px] rotate-3 rounded-md border border-border grayscale"
 					/>
-					<ContactLinks className="mt-10 max-w-[340px]" />
 				</div>
 				<div className="max-w-[640px] space-y-5 text-foreground-secondary lg:col-start-1 lg:row-span-2 lg:row-start-1">
 					<p className="text-lg text-foreground md:text-[20px]">{t("text")}</p>
@@ -47,19 +47,22 @@ export default async function AboutPage({ params: { locale } }: Props) {
 					<p>{t("writing")}</p>
 					<TextLink href={`/${locale}/blog`}>{t("readBlog")}</TextLink>
 				</div>
-				<dl className="border-b border-border lg:col-start-2">
-					{facts.map((key) => (
-						<div
-							key={key}
-							className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border py-3"
-						>
-							<dt className="eyebrow">{t(`facts.${key}.label`)}</dt>
-							<dd className="font-mono text-[13px] text-foreground-secondary">
-								{t(`facts.${key}.value`)}
-							</dd>
-						</div>
-					))}
-				</dl>
+				<div className="lg:col-start-2">
+					<dl className="border-b border-border">
+						{facts.map((key) => (
+							<div
+								key={key}
+								className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-border py-3"
+							>
+								<dt className="eyebrow">{t(`facts.${key}.label`)}</dt>
+								<dd className="font-mono text-[13px] text-foreground-secondary">
+									{t(`facts.${key}.value`)}
+								</dd>
+							</div>
+						))}
+					</dl>
+					<ContactLinks className="mt-10" />
+				</div>
 			</div>
 
 			<PageSection id="principles" title={t("principlesTitle")}>
@@ -76,20 +79,6 @@ export default async function AboutPage({ params: { locale } }: Props) {
 			</PageSection>
 
 			<Stack />
-
-			<PageSection id="now" title={t("nowTitle")}>
-				<dl className="border-b border-border">
-					{nowItems.map((key) => (
-						<div
-							key={key}
-							className="grid gap-2 border-t border-border py-5 md:grid-cols-[180px_1fr] md:gap-6"
-						>
-							<dt className="eyebrow md:leading-[26px]">{t(`now.${key}.label`)}</dt>
-							<dd className="max-w-[620px] text-foreground-secondary">{t(`now.${key}.text`)}</dd>
-						</div>
-					))}
-				</dl>
-			</PageSection>
 		</PageShell>
 	);
 }

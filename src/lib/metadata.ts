@@ -21,7 +21,7 @@ export function pageMetadata({
 	title,
 	description,
 	type = "website",
-	image = "/images/profile.png",
+	image = "/images/og.png",
 	onlyLocale,
 }: Options): Metadata {
 	const fullTitle = `${title} · ${site.name}`;

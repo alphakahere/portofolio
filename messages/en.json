@@ -151,7 +151,7 @@
 		"title": "About",
 		"metaDescription": "Alpha Diallo, fullstack developer and entrepreneur in Dakar, building products for francophone West African markets.",
 		"text": "I’m a fullstack developer and entrepreneur in Dakar, building products for francophone West African markets. I care about software that survives real conditions: patchy networks, mobile-first users, mixed payment methods.",
-		"portraitAlt": "Alpha Diallo, smiling, by the sea",
+		"portraitAlt": "Alpha Diallo, smiling, arms crossed",
 		"story": "[Two or three lines: how you got into development, and what made you stay.]",
 		"between": "[Two or three lines: your link to Dakar and Conakry, and why you build for these markets.]",
 		"writing": "I also write tutorials in French about JavaScript, React and Next.js.",
@@ -167,7 +167,7 @@
 			},
 			"languages": {
 				"label": "Languages",
-				"value": "[Languages]"
+				"value": "French, English, Pular"
 			},
 			"mode": {
 				"label": "Work mode",
@@ -191,21 +191,6 @@
 			"feedback": {
 				"title": "[Ship early, test with users]",
 				"text": "[One or two lines: a time user feedback changed the product.]"
-			}
-		},
-		"nowTitle": "Right now",
-		"now": {
-			"focus": {
-				"label": "Focus",
-				"text": "[What you are working on this month.]"
-			},
-			"availability": {
-				"label": "Availability",
-				"text": "Available for freelance and full-time work."
-			},
-			"lookingFor": {
-				"label": "Looking for",
-				"text": "[The kind of project, team or role you want next.]"
 			}
 		},
 		"follow": "Follow me"
