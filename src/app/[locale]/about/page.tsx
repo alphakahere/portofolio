@@ -8,9 +8,17 @@ import Stack from "@/components/sections/Stack";
 import ContactLinks from "@/components/ui/ContactLinks";
 import TextLink from "@/components/ui/TextLink";
 import { facts } from "@/data/profile";
-import type { Locale } from "@/data/site";
+import { aboutPublished, locales, type Locale } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import portrait from "../../../../public/images/about-portrait.png";
+
+/* While the page is hidden, production generates no path for it, so it is a real 404.
+   (`notFound()` in a static page answers 200 on this Next version.) */
+export const dynamicParams = false;
+export function generateStaticParams() {
+	const hidden = !aboutPublished && process.env.NODE_ENV === "production";
+	return hidden ? [] : locales.map((locale) => ({ locale }));
+}
 
 type Props = { params: { locale: Locale } };
 

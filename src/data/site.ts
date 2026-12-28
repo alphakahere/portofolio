@@ -18,11 +18,16 @@ export const site = {
 	cv: null as string | null,
 };
 
-/** Header navigation. `key` maps to `nav.<key>` in messages, `path` is appended to `/<locale>`. */
-export const navItems = [
+/** `false` hides the About page: no menu or footer link, and a 404 in production (still opens in `next dev`). */
+export const aboutPublished: boolean = false;
+
+const allNavItems = [
 	{ key: "about", path: "/about" },
 	{ key: "projects", path: "/work" },
 	{ key: "experience", path: "/experience" },
 	{ key: "blog", path: "/blog" },
 	{ key: "contact", path: "#contact" },
 ] as const;
+
+/** Header and footer navigation. `key` maps to `nav.<key>` in messages, `path` is appended to `/<locale>`. */
+export const navItems = allNavItems.filter(({ key }) => key !== "about" || aboutPublished);
