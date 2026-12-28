@@ -37,7 +37,7 @@ export default function TimelineItem({ id, dates, place, role, text, extra, stac
 						role
 					)}
 				</h2>
-				<p className="mb-3 mt-1.5 max-w-[620px] text-foreground-secondary">{text}</p>
+				<p className="mb-3 mt-1.5 max-w-[620px] whitespace-pre-line text-foreground-secondary">{text}</p>
 				{extra && <div className="mb-4">{extra}</div>}
 				<TagList items={stack} />
 				{href && moreLabel && (

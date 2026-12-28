@@ -21,7 +21,6 @@
 		"eyebrow": "Dakar, Senegal",
 		"headline": "Hi, I’m Alpha <nb>Amadou Diallo.</nb>",
 		"lead": "As a full-stack developer and product builder, I design and develop modern digital products, from concept to launch.",
-		"leadSecondary": "I help companies and entrepreneurs turn their ideas into tangible web and mobile solutions.",
 		"portraitAlt": "Portrait of Alpha Amadou Diallo, smiling",
 		"primaryCta": "My projects",
 		"secondaryCta": "Contact me",
@@ -80,9 +79,9 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Fullstack Developer",
-				"text": "Lead developer of Wekomkom, Concree’s platform for entrepreneurs: I lead the architecture of the new version, from frontend to backend. I also design and build Kangam, Concree’s internal collaborative tool.",
+				"text": "Lead Developer of Wekomkom, Concree’s platform that makes it easier for entrepreneurs to access funding and support opportunities, while connecting them with the relevant organizations.\n\nI also design and develop Kangam, Concree’s internal collaboration tool.",
 				"missions": [
-					"Lead the technical architecture of the new version of Wekomkom and make the technical calls, frontend and backend.",
+					"Lead the technical architecture of Wekomkom and make the technical calls, frontend and backend.",
 					"Build the interfaces in React and Tailwind CSS, working closely with the UX/UI team.",
 					"Build the backend in Node.js and Express: APIs and CI/CD pipelines.",
 					"Integrate the AI recommendations designed by the AI team: funding, mentors and events matched to each entrepreneur’s profile.",
@@ -111,7 +110,7 @@
 			},
 			"volkeno": {
 				"role": "Web Developer",
-				"text": "From intern to experienced developer in two and a half years, on more than 10 web projects in health, real estate, e-commerce and education.",
+				"text": "I joined Volkeno as an intern and worked my way up to a mid-level developer position within two and a half years. During that time, I contributed to about ten web projects in a variety of industries, including healthcare, real estate, e-commerce, and education.",
 				"missions": [
 					"Build dynamic interfaces in React with Bootstrap, and in Next.js with Tailwind CSS.",
 					"Ship user-focused features: forms, data visualization and interactive components.",
@@ -153,7 +152,7 @@
 		"lead": "I’m Alpha Amadou Diallo, a developer with a passion for creating digital products.",
 		"bio": [
 			"I enjoy starting with an idea, understanding the problem it aims to solve, and bringing it to life through a concrete solution.",
-			"I started at Volkeno in 2021 as an intern and left as an experienced developer, after more than ten web projects. Since September 2024, I’ve been Lead Developer at Concree: I lead the new version of Wekomkom and build Kangam, the team’s internal tool. Alongside that, I co-founded ScaniFood and created VisitGuinea."
+			"I started at Volkeno in 2021 as an intern and left as an experienced developer, after about ten web projects. Since September 2024, I’ve been Lead Developer at Concree: I lead the development of Wekomkom and build Kangam, the team’s internal tool. Alongside that, I co-founded ScaniFood and created VisitGuinea."
 		],
 		"portraitAlt": "Alpha Diallo, smiling, arms crossed",
 		"readBlog": "Read the blog",
@@ -240,7 +239,7 @@
 					"title": "Ship and keep evolving",
 					"summary": "Deployment, maintenance and new features.",
 					"text": [
-						"Going live is the start of the product’s real life. At Concree, I lead the new version of Wekomkom, a platform already used by entrepreneurs."
+						"Going live is the start of the product’s real life. At Concree, I lead the development of Wekomkom, a platform already used by entrepreneurs."
 					]
 				}
 			],
@@ -288,8 +287,7 @@
 		"next": "Next project"
 	},
 	"footer": {
-		"dark": "Dark",
-		"light": "Light",
+		"navLabel": "Footer navigation",
 		"backToTop": "Back to top"
 	}
 }

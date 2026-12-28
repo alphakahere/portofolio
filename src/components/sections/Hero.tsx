@@ -44,10 +44,7 @@ export default function Hero() {
 							nb: (chunks) => <span className="whitespace-nowrap">{chunks}</span>,
 						})}
 					</h1>
-					<div className="mt-7 space-y-4 text-lg text-foreground-secondary md:text-[20px]">
-						<p>{t("lead")}</p>
-						<p>{t("leadSecondary")}</p>
-					</div>
+					<p className="mt-7 text-lg text-foreground-secondary md:text-[20px]">{t("lead")}</p>
 					<div className="mt-10">
 						<HeroStats />
 					</div>

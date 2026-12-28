@@ -21,7 +21,6 @@
 		"eyebrow": "Dakar, Sénégal",
 		"headline": "Salut, je suis Alpha <nb>Amadou Diallo.</nb>",
 		"lead": "Développeur fullstack et product builder, je conçois et développe des produits digitaux modernes, du concept à la mise en production.",
-		"leadSecondary": "J’accompagne les entreprises et les entrepreneurs dans la transformation de leurs idées en solutions web et mobiles concrètes.",
 		"portraitAlt": "Portrait d’Alpha Amadou Diallo, souriant",
 		"primaryCta": "Mes projets",
 		"secondaryCta": "Me contacter",
@@ -80,9 +79,9 @@
 		"items": {
 			"concree": {
 				"role": "Lead Developer / Développeur Fullstack",
-				"text": "Lead developer de Wekomkom, la plateforme de Concree pour les entrepreneurs : je pilote l’architecture de la nouvelle version, du frontend au backend. Je conçois et développe aussi Kangam, l’outil collaboratif interne de Concree.",
+				"text": "Lead Developer de Wekomkom, la plateforme de Concree qui facilite l’accès des entrepreneurs aux opportunités de financement et d’accompagnement, tout en favorisant leur mise en relation avec les structures concernées.\n\nJe conçois et développe également Kangam, l’outil collaboratif interne de Concree.",
 				"missions": [
-					"Diriger l’architecture technique de la nouvelle version de Wekomkom et prendre les décisions techniques, frontend comme backend.",
+					"Diriger l’architecture technique de Wekomkom et prendre les décisions techniques, frontend comme backend.",
 					"Développer les interfaces en React et Tailwind CSS, en lien étroit avec l’équipe UX/UI.",
 					"Construire le backend en Node.js et Express : API, et pipelines CI/CD.",
 					"Intégrer les recommandations par IA conçues par l’équipe IA : financements, mentors et événements proposés selon le profil de chaque entrepreneur.",
@@ -111,7 +110,7 @@
 			},
 			"volkeno": {
 				"role": "Développeur Web",
-				"text": "De stagiaire à développeur confirmé en deux ans et demi, sur plus de 10 projets web dans la santé, l’immobilier, l’e-commerce et l’éducation.",
+				"text": "Arrivé chez Volkeno en tant que stagiaire, j’ai évolué vers un poste de développeur confirmé en deux ans et demi. Durant cette période, j’ai contribué à une dizaine de projets web dans des secteurs variés : santé, immobilier, e-commerce et éducation.",
 				"missions": [
 					"Développer des interfaces dynamiques en React avec Bootstrap, et en Next.js avec Tailwind CSS.",
 					"Réaliser des fonctionnalités centrées sur l’utilisateur : formulaires, visualisation de données, composants interactifs.",
@@ -153,7 +152,7 @@
 		"lead": "Je suis Alpha Amadou Diallo, développeur et passionné par la création de produits digitaux.",
 		"bio": [
 			"J’aime partir d’une idée, comprendre le problème qu’elle cherche à résoudre et lui donner vie à travers une solution concrète.",
-			"J’ai commencé chez Volkeno en 2021 comme stagiaire et j’en suis reparti développeur confirmé, après plus de dix projets web. Depuis septembre 2024, je suis Lead Developer chez Concree : je pilote la nouvelle version de Wekomkom et je développe Kangam, l’outil interne de l’équipe. En parallèle, j’ai cofondé ScaniFood et créé VisitGuinea."
+			"J’ai commencé chez Volkeno en 2021 comme stagiaire et j’en suis reparti développeur confirmé, après une dizaine de projets web. Depuis septembre 2024, je suis Lead Developer chez Concree : je pilote le développement de Wekomkom et je développe Kangam, l’outil interne de l’équipe. En parallèle, j’ai cofondé ScaniFood et créé VisitGuinea."
 		],
 		"portraitAlt": "Alpha Diallo, souriant, bras croisés",
 		"readBlog": "Lire le blog",
@@ -240,7 +239,7 @@
 					"title": "Mettre en production et faire évoluer",
 					"summary": "Déploiement, maintenance et nouvelles évolutions.",
 					"text": [
-						"La mise en production est le début de la vie réelle du produit. Chez Concree, je pilote la nouvelle version de Wekomkom, une plateforme déjà utilisée par des entrepreneurs."
+						"La mise en production est le début de la vie réelle du produit. Chez Concree, je pilote le développement de Wekomkom, une plateforme déjà utilisée par des entrepreneurs."
 					]
 				}
 			],
@@ -288,8 +287,7 @@
 		"next": "Projet suivant"
 	},
 	"footer": {
-		"dark": "Sombre",
-		"light": "Clair",
+		"navLabel": "Navigation de pied de page",
 		"backToTop": "Haut de page"
 	}
 }

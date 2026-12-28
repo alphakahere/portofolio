@@ -31,7 +31,7 @@ export async function generateMetadata({ params: { locale, key } }: Props): Prom
 		locale,
 		path: `/experience/${key}`,
 		title: `${t(`items.${job.key}.role`)} · ${job.company}`,
-		description: t(`items.${job.key}.text`),
+		description: t(`items.${job.key}.text`).replace(/\s+/g, " "),
 	});
 }
 
@@ -79,7 +79,7 @@ export default async function ExperienceDetail({ params: { locale, key } }: Prop
 					<p className="mt-6 font-mono text-[13px] text-foreground-muted">
 						{period} · {job.location?.[locale] ?? t("unknownPlace")}
 					</p>
-					<p className="mt-3 text-lg text-foreground-secondary">
+					<p className="mt-3 whitespace-pre-line text-lg text-foreground-secondary">
 						<ProductText
 							text={t(`items.${job.key}.text`)}
 							products={job.products.map((p) => ({
