@@ -114,7 +114,7 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 				<Part title={t("about")}>
 					<div className="space-y-4 text-lg text-foreground-secondary">
 						<p>{project.problem[locale]}</p>
-						{project.solo && <p>{project.contribution[locale]}</p>}
+						{project.solo && project.contribution && <p>{project.contribution[locale]}</p>}
 					</div>
 				</Part>
 
@@ -133,19 +133,21 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 					</ul>
 				</Part>
 
-				<Part title={t("result")}>
-					<dl className="grid gap-3 sm:grid-cols-2">
-						{project.metrics.map(({ value, label }, i) => (
-							<div
-								key={i}
-								className="flex flex-col-reverse justify-end gap-2 rounded-md border border-border p-5"
-							>
-								<dt className="text-sm text-foreground-muted">{label[locale]}</dt>
-								<dd className="text-4xl font-semibold text-foreground">{value}</dd>
-							</div>
-						))}
-					</dl>
-				</Part>
+				{project.metrics.length > 0 && (
+					<Part title={t("result")}>
+						<dl className="grid gap-3 sm:grid-cols-2">
+							{project.metrics.map(({ value, label }, i) => (
+								<div
+									key={i}
+									className="flex flex-col-reverse justify-end gap-2 rounded-md border border-border p-5"
+								>
+									<dt className="text-sm text-foreground-muted">{label[locale]}</dt>
+									<dd className="text-4xl font-semibold text-foreground">{value}</dd>
+								</div>
+							))}
+						</dl>
+					</Part>
+				)}
 
 				{project.screenshots.length > 0 && (
 					<Part title={t("screens")}>
@@ -162,7 +164,7 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 					</Part>
 				)}
 
-				{!project.solo && (
+				{!project.solo && project.contribution && (
 					<Part title={t("contribution")}>
 						<p className="text-lg text-foreground-secondary">{project.contribution[locale]}</p>
 					</Part>

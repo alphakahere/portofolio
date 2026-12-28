@@ -11,7 +11,7 @@ export interface ProjectImage {
 
 /** Content model: docs/DESIGN_SYSTEM.md §8. Text in [brackets] is a visible placeholder. */
 export interface Project {
-	slug: "scanifood" | "endam" | "visitguinea";
+	slug: "scanifood" | "endam" | "visitguinea" | "afimey-store" | "lvg-smart";
 	name: string;
 	/** `tile`: show on white, for dark artwork. `null` = no file yet, shown as a dashed initial. */
 	logo: { src: string; width: number; height: number; tile?: boolean } | null;
@@ -31,13 +31,14 @@ export interface Project {
 	features: readonly { title: Localized; text: Localized }[];
 	/** Case study, Screens: real interfaces only. The section is hidden while the list is empty. */
 	screenshots: readonly ProjectImage[];
-	/** What you built, and a challenge. Its own "My contribution" part, or the end of About when `solo`. */
-	contribution: Localized;
+	/** What you built, and a challenge. Its own "My contribution" part, or the end of About when `solo`. Hidden while `null`. */
+	contribution: Localized | null;
 	/** Built alone: no separate "My contribution" part. */
 	solo: boolean;
 	decisions: readonly Localized[];
 	/** Hidden while `null`. */
 	diagram: ProjectImage | null;
+	/** Hidden while empty. */
 	metrics: readonly { value: string; label: Localized }[];
 }
 
@@ -277,5 +278,135 @@ export const projects: readonly Project[] = [
 				},
 			},
 		],
+	},
+	{
+		slug: "afimey-store",
+		name: "Afimey Store",
+		logo: { src: "/images/logos/afimey-store.png", width: 74, height: 82, tile: true },
+		clientWork: true,
+		stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "TanStack Router", "TanStack Query"],
+		rowStack: ["E-commerce", "Frontend", "Back office", "Web"],
+		status: null,
+		// afimey-store.com no longer resolves (checked December 2026)
+		url: null,
+		role: { en: "Frontend developer", fr: "Développeur frontend" },
+		pitch: {
+			en: "E-commerce platform where customers order products online, from food and clothing to electronics and home decoration.",
+			fr: "Plateforme e-commerce pour commander des produits en ligne, de l’alimentation et des vêtements à l’électronique et à la décoration.",
+		},
+		problem: {
+			en: "Afimey Store sells very different kinds of products in one place. Customers need to find their way through the catalog quickly and order online, and the team needs back offices to run the store.",
+			fr: "Afimey Store réunit des produits très différents dans une même boutique. Les clients doivent s’y retrouver rapidement et commander en ligne, et l’équipe a besoin de back-offices pour gérer la boutique.",
+		},
+		features: [
+			{
+				title: { en: "Catalog by category", fr: "Catalogue par catégorie" },
+				text: {
+					en: "Nine categories in the main menu, and popular products that can be filtered by category.",
+					fr: "Neuf catégories dans le menu principal, et des produits populaires à filtrer par catégorie.",
+				},
+			},
+			{
+				title: { en: "Product search", fr: "Recherche de produits" },
+				text: {
+					en: "A search bar in the header.",
+					fr: "Une barre de recherche dans l’en-tête.",
+				},
+			},
+			{
+				title: { en: "Cart, favorites and account", fr: "Panier, favoris et compte" },
+				text: {
+					en: "Customers save products, fill their cart and order from their account.",
+					fr: "Les clients gardent des produits en favoris, remplissent leur panier et commandent depuis leur compte.",
+				},
+			},
+			{
+				title: { en: "Back offices", fr: "Back-offices" },
+				text: {
+					en: "Separate interfaces to manage the store.",
+					fr: "Des interfaces dédiées à la gestion de la boutique.",
+				},
+			},
+		],
+		screenshots: [
+			{
+				src: "/images/projects/afimey-store.webp",
+				width: 1904,
+				height: 1080,
+				alt: {
+					en: "Afimey Store homepage: search bar, category menu, banner and popular products",
+					fr: "Page d’accueil d’Afimey Store : barre de recherche, menu des catégories, bannière et produits populaires",
+				},
+				caption: { en: "Store homepage", fr: "Page d’accueil de la boutique" },
+			},
+		],
+		solo: false,
+		contribution: {
+			en: "I worked with two other developers. My main role was to build all the user interfaces and take care of the back offices.",
+			fr: "J’ai travaillé avec deux autres développeurs. Mon rôle principal était de développer toutes les interfaces utilisateur et de gérer les back-offices.",
+		},
+		decisions: [],
+		diagram: null,
+		metrics: [],
+	},
+	{
+		slug: "lvg-smart",
+		name: "LVG Smart",
+		logo: { src: "/images/logos/lvg-smart.png", width: 88, height: 56, tile: true },
+		clientWork: true,
+		stack: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity", "Vercel"],
+		rowStack: ["Showcase website", "Sanitation", "CMS", "Web"],
+		status: null,
+		// lvg-smart.com no longer resolves (checked December 2026)
+		url: null,
+		role: { en: "Web developer", fr: "Développeur web" },
+		pitch: {
+			en: "Showcase website for LVG Smart, a company in Guinea specializing in sanitation work.",
+			fr: "Site vitrine de LVG Smart, entreprise basée en Guinée et spécialisée dans les travaux d’assainissement.",
+		},
+		problem: {
+			en: "LVG, Les Vidangeurs de Guinée, does sanitation work around the clock, emergencies included. The site presents the company and its services, and makes it quick to get in touch.",
+			fr: "LVG, Les Vidangeurs de Guinée, réalise des travaux d’assainissement 24 h/24, urgences comprises. Le site présente l’entreprise et ses services, et permet de la contacter rapidement.",
+		},
+		features: [
+			{
+				title: { en: "Company, services and activities", fr: "Entreprise, services et activités" },
+				text: {
+					en: "A section for each, reachable from the main menu.",
+					fr: "Une rubrique pour chacun, accessible depuis le menu principal.",
+				},
+			},
+			{
+				title: { en: "Quick contact", fr: "Contact rapide" },
+				text: {
+					en: "Phone number in the header and a contact button at the top of the homepage.",
+					fr: "Numéro de téléphone dans l’en-tête et bouton de contact en haut de la page d’accueil.",
+				},
+			},
+			{
+				title: { en: "Content in Sanity", fr: "Contenus dans Sanity" },
+				text: {
+					en: "The site’s content is managed in a headless CMS.",
+					fr: "Les contenus du site sont gérés dans un CMS headless.",
+				},
+			},
+		],
+		screenshots: [
+			{
+				src: "/images/projects/lvg-smart.webp",
+				width: 1910,
+				height: 1080,
+				alt: {
+					en: "LVG Smart homepage: menu, phone number, and a sanitation truck behind the title Les Vidangeurs de Guinée",
+					fr: "Page d’accueil de LVG Smart : menu, numéro de téléphone et camion d’assainissement derrière le titre Les Vidangeurs de Guinée",
+				},
+				caption: { en: "Homepage", fr: "Page d’accueil" },
+			},
+		],
+		solo: false,
+		contribution: null,
+		decisions: [],
+		diagram: null,
+		metrics: [],
 	},
 ];

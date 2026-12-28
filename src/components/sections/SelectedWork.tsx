@@ -13,7 +13,7 @@ export default function SelectedWork() {
 		<Section id="work" title={t("title")}>
 			<div className="grid items-start gap-12 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px] xl:gap-14">
 				<div>
-					{projects.map((project) => (
+					{projects.slice(0, 3).map((project) => (
 						<ProjectRow key={project.slug} project={project} />
 					))}
 					<TextLink href={`/${locale}/work`} className="mt-6">

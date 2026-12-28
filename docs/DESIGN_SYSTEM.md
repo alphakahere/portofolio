@@ -106,7 +106,7 @@ In `src/components/ui/` unless noted. Typed functional components, no `any`.
 1. **Nav**: wordmark `ALPHAKAHERE.` on the left (accent dot), centered pill menu (About, Projects, Experience, Blog), then LangToggle and ThemeToggle. Below `lg`, the links and Contact move to a menu panel.
 2. **Hero**: round avatar (`public/images/hero-avatar.png`, 120px on small screens and 200px from `lg`, `rounded-pill`, 4px `border-border`), above the text on small screens and centered in the space right of the text from `lg`, raised 48px; location eyebrow (city), greeting h1 with the full name, one-sentence lead (`foreground-secondary`); the text column is 720px max, 3 key figures (years of experience; all projects and client projects, counted from `projects.ts`), two CTAs, social icons (LinkedIn, GitHub, Instagram, X). Dot grid in the background; no map in the hero.
 3. **Services**: "My services" title with a one-line intro, then 4 services (web, mobile, AI and automation, audit and maintenance) in 4 columns (2 on tablets, 1 on phones), mono numbers, "Work with me" link.
-4. **Selected work**: 3 ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
+4. **Selected work**: the first 3 projects of `projects.ts` as ProjectRows and a "View all projects" link on the left, ExperienceCard on the right.
 5. **Articles**: "Articles" title with the blog intro, the 3 latest articles as ArticleRows showing the topic (from the tags) instead of the date, "All articles" link.
 6. **Contact**: giant closing line, primary CTA, LinkedIn / GitHub. No form.
 7. **Footer**: two rows split by a 1px border. Wordmark and page links, then copyright, borderless social icons and back to top. Nothing more.
@@ -126,9 +126,9 @@ Case study, `/[locale]/work/[slug]`: one reading column, 920px max. Parts are he
 1. **Header**: 64px logo circle beside the name (h1, `text-4xl`), with the role (15px, `foreground-secondary`) and Badges (Client work, status when known) on one line below it; pitch; positioning tags (platforms included: Web, PWA, iOS…); site link (arrow icon + host name) when there is one. A divider follows.
 2. **About**: the context. For a product built alone (`solo`), followed by what was built and the main challenge.
 3. **Features**: 3–4 lines, each an accent check icon, the feature name in `foreground` and one line of text.
-4. **Results**: bordered cards (`rounded-md`), label under a large figure, verifiable figures only.
+4. **Results**: bordered cards (`rounded-md`), label under a large figure, verifiable figures only. Hidden while there are none.
 5. **Screens**: real interfaces only, column width, each with a caption. Hidden while a project has none.
-6. **My contribution**: what was built and the main challenge, for projects built with others (not `solo`).
+6. **My contribution**: what was built and the main challenge, for projects built with others (not `solo`). Hidden while unknown.
 7. **Technical decisions**: dotted list, then the architecture diagram, hidden while there is none.
 8. **Stack**: tags.
 9. "Visit the site" secondary Button when there is a site, then the full-width "Next project" link.
@@ -140,6 +140,8 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - **ScaniFood**: restaurant management SaaS (sales, cash registers, stock, expenses, QR code menus and ordering, several branches), Conakry. Co-founder and frontend developer (React, Next.js; Symfony backend). Live, used by one restaurant.
 - **ENDAM**: agricultural management with satellite monitoring (Copernicus), field agents, financing and human-validated AI recommendations, web and mobile, live at endam-agri.com. Client work, Lead Developer (fullstack). Publish only with the client's approval, and anonymize partner names and financial data.
 - **VisitGuinea**: platform to explore Guinea and connect travelers with tourism providers, web and PWA, live at visit-guinea.com (FR and EN). Founder, product and engineering.
+- **Afimey Store**: e-commerce platform. Frontend developer in a team of three (user interfaces, back offices). Site offline, so no link.
+- **LVG Smart**: showcase site for a sanitation company in Guinea (Next.js, Sanity). Site offline, so no link; contribution to be written.
 
 ## 9. i18n
 
