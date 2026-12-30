@@ -140,7 +140,6 @@
 		"all": "Toutes",
 		"groups": {
 			"frontend": "Frontend",
-			"mobile": "Mobile",
 			"backend": "Backend",
 			"data": "Données",
 			"tools": "Outils"
@@ -149,7 +148,7 @@
 	"about": {
 		"title": "À propos",
 		"metaDescription": "Alpha Diallo, développeur fullstack et entrepreneur à Dakar, construit des produits pour les marchés francophones d’Afrique de l’Ouest.",
-		"lead": "Je suis Alpha Amadou Diallo, développeur et passionné par la création de produits digitaux.",
+		"lead": "Je suis Alpha Amadou Diallo, développeur passionné par la création de produits digitaux.",
 		"bio": [
 			"J’aime partir d’une idée, comprendre le problème qu’elle cherche à résoudre et lui donner vie à travers une solution concrète.",
 			"J’ai commencé chez Volkeno en 2021 comme stagiaire et j’en suis reparti développeur confirmé, après une dizaine de projets web. Depuis septembre 2024, je suis Lead Developer chez Concree : je pilote le développement de Wekomkom et je développe Kangam, l’outil interne de l’équipe. En parallèle, j’ai cofondé ScaniFood et créé VisitGuinea."
@@ -171,13 +170,13 @@
 			},
 			"mode": {
 				"label": "Mode de travail",
-				"value": "[À distance / sur site]"
+				"value": "À distance, sur site, hybride"
 			}
 		},
 		"story": {
 			"title": "Comment tout a commencé",
 			"paragraphs": [
-				"J’ai découvert le développement pendant mes études en informatique. Ce qui m’a captivé, c’est de partir d’une idée et d’en faire quelque chose que d’autres personnes utilisent vraiment.",
+				"J’ai découvert le développement pendant mes études en informatique. Ce qui m’a captivé, c’est de pouvoir créer quelque chose que d’autres personnes utilisent vraiment.",
 				"Cette curiosité ne m’a pas quitté : j’aime toujours découvrir des problèmes que je ne connais pas et apprendre ce qu’il faut pour les résoudre."
 			]
 		},
@@ -209,42 +208,35 @@
 			"steps": [
 				{
 					"title": "Comprendre avant de construire",
-					"summary": "Besoins, objectifs et utilisateurs.",
 					"text": [
 						"Je prends le temps de cerner le besoin, les utilisateurs et les contraintes métier avant de chercher une solution. Sur ENDAM, j’ai d’abord appris les pratiques agricoles, les financements et les indices comme le NDVI."
 					]
 				},
 				{
 					"title": "Réfléchir à la solution",
-					"summary": "Fonctionnalités, architecture et stratégie technique.",
 					"text": [
 						"Je cherche la solution la plus simple qui réponde aux objectifs. Chez ScaniFood, rattacher les commandes à la table ne suffisait pas : le serveur peut regrouper les clients qui le souhaitent."
 					]
 				},
 				{
 					"title": "Concevoir et développer",
-					"summary": "Conception, développement et collaboration.",
 					"text": [
 						"Qualité du code, expérience utilisateur, performances et maintenabilité, en lien avec les designers, les développeurs et les équipes métier. Sur Kangam, je développe à la fois l’interface React et l’API NestJS."
 					]
 				},
 				{
 					"title": "Tester et améliorer",
-					"summary": "Tests, retours et optimisation.",
 					"text": [
-						"Un produit ne s’améliore pas parce qu’il fonctionne : je vérifie, je corrige et j’intègre les retours. Kangam a des tests unitaires et une passe de revue sur chacun de ses écrans."
+						"Un produit qui fonctionne peut encore s’améliorer : je vérifie, je corrige et j’intègre les retours. Kangam a des tests unitaires et une passe de revue sur chacun de ses écrans."
 					]
 				},
 				{
 					"title": "Mettre en production et faire évoluer",
-					"summary": "Déploiement, maintenance et nouvelles évolutions.",
 					"text": [
 						"La mise en production est le début de la vie réelle du produit. Chez Concree, je pilote le développement de Wekomkom, une plateforme déjà utilisée par des entrepreneurs."
 					]
 				}
-			],
-			"philosophyTitle": "Ma philosophie",
-			"philosophy": "Des solutions pragmatiques, des choix techniques réfléchis et le travail en équipe. Un bon produit répond à un vrai besoin, apporte de la valeur à ses utilisateurs et peut évoluer dans le temps."
+			]
 		},
 		"together": {
 			"title": "Travaillons ensemble",

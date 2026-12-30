@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import PageSection from "@/components/layout/PageSection";
 
-type Step = { title: string; summary: string; text: string[] };
+type Step = { title: string; text: string[] };
 
 /**
  * About page, "How I work": five numbered principles on a timeline, horizontal from `lg` (a line
- * across the top of the columns) and vertical below, then the philosophy line.
+ * across the top of the columns) and vertical below.
  */
 export default async function Process() {
 	const t = await getTranslations("about.process");
@@ -32,7 +32,6 @@ export default async function Process() {
 						/>
 						<p className="font-mono text-[13px] text-foreground-muted">{String(i + 1).padStart(2, "0")}</p>
 						<h3 className="mt-2 text-xl font-semibold">{step.title}</h3>
-						<p className="mt-1 text-[15px] text-foreground">{step.summary}</p>
 						<div className="mt-3 space-y-3 text-[15px] text-foreground-secondary">
 							{step.text.map((paragraph) => (
 								<p key={paragraph}>{paragraph}</p>
@@ -41,11 +40,6 @@ export default async function Process() {
 					</li>
 				))}
 			</ol>
-
-			<div className="mt-14 max-w-[720px]">
-				<h3 className="eyebrow">{t("philosophyTitle")}</h3>
-				<p className="mt-4 text-lg text-foreground md:text-[20px]">{t("philosophy")}</p>
-			</div>
 		</PageSection>
 	);
 }

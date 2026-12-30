@@ -133,12 +133,10 @@ export const stackGroups = [
 		items: [
 			"React",
 			"Next.js",
+			"React Native",
 			"TypeScript",
 			"JavaScript",
-			"HTML5",
-			"CSS3",
 			"Tailwind CSS",
-			"Bootstrap",
 			"shadcn/ui",
 			"Radix UI",
 			"Framer Motion",
@@ -147,7 +145,6 @@ export const stackGroups = [
 			"Zod",
 		],
 	},
-	{ key: "mobile", items: ["React Native"] },
 	{
 		key: "backend",
 		items: ["Node.js", "Express", "NestJS", "Laravel", "Firebase", "Supabase", "Pusher", "Sanity"],
@@ -156,15 +153,12 @@ export const stackGroups = [
 	{
 		key: "tools",
 		items: [
-			"Git",
 			"GitHub Actions",
 			"Docker",
 			"Vercel",
 			"Vite",
-			"Webpack",
 			"Jest",
 			"Testing Library",
-			"Postman",
 			"Figma",
 			"Claude",
 			"Codex",
@@ -172,5 +166,5 @@ export const stackGroups = [
 	},
 ] as const;
 
-/** About page. TODO: replace the bracketed texts in messages (`about.*`). */
+/** About page, practical facts. Text in messages (`about.facts.*`). */
 export const facts = ["location", "timezone", "languages", "mode"] as const;

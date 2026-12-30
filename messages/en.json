@@ -140,7 +140,6 @@
 		"all": "All",
 		"groups": {
 			"frontend": "Frontend",
-			"mobile": "Mobile",
 			"backend": "Backend",
 			"data": "Data",
 			"tools": "Tools"
@@ -171,13 +170,13 @@
 			},
 			"mode": {
 				"label": "Work mode",
-				"value": "[Remote / on-site]"
+				"value": "Remote, on-site, hybrid"
 			}
 		},
 		"story": {
 			"title": "How it started",
 			"paragraphs": [
-				"I discovered software development during my computer science studies. What won me over was starting from an idea and turning it into something other people actually use.",
+				"I discovered software development during my computer science studies. What won me over was being able to create something other people actually use.",
 				"That curiosity has stayed with me: I still enjoy discovering problems I don’t know yet and learning what it takes to solve them."
 			]
 		},
@@ -209,42 +208,35 @@
 			"steps": [
 				{
 					"title": "Understand before building",
-					"summary": "Needs, goals and users.",
 					"text": [
 						"I take the time to pin down the need, the users and the business constraints before looking for a solution. On ENDAM, I first learned about farming practices, financing and indices such as NDVI."
 					]
 				},
 				{
 					"title": "Think the solution through",
-					"summary": "Features, architecture and technical strategy.",
 					"text": [
 						"I look for the simplest solution that meets the goals. At ScaniFood, tying orders to the table wasn’t enough: the waiter can group the guests who want to be together."
 					]
 				},
 				{
 					"title": "Design and build",
-					"summary": "Design, development and collaboration.",
 					"text": [
 						"Code quality, user experience, performance and maintainability, working with designers, developers and business teams. On Kangam, I build both the React interface and the NestJS API."
 					]
 				},
 				{
 					"title": "Test and improve",
-					"summary": "Testing, feedback and optimization.",
 					"text": [
-						"A product doesn’t get better just because it works: I check, fix and bring in feedback. Kangam has unit tests and a review pass over every one of its screens."
+						"A product that works can still get better: I check, fix and bring in feedback. Kangam has unit tests and a review pass over every one of its screens."
 					]
 				},
 				{
 					"title": "Ship and keep evolving",
-					"summary": "Deployment, maintenance and new features.",
 					"text": [
 						"Going live is the start of the product’s real life. At Concree, I lead the development of Wekomkom, a platform already used by entrepreneurs."
 					]
 				}
-			],
-			"philosophyTitle": "My philosophy",
-			"philosophy": "Pragmatic solutions, well-considered technical choices and teamwork. A good product meets a real need, brings value to its users and can evolve over time."
+			]
 		},
 		"together": {
 			"title": "Let’s work together",
