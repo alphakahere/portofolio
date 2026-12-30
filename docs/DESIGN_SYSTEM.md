@@ -20,10 +20,10 @@ Defined in `src/app/globals.css`, mapped in `tailwind.config.ts`, switched with 
 
 | Token | Light | Dark |
 |---|---|---|
-| `background` | `#ffffff` | `#0a0a0b` |
-| `surface` | `#f6f6f7` | `#111113` |
-| `surface-elevated` | `#ffffff` | `#18181b` |
-| `border` | `#e4e4e7` | `#26262b` |
+| `background` | `#ffffff` | `#101013` |
+| `surface` | `#f6f6f7` | `#18181c` |
+| `surface-elevated` | `#ffffff` | `#1d1d21` |
+| `border` | `#e4e4e7` | `#2c2c32` |
 | `foreground` | `#0a0a0b` | `#fafafa` |
 | `foreground-secondary` | `#52525b` | `#a1a1aa` |
 | `foreground-muted` | `#6b6b74` | `#8b8b94` |
