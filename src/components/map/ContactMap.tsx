@@ -12,8 +12,8 @@ export default function ContactMap() {
 			>
 				<Graticule />
 			</svg>
-			<svg width="48" height="48" className="absolute left-1/2 top-10 -translate-x-1/2 md:top-14">
-				<CityDot cx={24} cy={24} />
+			<svg width="64" height="64" className="absolute left-1/2 top-8 -translate-x-1/2 md:top-12">
+				<CityDot cx={32} cy={32} />
 			</svg>
 		</div>
 	);
