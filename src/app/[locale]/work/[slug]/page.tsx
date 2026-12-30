@@ -94,8 +94,7 @@ export default async function CaseStudy({ params: { locale, slug } }: Props) {
 							</div>
 						</div>
 					</div>
-					<p className="mt-6 text-lg text-foreground-secondary">{project.pitch[locale]}</p>
-					<div className="mt-5">
+					<div className="mt-6">
 						<TagList items={project.rowStack} />
 					</div>
 					{project.url && (

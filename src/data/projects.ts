@@ -24,6 +24,7 @@ export interface Project {
 	/** Public site. `null` = not shown. */
 	url: string | null;
 	role: Localized;
+	/** Homepage row, project card and metadata. Not on the case study, where it would repeat `problem`. */
 	pitch: Localized;
 	/** Case study, Context: the business need. */
 	problem: Localized;
@@ -286,9 +287,8 @@ export const projects: readonly Project[] = [
 		clientWork: true,
 		stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "TanStack Router", "TanStack Query"],
 		rowStack: ["E-commerce", "Frontend", "Back office", "Web"],
-		status: null,
-		// afimey-store.com no longer resolves (checked December 2026)
-		url: null,
+		status: { en: "Live", fr: "En production" },
+		url: "https://afimeystore.com",
 		role: { en: "Frontend developer", fr: "Développeur frontend" },
 		pitch: {
 			en: "E-commerce platform where customers order products online, from food and clothing to electronics and home decoration.",
@@ -342,8 +342,8 @@ export const projects: readonly Project[] = [
 		],
 		solo: false,
 		contribution: {
-			en: "I worked with two other developers. My main role was to build all the user interfaces and take care of the back offices.",
-			fr: "J’ai travaillé avec deux autres développeurs. Mon rôle principal était de développer toutes les interfaces utilisateur et de gérer les back-offices.",
+			en: "There were two of us: I was the frontend developer, working with a backend developer. I built all the user interfaces, including the back offices.",
+			fr: "Nous étions deux : j’étais le développeur frontend, aux côtés d’un développeur backend. J’ai développé toutes les interfaces utilisateur, y compris celles des back-offices.",
 		},
 		decisions: [],
 		diagram: null,
@@ -356,10 +356,9 @@ export const projects: readonly Project[] = [
 		clientWork: true,
 		stack: ["Next.js", "TypeScript", "Tailwind CSS", "Sanity", "Vercel"],
 		rowStack: ["Showcase website", "Sanitation", "CMS", "Web"],
-		status: null,
-		// lvg-smart.com no longer resolves (checked December 2026)
-		url: null,
-		role: { en: "Web developer", fr: "Développeur web" },
+		status: { en: "Live", fr: "En production" },
+		url: "https://www.lvgsmart.com",
+		role: { en: "Design + web development", fr: "Design + développement web" },
 		pitch: {
 			en: "Showcase website for LVG Smart, a company in Guinea specializing in sanitation work.",
 			fr: "Site vitrine de LVG Smart, entreprise basée en Guinée et spécialisée dans les travaux d’assainissement.",
@@ -403,8 +402,11 @@ export const projects: readonly Project[] = [
 				caption: { en: "Homepage", fr: "Page d’accueil" },
 			},
 		],
-		solo: false,
-		contribution: null,
+		solo: true,
+		contribution: {
+			en: "I built the whole site on my own, from design to development.",
+			fr: "J’ai réalisé tout le site seul, du design au développement.",
+		},
 		decisions: [],
 		diagram: null,
 		metrics: [],

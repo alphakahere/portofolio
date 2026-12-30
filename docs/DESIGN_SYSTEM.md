@@ -123,7 +123,7 @@ Inner pages share `PageShell` (hero-size h1, content, "Contact me" button):
 In the menu, About, Projects, Experience and Blog open their page, and the current page is filled (Projects also on case studies).
 
 Case study, `/[locale]/work/[slug]`: one reading column, 920px max. Parts are headed by a mono eyebrow (`h2.eyebrow`), 56px apart.
-1. **Header**: 64px logo circle beside the name (h1, `text-4xl`), with the role (15px, `foreground-secondary`) and Badges (Client work, status when known) on one line below it; pitch; positioning tags (platforms included: Web, PWA, iOS…); site link (arrow icon + host name) when there is one. A divider follows.
+1. **Header**: 64px logo circle beside the name (h1, `text-4xl`), with the role (15px, `foreground-secondary`) and Badges (Client work, status when known) on one line below it; positioning tags (platforms included: Web, PWA, iOS…); site link (arrow icon + host name) when there is one. No pitch: it would repeat About (it stays on the rows, the cards and in the metadata). A divider follows.
 2. **About**: the context. For a product built alone (`solo`), followed by what was built and the main challenge.
 3. **Features**: 3–4 lines, each an accent check icon, the feature name in `foreground` and one line of text.
 4. **Results**: bordered cards (`rounded-md`), label under a large figure, verifiable figures only. Hidden while there are none.
@@ -140,8 +140,8 @@ The `Project` interface in `src/data/projects.ts` is the reference.
 - **ScaniFood**: restaurant management SaaS (sales, cash registers, stock, expenses, QR code menus and ordering, several branches), Conakry. Co-founder and frontend developer (React, Next.js; Symfony backend). Live, used by one restaurant.
 - **ENDAM**: agricultural management with satellite monitoring (Copernicus), field agents, financing and human-validated AI recommendations, web and mobile, live at endam-agri.com. Client work, Lead Developer (fullstack). Publish only with the client's approval, and anonymize partner names and financial data.
 - **VisitGuinea**: platform to explore Guinea and connect travelers with tourism providers, web and PWA, live at visit-guinea.com (FR and EN). Founder, product and engineering.
-- **Afimey Store**: e-commerce platform. Frontend developer in a team of three (user interfaces, back offices). Site offline, so no link.
-- **LVG Smart**: showcase site for a sanitation company in Guinea (Next.js, Sanity). Site offline, so no link; contribution to be written.
+- **Afimey Store**: e-commerce platform. Frontend developer in a team of two, with a backend developer (user interfaces, back offices). Live at afimeystore.com.
+- **LVG Smart**: showcase site for a sanitation company in Guinea (Next.js, Sanity). Built alone, from design to development. Live at lvgsmart.com.
 
 ## 9. i18n
 

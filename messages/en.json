@@ -52,7 +52,7 @@
 		"items": {
 			"web": {
 				"title": "Web applications",
-				"text": "I design and develop modern, high-performance and scalable web applications. From custom platforms to business applications, I transform your needs into reliable and intuitive solutions."
+				"text": "From custom platforms to business applications, I transform your needs into reliable and intuitive solutions."
 			},
 			"mobile": {
 				"title": "Mobile applications",
@@ -64,7 +64,7 @@
 			},
 			"audit": {
 				"title": "Audit, optimization and maintenance",
-				"text": "I analyze your existing applications to identify technical issues, improve their performance, enhance their security and ensure their stability. I also assist you with their maintenance and ongoing development."
+				"text": "I analyze your existing applications to identify technical issues, improve their performance, enhance their security and ensure their stability."
 			}
 		}
 	},

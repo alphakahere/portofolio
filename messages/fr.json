@@ -32,7 +32,7 @@
 		"client": "projets clients"
 	},
 	"work": {
-		"title": "Projets choisis",
+		"title": "Projets sélectionnés",
 		"all": "Voir tous les projets",
 		"pageTitle": "Projets",
 		"intro": "Découvrez une sélection de produits digitaux que j’ai conçus et développés. Des plateformes web aux solutions SaaS, chaque projet est une occasion de transformer une idée ou un besoin métier en une solution concrète, utile et pensée pour ses utilisateurs.",
@@ -52,7 +52,7 @@
 		"items": {
 			"web": {
 				"title": "Applications web",
-				"text": "Je conçois et développe des applications web modernes, performantes et évolutives. Des plateformes sur mesure aux applications métier, je transforme vos besoins en solutions fiables et intuitives."
+				"text": "Des plateformes sur mesure aux applications métier, je transforme vos besoins en solutions fiables et intuitives."
 			},
 			"mobile": {
 				"title": "Applications mobiles",
@@ -64,7 +64,7 @@
 			},
 			"audit": {
 				"title": "Audit, optimisation et maintenance",
-				"text": "J’analyse vos applications existantes pour identifier les problèmes techniques, améliorer leurs performances, renforcer leur sécurité et assurer leur stabilité. Je vous accompagne également dans leur maintenance et leur évolution."
+				"text": "J’analyse vos applications existantes pour identifier les problèmes techniques, améliorer leurs performances, renforcer leur sécurité et assurer leur stabilité."
 			}
 		}
 	},
